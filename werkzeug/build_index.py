@@ -47,10 +47,10 @@ LEHRER = "lehrer-0f6eec.html"
 LOESUNGEN = "lehrer-loesungen-0f6eec.html"
 
 # Seite → (Beschriftung, Stil). Reihenfolge der Knöpfe wie der Lernpfad: Theorie-Seite → Arbeitsblatt → Quiz
-NAMEN = {"theorie.html": ("Theorie", "teal"), "aufgaben.html": ("Arbeitsblatt", ""), "quiz.html": ("Quiz", ""),
+NAMEN = {"einheit.html": ("Theorie + Arbeitsblatt (neues Design)", "teal"), "theorie.html": ("Theorie", "teal"), "aufgaben.html": ("Arbeitsblatt", ""), "quiz.html": ("Quiz", ""),
          "versuche.html": ("Versuche", "rust"), "vertiefung.html": ("Vertiefung", ""), "uebung.html": ("Übung", ""), "projekt.html": ("Projekt", ""),
          "gruppe.html": ("Gruppe", ""), "teststoff.html": ("Teststoff", "rust"), "kurz.html": ("Gruppe kompakt", ""), "check.html": ("Mitarbeits-Check", "rust")}
-REIHE = ["theorie.html", "aufgaben.html", "versuche.html", "vertiefung.html", "uebung.html", "projekt.html", "gruppe.html", "kurz.html", "quiz.html", "check.html"]
+REIHE = ["einheit.html", "theorie.html", "aufgaben.html", "versuche.html", "vertiefung.html", "uebung.html", "projekt.html", "gruppe.html", "kurz.html", "quiz.html", "check.html"]
 
 CSS = """
 :root { --bg: #EEF3E4; --card: #FFFFFF; --ink: #1F2A1C; --olive: #3B4A2F; --teal: #2E7D8C; --green: #7FA83A;
@@ -735,6 +735,8 @@ def anker_entfernen(e):
             continue
         pfad = os.path.join(d, f)
         t = open(pfad, encoding="utf-8").read()
+        if 'name="bhak-neues-design"' in t:   # neues Design (eine Seite mit eigenen Sprüngen): nichts umschreiben (28.11.2026)
+            continue
         schutz = []
 
         def _merken(m):

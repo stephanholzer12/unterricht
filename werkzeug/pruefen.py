@@ -22,17 +22,19 @@ for f in seiten:
         fehler.append(f"{rel(f)}: lädt etwas von einem Fremdserver (Schriften/Skripte sollen lokal liegen)")
     if re.search(r'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}', s):
         fehler.append(f"{rel(f)}: enthält etwas, das wie ein GitHub-Token aussieht")
-    if "jsPDF" in s and "speicherstatus:start" not in s:
+    neu = 'name="bhak-neues-design"' in s   # neues Design (28.11.2026): eigener PDF-Baustein, Speicherstatus, Prüfung und Punkte – die Einbau-Bausteine des alten Aufbaus gelten nicht
+    if neu: pass
+    elif "jsPDF" in s and "speicherstatus:start" not in s:
         fehler.append(f"{rel(f)}: PDF-Seite ohne Speicherstatus (python3 werkzeug/speicherstatus_einbauen.py ausführen)")
-    if "/* jsPDF 2.5.1 (MIT) */" in s:
+    if not neu and "/* jsPDF 2.5.1 (MIT) */" in s:
         fehler.append(f"{rel(f)}: PDF-Programm steckt noch in der Seite (python3 werkzeug/nach_dem_bauen.py ausführen)")
-    if "jsPDF" in s and "Namen der Gruppe" in s and "vspruefen:start" not in s:
+    if not neu and "jsPDF" in s and "Namen der Gruppe" in s and "vspruefen:start" not in s:
         fehler.append(f"{rel(f)}: Versuchsseite ohne Prüf-Knopf (Regeln in werkzeug/versuche_pruefung.json ergänzen, dann python3 werkzeug/versuche_pruefen_einbauen.py)")
-    if "function checkField" in s and "nachsicht:start" not in s:
+    if not neu and "function checkField" in s and "nachsicht:start" not in s:
         fehler.append(f"{rel(f)}: Arbeitsblatt ohne großzügige Prüfung (python3 werkzeug/pruefung_nachsicht_einbauen.py ausführen)")
-    if ("function checkField" in s or "function pdfStats" in s) and "buildPdf" in s and "notenvorschlag:start" not in s:
+    if not neu and ("function checkField" in s or "function pdfStats" in s) and "buildPdf" in s and "notenvorschlag:start" not in s:
         fehler.append(f"{rel(f)}: Arbeitsblatt ohne Punkte-Kasten im PDF (python3 werkzeug/notenvorschlag_einbauen.py ausführen)")
-    if "jsPDF" in s and "pdferinnerung:start" not in s:
+    if not neu and "jsPDF" in s and "pdferinnerung:start" not in s:
         fehler.append(f"{rel(f)}: PDF-Seite ohne PDF-Erinnerung (python3 werkzeug/pdf_erinnerung_einbauen.py ausführen)")
     for i, m in enumerate(re.finditer(r"<script(?![^>]*\bsrc=)(?![^>]*type=\"(?:application/json|text/template))[^>]*>(.*?)</script>", s, re.S)):
         with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as t:

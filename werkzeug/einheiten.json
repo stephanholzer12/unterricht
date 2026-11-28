@@ -869,6 +869,29 @@
   "lehrerseite": "https://claude.ai/artifact/BCm9427922aFp3BjgoQiZf"
  },
  {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/k1-4-elektro",
+  "kapitel": "K1.4",
+  "titel": "Elektrochemie – Batterie, Akku, Elektrolyse und Brennstoffzelle",
+  "block": "B Chemische Reaktionen",
+  "jahresplan": "E9, E10",
+  "seiten": [
+   "einheit.html"
+  ],
+  "versteckt": true,
+  "lehrerseite": "https://claude.ai/artifact/2x8Y9EVCQ5UhvLrUDYvw8a",
+  "dateien": {
+   "liste": [
+    "26-27-2AB-K1.4-Elektro-AB-v1.docx",
+    "26-27-2AB-K1.4-Elektro-AB-v1.pdf",
+    "26-27-2AB-K1.4-Elektro-VS-v1.docx",
+    "26-27-2AB-K1.4-Elektro-VS-v1.pdf"
+   ],
+   "zip": "26-27-2AB-K1.4-Elektro-Quellen-v1.zip"
+  }
+ },
+ {
   "klasse": "5AB",
   "fach": "TÖW",
   "ordner": "5ab-toew/k1-3-nachhaltig",

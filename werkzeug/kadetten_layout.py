@@ -98,6 +98,8 @@ def einbauen(einheiten, root):
                 continue
             with open(pfad, encoding="utf-8", newline="") as f:
                 alt = f.read()
+            if 'name="bhak-neues-design"' in alt:   # neues Design bringt Kopf und Navigation selbst mit (28.11.2026)
+                continue
             s = alt
             for art in ("kopf", "navigation", "ende"):
                 s = marker(art).sub('', s)
