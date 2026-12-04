@@ -141,9 +141,15 @@ JS = r"""
       + "<h2>" + s.titel + "</h2></div><div class=\"inhalt\">" + s.html + '</div><div class="fuss">' + fuss + "</div>";
   }
 
-  function neueView(wrap, win) { var v = { wrap: wrap, win: win || window, doc: wrap.ownerDocument }; views.push(v); return v; }
+  function neueView(wrap, win) {
+    var v = { wrap: wrap, win: win || window, doc: wrap.ownerDocument }; views.push(v);
+    /* 04.12.2026: Der Reiter ist beim Bauen der Folie noch versteckt (Breite 0) – ohne Beobachter bliebe die Folie auf scale(0), also schwarz. */
+    try { if (v.win.ResizeObserver) { new v.win.ResizeObserver(function () { passe(v); }).observe(wrap); } } catch (e) {}
+    return v;
+  }
   function passe(v) {
     var f = v.wrap.querySelector(".folie"); if (!f) return;
+    if (!v.wrap.clientWidth || !v.wrap.clientHeight) return;   /* versteckt: letzte Größe behalten, nicht auf 0 setzen */
     var sk = Math.min(v.wrap.clientWidth / 1280, v.wrap.clientHeight / 720);
     f.style.transform = "scale(" + sk + ")";
   }
