@@ -1,4 +1,4 @@
-"""Theorie-Seite PBGW 3BK · Meilensteine, Hochkulturen, Athen und Rom: Teile und Folien. Dieselben Daten bauen die Theorie-Folien der TH-Lehrer-/TH-Kadetten-PPP
+"""Theorie-Seite PBGW 3BK · Meilensteine: Vorrat und frühe Staaten, Metallzeiten, Hallstatt und Kelten: Teile und Folien. Dieselben Daten bauen die Theorie-Folien der TH-Lehrer-/TH-Kadetten-PPP
 und die Lesestopps der TH-Unterricht (eine Quelle).
 Block-Arten: tiles, ul, ol, merke, hint, table, video, reveal, img (Datei, Alt-Text, Bildunterschrift), karten, buch (Leseauftrag im Schulbuch).
 Alles in eigenen Worten (Grundlage: Texte T1–T6 des ChatGPT-Auftrags, überarbeitet); Grafiken selbst gezeichnet (skizzen.py). Keine Buchbilder, kein Buchtext auf öffentlichen Seiten.
@@ -45,74 +45,91 @@ PARTS = [
               ("ul", ["In beiden Räumen mussten **Abgaben, Arbeit und Vorräte** organisiert werden, und Wasser war lebenswichtig. Bewässerung verlangt Zusammenarbeit – ist aber **nicht die einzige Ursache** der Staatenbildung.",
                       "Solche städtischen Gesellschaften nennt das Buch **Hochkulturen**. Der Begriff ist gebräuchlich, legt aber eine Rangordnung nahe. Verschiedene Organisationsformen sagen **nichts über den Wert der Menschen** aus. **Flächenkönigtum** ist hier ein Vergleichsbegriff."]),
               ("merke", "Stadtstaat und Flächenkönigtum lösen **ähnliche Aufgaben** der Versorgung und Herrschaft in **verschiedener Form**.")]},
-  {"id": "zeitstrahl", "title": "Der gemeinsame Zeitstrahl", "pill": "Buch S. 24–40 · Aufgabe 8",
-   "blocks": [("img", "img/zeitstrahl.png", "Zeittafel mit sechs gleich breiten Zeitbereichen von 10 000 bis 8000 v. Chr. bis 400 bis 500 n. Chr. und drei Zeilen: Vorderer Orient, Alpenraum, Mittelmeerraum. Eingetragen sind die neun Ereignisse der Aufgabe 8. Die Zeitbereiche sind nicht gleich lang.", "Eigene Zeichnung: Die Bereiche sind **nicht gleich lang** – sie sind nur gleich breit gezeichnet."),
-              ("ul", ["Die Jahreszahlen sind **Orientierung**, nicht Prüfungsstoff. Wichtiger ist die Begründung: In welche Zeit passt ein Ereignis – und was lief **gleichzeitig, aber an einem anderen Ort**?",
-                      "Karten 1–4 ordnest du in Stunde 1 ein, Karten 5–9 erst in Stunde 3."]),
-              ("hint", "Nicht als Abfolge lesen: »Ötzi erfindet das Metall, dann entsteht Schrift.« Beides liegt ungefähr in derselben Zeit – aber an verschiedenen Orten.")]},
   {"id": "stop1", "title": "Stopp – kannst du das?", "pill": "Buch S. 25–39", "blocks": [("reveal", I.STOPPFRAGEN[1])]},
-  ("jetzt", "Jetzt: Aufgaben 1 bis 3 und 8 (Teil 1)", "aufgaben.html#card_a1"),
+  ("jetzt", "Jetzt: Aufgaben 1 bis 3", "aufgaben.html#card_a1"),
  ]),
 
- # ---------------------------------------------------------------- Teil 2 · Stunde 2 (nach dem Test)
- ("teil2", "Stunde 2 · " + I.STUNDENTITEL[2] + " · nach dem Test · Buch S. 39–40", I.TEILNAME[2], [
-  {"id": "regeln", "title": "Was die Regeln verraten", "pill": "Buch S. 39–40",
-   "blocks": [("ul", ["Hammurabi war im 18. Jahrhundert v. Chr. König von Babylon. Mit seinem Namen verbunden ist eine **Rechtssammlung**, die auf einer **Stele** (aufgerichteter Stein mit Inschrift) überliefert ist. Viele Regeln folgen einem Muster: **Wenn** etwas Bestimmtes geschieht, **dann** tritt eine bestimmte Folge ein.",
-                      "Die Regeln zeigen, welche **Konflikte geordnet** werden sollten. Ein schlecht gewarteter Damm konnte fremde Felder überschwemmen (§ 53) – eine Frage von **Verantwortung**."]),
-              ("table", [["§", "Arbeitsfassung (vereinfacht)"]] + I.T[3]["tab"][1:]),
-              ("hint", "Sprachlich vereinfachte Arbeitsfassung nach Buch S. 40, kein wörtliches Zitat. Eine **Mine** ist eine Gewichts- und Recheneinheit für Silber."),
-              ("ul", ["Dieselbe Verletzung hat **verschiedene Folgen**, je nachdem, wen sie trifft (§ 196, 198, 199). Der Text macht **soziale Ungleichheit** sichtbar. Beim Knecht (versklavten Menschen) zählt der Kaufpreis: Er wird wie **Eigentum** behandelt."])]},
-  {"id": "gleichheit", "title": "Recht ist nicht gleich Gleichheit", "pill": "Buch S. 39–40",
-   "blocks": [("tiles", [("Eine schriftliche Regel …", ["macht Folgen **berechenbar**", "kann Konflikte **ordnen**", "kann **Herrschaft stützen**"]),
-                         ("… sagt nicht automatisch", ["dass alle **gleich** behandelt werden", "dass jeder Fall im Alltag **so entschieden** wurde", "dass der Text **neutral** ist"])]),
-              ("ul", ["Die Sammlung stammt aus dem Umfeld **königlicher Herrschaft**. Sie zeigt auch, wie der Herrscher seine Ordnung **darstellen wollte**.",
-                      "Hammurabis Sammlung war **nicht die erste** Rechtssammlung der Geschichte: Ältere sind bekannt. Sie ist kein modernes Gesetzbuch, sondern ein bedeutendes **Zeugnis** königlicher Rechtsetzung.",
-                      "»Auge um Auge« ist eine Form der **Vergeltung**. Daneben stehen **Ausgleichszahlungen** – und beides hängt vom Stand ab."]),
-              ("merke", "Recht kann Konflikte ordnen und Herrschaft stützen. Prüfe immer: **Inhalt, Perspektive, Grenzen** der Aussage.")]},
-  {"id": "stop2", "title": "Stopp – kannst du das?", "pill": "Buch S. 39–40", "blocks": [("reveal", I.STOPPFRAGEN[2])]},
-  ("jetzt", "Jetzt: Aufgabe 4", "aufgaben.html#card_a4"),
+ # ---------------------------------------------------------------- Teil 2 · Stunde 2 (Referat und Aufgabe 3 fertig)
+ ("teil2", "Stunde 2 · " + I.STUNDENTITEL[2] + " · Buch S. 33–39", I.TEILNAME[2], [
+  {"id": "referat", "title": "Referat: Mongolisches Reich – worauf du hörst", "pill": "Referat eines Mitkadetten",
+   "blocks": [("ul", ["Heute hält ein Mitkadett sein Referat über das **Mongolische Reich**. Zuhören ist dabei eine Arbeit: Du sammelst mit, "
+                      "was zu unserer Leitfrage passt."]),
+              ("ol", ["**Wie wurde das Reich zusammengehalten?** Achte auf Heer, Nachrichtenwege und Verwaltung.",
+                      "**Wovon lebte es?** Abgaben, Handelswege, Städte.",
+                      "**Was bleibt offen?** Woher stammen die Berichte – von den Mongolen selbst oder von ihren Gegnern?"]),
+              ("hint", "Eine Frage am Schluss ist Pflicht für die Klasse, nicht für den Vortragenden. Schreib sie dir während des Referats auf."),
+              ("ul", ["Danach machst du **Aufgabe 3** fertig. Die Theorie dazu steht in Teil 1, Abschnitt »Frühe Staaten«."])]},
+  {"id": "stop2", "title": "Stopp – kannst du das?", "pill": "Buch S. 33–39", "blocks": [("reveal", I.STOPPFRAGEN[2])]},
+  ("jetzt", "Jetzt: Aufgabe 3 zu Ende bringen", "aufgaben.html#card_a3"),
  ]),
 
  # ---------------------------------------------------------------- Teil 3 · Stunde 3
- ("teil3", "Stunde 3 · " + I.STUNDENTITEL[3] + " · Buch S. 105–118", I.TEILNAME[3], [
-  {"id": "athen", "title": "Athen: direkte Beteiligung mit Grenzen", "pill": "Buch S. 109–111",
-   "blocks": [("img", "img/athen.png", "Schaubild: In der Mitte die Volksversammlung der erwachsenen männlichen Bürger. Darüber der Rat der 500 (durch Los), daneben die Archonten (durch Los) und die Strategen (durch Wahl). Daneben, ausgeschlossen: Frauen, Versklavte, Metöken.", "Eigenes, vereinfachtes Schaubild – nicht das Schaubild aus dem Schulbuch."),
-              ("ul", ["Die griechische Welt bestand aus vielen selbstständigen Gemeinschaften. Eine **Polis** war eine solche Gemeinschaft aus Stadt und Umland. Athen entwickelte vor allem im 5. Jh. v. Chr. eine **direkte Demokratie**: Die beteiligten Bürger entschieden in der **Volksversammlung** selbst. Ein **Rat** bereitete die Beratungen vor.",
-                      "Viele Ämter wurden durch **Los** vergeben, die **Strategen** (Heerführer) durch **Wahl**. Mitentscheiden durften nur **erwachsene männliche Bürger**. **Frauen, Versklavte** und **Metöken** (dauerhaft ansässige Menschen ohne Bürgerrecht) waren ausgeschlossen. »Volk« hieß also nicht »alle Bewohner«.",
-                      "**Österreich heute:** Die Wahlberechtigten bestimmen **Vertreter**, die an Gesetzen mitwirken und die Regierung kontrollieren. Auch heute sind Wahlrechte an Voraussetzungen gebunden. Der Vergleich fragt nach **Beteiligung, Ausschluss und Kontrolle** – er setzt beides nicht gleich."]),
-              ("hint", "Bilder von Athen sind oft **spätere Darstellungen**, keine Augenzeugenbilder. Reformen des Kleisthenes um 508/507 v. Chr. sind ein Orientierungspunkt, aber nicht das ganze Bild der Demokratie."),
-              ("merke", "Athen entwickelte weitreichende Beteiligung – **innerhalb einer eng begrenzten Bürgergruppe**.")]},
-  {"id": "rom", "title": "Rom: Republik und Machtkonzentration", "pill": "Buch S. 112–115",
-   "blocks": [("img", "img/rom.svg", "Schaubild: Zwei Konsuln mit begrenzter Amtszeit, daneben der Senat (einflussreiche Familien) und die Volksversammlungen, dazu Volkstribunen mit Einspruchsrecht. Darunter ein zweites Bild: Der Princeps steht über allen Einrichtungen und hat das Heer.", "Eigenes, vereinfachtes Schaubild – die Ordnung veränderte sich im Lauf der Zeit."),
-              ("ul", ["Nach der überlieferten Königszeit entstand in Rom eine **Republik** (lat. res publica, »öffentliche Angelegenheit«). Aufgaben waren auf mehrere Einrichtungen verteilt: **zwei Konsuln** mit begrenzter Amtszeit, der **Senat** (einflussreiche Familien), Volksversammlungen, **Volkstribunen** (Einspruchsrecht für die Plebejer).",
-                      "Das war **keine moderne Demokratie**: Vermögen, Herkunft und Verbindungen beeinflussten den Zugang zur Politik, Frauen und Versklavte waren ausgeschlossen. Nach Bürgerkriegen setzte sich **Octavian** durch, seit **27 v. Chr.** hieß er **Augustus**. Er ließ die Einrichtungen bestehen und stellte sich als **Wahrer der Republik** dar.",
-                      "Tatsächlich vereinte er die **entscheidenden Machtmittel**: den **Oberbefehl über das Heer**, die Gewalt in wichtigen **Provinzen**, Befugnisse von **Konsul** und **Volkstribun**. Der **Ehrenname** Augustus und die Bezeichnung **Princeps** (»Erster unter Gleichen«) stützten seine Selbstdarstellung, sind aber keine Amtsgewalt. Diese Herrschaftsform heißt **Prinzipat**."]),
-              ("merke", "Mehrere Einrichtungen können bestehen bleiben, während die **tatsächliche Macht** bei einer Person liegt.")]},
-  {"id": "vergleich", "title": "Athen und Rom im Vergleich", "pill": "Buch S. 109–115",
-   "blocks": [("tiles", [("Drei Prüffragen", ["**Wo liegt die entscheidende Macht?**", "**Wer darf beteiligt sein – und wer nicht?**", "**Welche Kontrolle und welche Grenze gibt es?**"]),
-                         ("Beispiel Ägypten", ["Macht: beim König und seiner Verwaltung", "Beteiligung: die Bevölkerung entscheidet nicht mit", "Kontrolle: keine moderne Machtkontrolle"])]),
-              ("ul", ["Kein Ranking »primitiv – modern«: Es geht um **verschiedene Antworten** auf die Frage, wie Gemeinschaften Macht verteilen.",
-                      "»Republik« allein sagt **nicht**, dass alle gleich mitentscheiden. Belege jede Aussage mit einem **konkreten Merkmal** (Los, Konsuln, Heer, Volkstribun …)."]),
-              ("hint", "Zum Spaß: In einer bekannten Science-Fiction-Filmreihe wird aus einer Republik ein Kaiserreich – der Senat bleibt noch eine Zeit lang bestehen. Welche historische Entwicklung erinnert daran? (Aufgabe 6 hilft.)")]},
-  {"id": "anschluss", "title": "Der Anschluss: Antike und spätere Zeiten", "pill": "Buch S. 115–118",
-   "blocks": [("ul", ["Die Absetzung des letzten weströmischen Kaisers **476 n. Chr.** ist ein gebräuchlicher **Orientierungspunkt**. Viele Lebensformen und Einrichtungen veränderten sich über längere Zeit, das **oströmische Reich bestand weiter**.",
-                      "Zwischen Antike und Früher Neuzeit liegt das lange **Mittelalter**. In der nächsten Einheit fragen wir, wie sich um 1500 Wissen, Religion, Wirtschaft und Macht veränderten. Antike Vorbilder wurden dabei neu gedeutet – daraus folgt **keine lückenlose Linie** von Athen zur heutigen Demokratie."])]},
-  {"id": "stop3", "title": "Stopp – kannst du das?", "pill": "Buch S. 105–118", "blocks": [("reveal", I.STOPPFRAGEN[3])]},
-  ("jetzt", "Jetzt: Aufgaben 5 bis 7 und 8 (Teil 2)", "aufgaben.html#card_a5"),
+ ("teil3", "Stunde 3 · " + I.STUNDENTITEL[3] + " · Buch S. 29–34", I.TEILNAME[3], [
+  {"id": "metallzeiten", "title": "Die Metallzeiten: Stein, Kupfer, Bronze, Eisen", "pill": "Buch S. 29–30",
+   "blocks": [("img", "img/metall.svg", "Zeitleiste von links nach rechts: Steinzeit, Kupferzeit, Frühe, Mittlere und Späte Bronzezeit mit ihren Jahreszahlen, danach Ältere Eisenzeit (Hallstattzeit) und Jüngere Eisenzeit (La-Tène-Zeit) bis 15 v. Chr.", "Eigene Zeichnung nach den Jahreszahlen im Buch S. 29–30."),
+              ("ul", ["Die Metallzeiten sind nach dem Werkstoff benannt, der jeweils **neu dazukam**: zuerst **Kupfer**, dann **Bronze**, dann **Eisen**. "
+                      "Dazukommen heißt nicht ablösen – Ötzi trug ein Kupferbeil und daneben Geräte aus Stein, Holz und Knochen.",
+                      "**Bronze** ist eine Mischung aus etwa 90 % Kupfer und 10 % **Zinn**. Zinn gibt es in Europa nur an wenigen Stellen (das Buch nennt Cornwall), "
+                      "Kupfer wurde unter anderem am **Mitterberg** bei Bischofshofen abgebaut. Wer Bronze wollte, musste also **handeln** – oft über weite Strecken.",
+                      "**Eisen** zu verarbeiten ist aufwendiger: Es braucht höhere Temperaturen und mehr Erfahrung. Dafür findet man Eisenerz **fast überall**. "
+                      "Genau deshalb setzte sich Eisen durch: Der Rohstoff war nicht mehr von einem Fernhandel abhängig.",
+                      "Die Bronzezeit wird nach der Art der Gräber geteilt: **Hockergräber** (früh), **Hügelgräber** (mittel), **Urnenfelder** (spät). "
+                      "Die Jahreszahlen sind Orientierung – die Grenzen gelten **nicht in jeder Region gleich**."]),
+              ("merke", "Ein neuer Werkstoff setzt sich durch, wenn man ihn **beherrscht** und der Rohstoff **erreichbar** ist – nicht einfach, weil er besser ist.")]},
+  {"id": "hallstatt", "title": "Hallstatt: Salz, Reichtum und drei Schichten", "pill": "Buch S. 31–32",
+   "blocks": [("img", "img/hallstatt.svg", "Drei Gräber nebeneinander: links ein Grab mit Schmuck, Waffen und Zierbeil, in der Mitte ein Grab mit Waffen, rechts ein einfaches Grab ohne Beigaben. Darunter die Deutung: Bergherren, Krieger, Bergknappen.", "Eigene Zeichnung nach der Beschreibung im Buch S. 31."),
+              ("ul", ["In **Hallstatt** in Oberösterreich bauten Menschen schon in der Bronzezeit **Salz** ab, in der älteren Eisenzeit im großen Stil. "
+                      "Salz machte Fleisch und Fisch **haltbar** – und es kam nur an wenigen Orten aus dem Berg. Das brachte Handel und Reichtum.",
+                      "1846 stieß der Bergmeister Johann Georg Ramsauer beim Arbeiten auf ein **Gräberfeld** mit rund tausend Gräbern. Weil dieser Fundort so viel "
+                      "hergab, nennt die Forschung die ganze ältere Eisenzeit **Hallstattzeit**.",
+                      "Die Gräber sehen sehr verschieden aus. Daraus schließt die Forschung auf **drei Schichten**: **Bergherren** mit reichen Beigaben "
+                      "(Schmuck, Waffen, Zierbeile), **Krieger** mit Waffen und **Bergknappen** mit einfachen Gräbern ohne besondere Beigaben.",
+                      "Pass beim Schließen auf: Ein Grab zeigt zuerst, was die **Hinterbliebenen** zeigen wollten. Reiche Beigaben sind ein starker **Hinweis** "
+                      "auf eine gehobene Stellung – ein Beweis sind sie nicht."]),
+              ("hint", "Salz heißt in Texten über diese Zeit oft »das weiße Gold«. Auch der Dürrnberg bei Hallein lebte davon.")]},
+  {"id": "kelten", "title": "Die Kelten, Noricum und Asterix", "pill": "Buch S. 32",
+   "blocks": [("ul", ["Die jüngere Eisenzeit heißt **La-Tène-Zeit**, nach einem Fundort am Neuenburger See in der Schweiz. In dieser Zeit lebten in weiten Teilen "
+                      "Europas Gruppen, die wir **Kelten** nennen. »Kelten« ist ein **Sammelname** für Menschen mit verwandter Sprache und Kultur – "
+                      "kein Volk mit einer Regierung.",
+                      "Im Gebiet des heutigen Österreich entstand das Königreich **Noricum**. Berühmt war sein **norisches Eisen**: hochwertig und in Rom begehrt. "
+                      "Wichtiger Handelsplatz war der **Magdalensberg** in Kärnten. **15 v. Chr.** kam Noricum zum Römischen Reich – weitgehend ohne Krieg, "
+                      "weil Handel und Verträge schon lange liefen.",
+                      "Weiter im Westen führte **Caesar** ab 58 v. Chr. Krieg gegen die keltischen Gruppen in Gallien. Was wir darüber wissen, stammt zu großen "
+                      "Teilen aus **seinem eigenen Bericht** – ein Feldherr, der seine Erfolge erklärt. Das ist eine Quelle mit Blickwinkel."]),
+              ("hint", "**Asterix** spielt genau in dieser Zeit, ist aber Unterhaltung aus dem 20. Jahrhundert: Die Hinkelsteine, der Zaubertrank und das "
+                       "»unbeugsame Dorf« sind erfunden. Brauchbar ist der Comic als Frage: Woher wissen wir überhaupt etwas über die Kelten?"),
+              ("merke", "Über die Kelten wissen wir vor allem aus **Funden** – und aus Texten ihrer **Gegner**. Beides muss man zusammenlesen.")]},
+  {"id": "ueberblick", "title": "Hochkulturen im Überblick", "pill": "Buch S. 33–34",
+   "blocks": [("tiles", [("Vier Räume, vier Flüsse", ["**Mesopotamien** (Sumerer): Euphrat und Tigris – Ur, Uruk",
+                                                      "**Niltal** (Ägypter): Nil – Memphis, Theben",
+                                                      "**Industal**: Indus – Mohenjo-Daro, Harappa",
+                                                      "**Huangtal** (Shang): Huang He – Anyang"]),
+                         ("Was sie gemeinsam haben", ["Landwirtschaft am Fluss, Bewässerung", "Städte mit Verwaltung und Vorräten",
+                                                      "Schrift oder Zeichen für Mengen und Güter", "Herrschaft, die religiös begründet wird"])]),
+              ("ul", ["Die Übersicht im Buch nennt noch die **Oxus-Kultur** am Amudarja (griechisch Oxus) in Mittelasien. Such sie im Atlas: Sie lag im Gebiet "
+                      "des heutigen Turkmenistan, Usbekistan und Afghanistan.",
+                      "Im Mittelmeerraum folgten später weitere Kulturen: die **Minoer** auf Kreta, **Mykene** auf dem griechischen Festland, die **Phöniker**, "
+                      "die **Etrusker** und schließlich **Griechen** und **Römer**. Sie haben Schrift, Handel und Bauformen weitergegeben.",
+                      "**Hochkultur** bleibt ein Vergleichsbegriff für frühe städtische Gesellschaften mit Verwaltung und Schrift. Er sagt nichts über den "
+                      "**Wert** der Menschen – auch Gruppen ohne Städte und Schrift hatten Recht, Religion und Technik."]),
+              ("hint", "Nach den Weihnachtsferien geht es weiter mit dem nächsten Meilenstein: der **Industriellen Revolution**.")]},
+  {"id": "stop3", "title": "Stopp – kannst du das?", "pill": "Buch S. 29–34", "blocks": [("reveal", I.STOPPFRAGEN[3])]},
+  ("jetzt", "Jetzt: Aufgaben 4 bis 6", "aufgaben.html#card_a4"),
  ]),
 ]
 
 SCHNELLE = [
  {"id": "partnercheck", "title": "Partnercheck – Karten zum Wiederholen", "pill": "Buch S. 25–40",
-  "blocks": [("hint", "Zu zweit: Einer liest die Frage, der andere antwortet, dann Antwort aufdecken und abhaken (Aufgabe %d)." % I.NR["a12"]), ("karten", I.PARTNERKARTEN)]},
+  "blocks": [("hint", "Zu zweit: Einer liest die Frage, der andere antwortet, dann Antwort aufdecken. Keine Abgabe, nur zum Wiederholen."), ("karten", I.PARTNERKARTEN)]},
  {"id": "stolpern", "title": "Fünf Stolpersteine", "pill": "Zum Nachdenken",
   "blocks": [("karten", I.STOLPERSTEINE)]},
  {"id": "quelle", "title": "Eine Quelle kritisch lesen", "pill": "Quellenkritik",
   "blocks": [("ul", ["**Wer** hat den Text oder das Bild gemacht – und **wann**? Gleichzeitig mit dem Geschehen oder viel später?",
                      "**Wozu**? Soll es informieren, loben, rechtfertigen oder Herrschaft begründen?",
                      "**Was** kann man daraus nur vermuten, und was lässt sich **belegen**?",
-                     "Beispiele hier: Hammurabis Sammlung (königliche Selbstdarstellung), Augustus' Tatenbericht (Selbstdarstellung), das Perikles-Gemälde von 1852 (späte Darstellung)."]),
-             ("hint", "Auch eine Lagemeldung beim Bundesheer ist eine Quelle mit Blickwinkel – sie wird mit anderen Meldungen verglichen, bevor man entscheidet.")]}, {"id": "mehr", "title": "Noch mehr wissen: Hat sich der Ackerbau überhaupt gelohnt?", "pill": "Zusatztheorie · Aufgabe 14",
+                     "Beispiele aus dieser Einheit: die Pressemeldung des Museums zu Ötzis Beil (Fachleute, aber auch Eigenwerbung), "
+                     "Caesars Bericht über den Krieg in Gallien (der Sieger erzählt) und die Gräber von Hallstatt (was die Hinterbliebenen zeigen wollten)."]),
+             ("hint", "Auch eine Lagemeldung beim Bundesheer ist eine Quelle mit Blickwinkel – sie wird mit anderen Meldungen verglichen, bevor man entscheidet.")]}, {"id": "mehr", "title": "Noch mehr wissen: Hat sich der Ackerbau überhaupt gelohnt?", "pill": "Zusatztheorie · Aufgabe %d" % I.NR["les"],
   "blocks": [("ul", ["In Teil 1 steht: Mit dem Ackerbau kam der Vorrat, und mit dem Vorrat kam alles andere. Das klingt nach einem klaren Fortschritt. "
                      "Die Forschung sieht das längst nicht so eindeutig.",
                      "Der Wirtschaftswissenschaftler **Samuel Bowles** hat 2011 durchgerechnet, wie viele Kalorien eine Stunde Feldarbeit damals "
@@ -122,12 +139,13 @@ SCHNELLE = [
                      "Warum die Menschen trotzdem umgestiegen sind, ist damit offen. Bowles vermutet soziale Gründe: Wer dicht zusammenlebt und "
                      "größere Gruppen bildet, kann sich besser organisieren – und ist im Streit mit anderen Gruppen stärker. Belegt ist das nicht."]),
              ("link", ["Spektrum: »Neolithische Revolution: Ackern, ohne satt zu werden« (09.03.2011)", I.LESE_LINK]),
-             ("hint", "Lies den Artikel selbst und mach dann Aufgabe 14. Achte auf zwei Dinge: Der Artikel nennt keinen Autornamen, nur das Kürzel "
-                      "»jd«. Und die Zahlen kommen aus einer Modellrechnung von 2011, nicht aus einer Messung.")]},
- ("jetzt", "Zu den Zusatzaufgaben 10–14", "aufgaben.html#card_a9"),
+             ("hint", "Lies den Artikel selbst und mach dann Aufgabe %d. " % I.NR["les"] +
+                      "Achte auf zwei Dinge: Der Artikel nennt keinen Autornamen, nur das Kürzel »jd«. "
+                      "Und die Zahlen kommen aus einer Modellrechnung von 2011, nicht aus einer Messung.")]},
+ ("jetzt", "Zu den Zusatzaufgaben %d bis %d" % (I.NR["z1"], I.NR["les"]), "aufgaben.html#card_z1"),
 ]
 
-TOCLAB = {"einstieg": "Einstieg", "teil1": "Teil 1 · Vorrat bis Staat", "teil2": "Teil 2 · Hammurabi", "teil3": "Teil 3 · Athen und Rom",
+TOCLAB = {"einstieg": "Einstieg", "teil1": "Teil 1 · Vorrat bis Staat", "teil2": "Teil 2 · Referat", "teil3": "Teil 3 · Metall, Salz, Kelten",
           "begriffe": "Begriffe", "kurz": "Kurz & knapp", "schnelle": "Für Schnelle"}
 
 if __name__ == "__main__":

@@ -2864,7 +2864,7 @@
   "fach": "PBGW",
   "ordner": "3bk-pbgw/k2-5-meilensteine",
   "kapitel": "K2.1–5.4",
-  "titel": "Meilensteine: Vom Vorrat zum Staat – Hochkulturen, Athen, Rom",
+  "titel": "Meilensteine: Vom Vorrat zum Staat, Metallzeiten und Kelten",
   "block": "B Meilensteine",
   "jahresplan": "E3–E5",
   "seiten": [
@@ -2876,7 +2876,7 @@
   "kapitelmenue": true,
   "fahrplan": {
    "ansicht": "kompakt",
-   "text": "Drei Stunden vom Vorrat zum Staat: Stunde 1 Landwirtschaft, Metall und frühe Staaten, Stunde 2 der 1. Test und Hammurabis Recht, Stunde 3 Athen, Rom und der Vergleich. Alles steht in EINEM Arbeitsblatt, du gibst EIN PDF ab. Keine Hausübung. Welche Stunde heute dran ist, sagt dir Prof. HOLZER.",
+   "text": "Drei Stunden vom Vorrat zum Staat: Stunde 1 Landwirtschaft, Metall und frühe Staaten, Stunde 2 Referat und Aufgabe 3 fertig, Stunde 3 die Metallzeiten, Hallstatt, die Kelten und die Hochkulturen im Überblick. Alles steht in EINEM Arbeitsblatt, du gibst EIN PDF ab. Keine Hausübung. Welche Stunde heute dran ist, sagt dir Prof. HOLZER.",
    "zeilen": [
     {
      "wann": "Stunde 1",
@@ -2912,13 +2912,8 @@
       ],
       [
        "",
-       "Aufgabe 3",
+       "Aufgabe 3 (Beginn)",
        "aufgaben.html#card_a3"
-      ],
-      [
-       "",
-       "Aufgabe 8 (Teil 1)",
-       "aufgaben.html#card_a8"
       ],
       [
        "BESPRECHEN",
@@ -2926,8 +2921,8 @@
       ]
      ],
      "buch": "Buch S. 25–39",
-     "aufgaben": "1–3, 8 (Aufgabe 8: Teil 1)",
-     "theorie": "Vom Sammeln zum Vorrat, Neue Möglichkeiten, neue Probleme, Metall, Können und Austausch, Schrift: Listen und Verwaltung, Frühe Staaten, Der gemeinsame Zeitstrahl",
+     "aufgaben": "1–3 (Aufgabe 3 wird in Stunde 2 fertig)",
+     "theorie": "Vom Sammeln zum Vorrat, Neue Möglichkeiten, neue Probleme, Metall, Können und Austausch, Schrift: Listen und Verwaltung, Frühe Staaten",
      "theorie_links": [
       [
        "Vom Sammeln zum Vorrat",
@@ -2948,32 +2943,20 @@
       [
        "Frühe Staaten",
        "theorie.html#staaten"
-      ],
-      [
-       "Der gemeinsame Zeitstrahl",
-       "theorie.html#zeitstrahl"
       ]
      ],
-     "zusatz": "Zusatz 10–14",
+     "zusatz": "Zusatz 8–10",
      "zusatz_links": [
       [
-       "Aufgabe 10 · Eine eigene Lieferliste",
-       "aufgaben.html#card_a9"
+       "Aufgabe 8 · Ötzi genauer",
+       "aufgaben.html#card_z1"
       ],
       [
-       "Aufgabe 11 · Eine KI-Antwort prüfen",
-       "aufgaben.html#card_a10"
+       "Aufgabe 9 · Keltische Sprachen heute",
+       "aufgaben.html#card_z2"
       ],
       [
-       "Aufgabe 12 · Woher kam das Kupfer?",
-       "aufgaben.html#card_a11"
-      ],
-      [
-       "Aufgabe 13 · Partnercheck",
-       "aufgaben.html#card_a12"
-      ],
-      [
-       "Aufgabe 14 · Lesen und prüfen",
+       "Aufgabe 10 · Lesen und prüfen",
        "aufgaben.html#card_les"
       ]
      ],
@@ -2981,13 +2964,17 @@
     },
     {
      "wann": "Stunde 2",
-     "titel": "Auge um Auge – aber nicht für alle: Hammurabis Recht",
-     "marke": "GRUPPENARBEIT",
-     "lesen": "1. Test · Hammurabis Rechtssammlung am Paragrafenblatt",
+     "titel": "Referat Mongolisches Reich – und Aufgabe 3 zu Ende bringen",
+     "marke": "BESPRECHEN",
+     "lesen": "Referat Mongolisches Reich hören · Aufgabe 3 fertig machen",
      "folge": [
       [
-       "",
-       "1. Test"
+       "BESPRECHEN",
+       "Weißt du noch?"
+      ],
+      [
+       "BESPRECHEN",
+       "Referat: Mongolisches Reich"
       ],
       [
        "BESPRECHEN",
@@ -2995,47 +2982,39 @@
       ],
       [
        "",
-       "Aufgabe 4",
-       "aufgaben.html#card_a4"
+       "Aufgabe 3 (fertig machen)",
+       "aufgaben.html#card_a3"
       ],
       [
        "BESPRECHEN",
        "Sicherung"
       ]
      ],
-     "buch": "Buch S. 39–40",
-     "aufgaben": "4",
-     "theorie": "Was die Regeln verraten, Recht ist nicht gleich Gleichheit",
+     "buch": "Buch S. 33–39",
+     "aufgaben": "3",
+     "theorie": "Referat: worauf du hörst, Frühe Staaten (noch einmal nachlesen)",
      "theorie_links": [
       [
-       "Was die Regeln verraten",
-       "theorie.html#regeln"
+       "Referat: worauf du hörst",
+       "theorie.html#referat"
       ],
       [
-       "Recht ist nicht gleich Gleichheit",
-       "theorie.html#gleichheit"
+       "Frühe Staaten (noch einmal nachlesen)",
+       "theorie.html#staaten"
       ]
      ],
-     "zusatz": "Zusatz 10–14",
+     "zusatz": "Zusatz 8–10",
      "zusatz_links": [
       [
-       "Aufgabe 10 · Eine eigene Lieferliste",
-       "aufgaben.html#card_a9"
+       "Aufgabe 8 · Ötzi genauer",
+       "aufgaben.html#card_z1"
       ],
       [
-       "Aufgabe 11 · Eine KI-Antwort prüfen",
-       "aufgaben.html#card_a10"
+       "Aufgabe 9 · Keltische Sprachen heute",
+       "aufgaben.html#card_z2"
       ],
       [
-       "Aufgabe 12 · Woher kam das Kupfer?",
-       "aufgaben.html#card_a11"
-      ],
-      [
-       "Aufgabe 13 · Partnercheck",
-       "aufgaben.html#card_a12"
-      ],
-      [
-       "Aufgabe 14 · Lesen und prüfen",
+       "Aufgabe 10 · Lesen und prüfen",
        "aufgaben.html#card_les"
       ]
      ],
@@ -3043,9 +3022,9 @@
     },
     {
      "wann": "Stunde 3",
-     "titel": "Losen und wählen: Athen, Rom und der Erste unter Gleichen",
-     "marke": "DISKUSSION",
-     "lesen": "Athen und Rom lesen · vergleichen · Aufstellen auf einer Skala",
+     "titel": "Metall, Salz und Kelten: Von der Kupferzeit bis zu Asterix",
+     "marke": "SELBSTSTUDIUM",
+     "lesen": "Buch S. 29–32 lesen · Metallzeiten, Hallstatt, Kelten · Buch S. 34 mit dem Atlas",
      "folge": [
       [
        "BESPRECHEN",
@@ -3061,8 +3040,8 @@
       ],
       [
        "",
-       "Aufgabe 5",
-       "aufgaben.html#card_a5"
+       "Aufgabe 4",
+       "aufgaben.html#card_a4"
       ],
       [
        "SELBSTSTUDIUM",
@@ -3070,18 +3049,13 @@
       ],
       [
        "",
+       "Aufgabe 5",
+       "aufgaben.html#card_a5"
+      ],
+      [
+       "",
        "Aufgabe 6",
        "aufgaben.html#card_a6"
-      ],
-      [
-       "",
-       "Aufgabe 7",
-       "aufgaben.html#card_a7"
-      ],
-      [
-       "",
-       "Aufgabe 8 (Teil 2)",
-       "aufgaben.html#card_a8"
       ],
       [
        "",
@@ -3093,47 +3067,39 @@
        "Sicherung"
       ]
      ],
-     "buch": "Buch S. 105–118",
-     "aufgaben": "5–8 (Aufgabe 8: Teil 2)",
-     "theorie": "Athen, Rom, Athen und Rom im Vergleich, Antike und spätere Zeiten",
+     "buch": "Buch S. 29–34",
+     "aufgaben": "4–6",
+     "theorie": "Die Metallzeiten, Hallstatt: Salz und drei Schichten, Die Kelten, Noricum und Asterix, Hochkulturen im Überblick",
      "theorie_links": [
       [
-       "Athen",
-       "theorie.html#athen"
+       "Die Metallzeiten",
+       "theorie.html#metallzeiten"
       ],
       [
-       "Rom",
-       "theorie.html#rom"
+       "Hallstatt: Salz und drei Schichten",
+       "theorie.html#hallstatt"
       ],
       [
-       "Athen und Rom im Vergleich",
-       "theorie.html#vergleich"
+       "Die Kelten, Noricum und Asterix",
+       "theorie.html#kelten"
       ],
       [
-       "Antike und spätere Zeiten",
-       "theorie.html#anschluss"
+       "Hochkulturen im Überblick",
+       "theorie.html#ueberblick"
       ]
      ],
-     "zusatz": "Zusatz 10–14",
+     "zusatz": "Zusatz 8–10",
      "zusatz_links": [
       [
-       "Aufgabe 10 · Eine eigene Lieferliste",
-       "aufgaben.html#card_a9"
+       "Aufgabe 8 · Ötzi genauer",
+       "aufgaben.html#card_z1"
       ],
       [
-       "Aufgabe 11 · Eine KI-Antwort prüfen",
-       "aufgaben.html#card_a10"
+       "Aufgabe 9 · Keltische Sprachen heute",
+       "aufgaben.html#card_z2"
       ],
       [
-       "Aufgabe 12 · Woher kam das Kupfer?",
-       "aufgaben.html#card_a11"
-      ],
-      [
-       "Aufgabe 13 · Partnercheck",
-       "aufgaben.html#card_a12"
-      ],
-      [
-       "Aufgabe 14 · Lesen und prüfen",
+       "Aufgabe 10 · Lesen und prüfen",
        "aufgaben.html#card_les"
       ]
      ],
@@ -3141,9 +3107,9 @@
     },
     {
      "wann": "Für Schnelle",
-     "lesen": "Eigene Lieferliste, KI-Fehlerjagd, Woher kam das Kupfer?, Partnercheck, Artikel lesen und prüfen",
-     "aufgaben": "Zusatz 10–14",
-     "zeit": "ca. 41 min",
+     "lesen": "Ötzi genauer recherchieren, keltische Sprachen heute, Artikel lesen und prüfen",
+     "aufgaben": "Zusatz 8–10",
+     "zeit": "ca. 28 min",
      "abgabe": "freiwillig"
     },
     {
@@ -3153,14 +3119,17 @@
    ]
   },
   "dateien": {
-   "stand": "27.11.2026",
+   "stand": "04.12.2026",
    "zip": "26-27-3BK-K2.1-5.4-Meilenst-v3.zip",
    "liste": [
-    "GitHub: theorie.html, aufgaben.html, quiz.html, check.html (v7)",
+    "GitHub: theorie.html, aufgaben.html, quiz.html, check.html (v8)",
     "Lösungsseite (Artifact, privat) mit Präsentation, Kalender, Gruppen",
-    "26-27-3BK-K2.1-5.4-Meilenst-TH-AB-v3.docx (Stand 31.10., passt nicht mehr zur Nummerierung)",
-    "26-27-3BK-K2.1-5.4-Meilenst-Druck-Para-v1.pdf, -Druck-Karten-v1.pdf",
-    "PPTX und Word-Loesung gehoeren seit 27.11.2026 nicht mehr zum Paket (bhak-kern 7); die alten Dateien v3/v4 bleiben nur im Archiv"
+    "26-27-3BK-K2.1-5.4-Meilenst-TH-Unterricht-v4.pptx",
+    "26-27-3BK-K2.1-5.4-Meilenst-TH-Lehrer-v3.pptx",
+    "26-27-3BK-K2.1-5.4-Meilenst-TH-Kadetten-v3.pptx",
+    "26-27-3BK-K2.1-5.4-Meilenst-TH-AB-v3.docx",
+    "26-27-3BK-K2.1-5.4-Meilenst-TH-Loesung-v3.docx",
+    "26-27-3BK-K2.1-5.4-Meilenst-TH-Fachwissen-v3.docx"
    ]
   },
   "lehrerseite": "https://claude.ai/artifact/RknDezX91aGrafrUFaqtJd",

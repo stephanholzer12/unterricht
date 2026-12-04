@@ -1,28 +1,30 @@
-"""PBGW 3BK · Meilensteine, Hochkulturen, frühe Staaten, Athen und Rom – 3 Stunden (v3).
+"""PBGW 3BK · Meilensteine: Vom Vorrat zum Staat, Metallzeiten, Hallstatt und die Kelten – 3 Stunden (v8).
 Trauner PBGW 3: Kap. »Meilensteine der Entwicklungsgeschichte: Ur- und Frühgeschichte – Hochkulturen« (S. 23–44) = Buchkapitel K2.1–2.3 (3.1–3.5),
 # Seitenangaben immer nur nach dem Trauner-Schulbuch (Projekt-Einstellung Stephan).
-Jahresplan v14: E3, E4, E5 (je 2 Std. = 6 Std. brutto), K01, K02, K04, K05, K06, K08, N01, N02, P3, P4, SDG 2. Stephan: 3 Termine (Mo 16.11., 23.11., 30.11.2026),
-am 23.11. 20 min Test (Stoff kommt von Stephan) + 4 min Organisation. Annahme 50 min je Stunde.
+Jahresplan v14: E3, E4, E5, K01, K02, K04, K05, K06, K08, N01, N02, P3, P4, SDG 2. Annahme 50 min je Stunde.
+Umbau 04.12.2026 (Stephan): Aufgaben 1–3 bleiben (die Kadetten arbeiten daran), alle übrigen Aufgaben neu nach dem Buch.
+Stunde 2 (Mo 14.12.): Referat »Mongolisches Reich« (15 min) und Aufgabe 3 fertig. Stunde 3 (Mo 21.12.): Metallzeiten, Hallstatt,
+Kelten und die Hochkulturen-Übersicht (Buch S. 29–34). Hammurabi, Athen und Rom sind aus der Einheit herausgenommen.
 Grundlage: ChatGPT-Auftrag »26-27-3BK-Meilenst-ChatGPT-v2.md« (29.10.2026): Ablauf, Texte T1–T6, Aufgaben A1–A8, Quizpool – von Claude nach dem Regelwerk
 (14. Fassung, 29.10.2026) umgesetzt und gegengeprüft. Trauner S. 109–115 am 01.11.2026 anhand von Buchfotos abgeglichen; S. 105–108 und 116–118 liegen nicht vor.
 Eine Quelle für Handy-Seiten, Word, PPPs und Lösungsmappe.
 Auswahlfelder: richtige Antwort an 1. Stelle (Anzeige gemischt), außer das 4. Element eines Feldes ist False (feste Reihenfolge)."""
 
-STAND = "27.11.2026"
-V = "v7"                       # v1/v2 = ChatGPT-Auftrag und -Paket; v3 = erste Umsetzung durch Claude
+STAND = "04.12.2026"
+V = "v8"                       # v1/v2 = ChatGPT-Auftrag und -Paket; v3 = erste Umsetzung durch Claude
 ORDNER = "3bk-pbgw/k2-5-meilensteine"
 BASE = "https://stephanholzer12.github.io/unterricht/"
 URL = BASE + ORDNER + "/"
 KLASSE_URL = BASE + "3bk-pbgw/"
-EYEBROW = "PBGW · 3BK · Meilensteine, Hochkulturen und antike Vorbilder"
-TITEL = "Vom Vorrat zum Staat – Hochkulturen, Athen und Rom"
-KURZTITEL = "Meilensteine: Vom Vorrat zum Staat – Hochkulturen, Athen, Rom"
-BUCH = "Buch S. 23–44 und S. 105–118"
+EYEBROW = "PBGW · 3BK · Meilensteine: Vom Vorrat zum Staat"
+TITEL = "Vom Vorrat zum Staat – Hochkulturen, Metall und Kelten"
+KURZTITEL = "Meilensteine: Vom Vorrat zum Staat, Metallzeiten und Kelten"
+BUCH = "Buch S. 23–44"
 KEY = "26-27-3BK-K2.1-5.4-Meilenst-TH-Handy-v1"
 CHECK_KEY = "26-27-3BK-K2.1-5.4-Meilenst-Lernseite-Check-v1"
 PRAEFIX = "26-27-3BK-K2.1-5.4-Meilenst"
 KAP = "K2.1–5.4"
-TEST = "Mo 23.11.2026"
+TEST = "Mo 23.11.2026 (erledigt)"
 LEITFRAGE = "Wie organisieren Menschen Versorgung, Macht und Mitbestimmung, wenn Gemeinschaften größer werden?"
 
 # Medien: (Titel, Quelle, Dauer, Link[, "sim"|"audio"]). Nur geprüfte Links sind freigegeben.
@@ -38,16 +40,17 @@ def zeigen(key, lehrer=False):
 
 
 KLASSEN = ["3BK"]
-_D = {1: "Mo 16.11.", 2: "Mo 23.11.", 3: "Mo 30.11."}
+_D = {1: "Mo 16.11.", 2: "Mo 14.12.", 3: "Mo 21.12."}
 DATEN = {k: dict(_D) for k in KLASSEN}
 TEIL_STUNDE = {t: {k: t for k in KLASSEN} for t in (1, 2, 3)}
-TEILNAME = {1: "Teil 1 · Vom Vorrat zum frühen Staat", 2: "Teil 2 · Hammurabis Rechtssammlung", 3: "Teil 3 · Athen und Rom"}
-TEILBUCH = {1: "Buch S. 25–39", 2: "Buch S. 39–40", 3: "Buch S. 105–118"}
+TEILNAME = {1: "Teil 1 · Vom Vorrat zum frühen Staat", 2: "Teil 2 · Referat und Aufgabe 3",
+            3: "Teil 3 · Metallzeiten, Hallstatt und die Kelten"}
+TEILBUCH = {1: "Buch S. 25–39", 2: "Buch S. 33–39", 3: "Buch S. 29–34"}
 
 # Stundentitel: kreativ, mit Fachteil nach dem Doppelpunkt (Standard 15.11.2026)
 STUNDENTITEL = {1: "Vom Korn zur Macht: Wie aus Dörfern Staaten wurden",
-                2: "Auge um Auge – aber nicht für alle: Hammurabis Recht",
-                3: "Losen und wählen: Athen, Rom und der Erste unter Gleichen"}
+                2: "Referat Mongolisches Reich – und Aufgabe 3 zu Ende bringen",
+                3: "Metall, Salz und Kelten: Von der Kupferzeit bis zu Asterix"}
 
 
 def wann(teil=None):
@@ -57,10 +60,7 @@ def wann(teil=None):
 
 # ======================================================================= Aufgaben
 # Offene Erklärungen »man« (Lehrkraft bewertet), Stichwörter nur als Schreibhilfe. Auswahlfelder und eindeutige Zuordnungen prüft die Seite selbst.
-ZB = ["10.000–8000 v. Chr.", "4000–3000 v. Chr.", "2000–1500 v. Chr.", "600–400 v. Chr.", "100 v. Chr.–100 n. Chr.", "400–500 n. Chr."]
 SEL3 = ["Mesopotamischer Stadtstaat", "Ägyptisches Flächenkönigtum", "beide"]
-FOLGE = ["Das Auge des Täters wird zerstört", "Eine Mine Silber wird gezahlt", "Die Hälfte des Kaufpreises wird gezahlt"]
-LOS = ["Los", "Wahl"]
 
 T = [
  # ======================================================= Teil 1 · Stunde 1
@@ -104,9 +104,9 @@ T = [
   "kriterien": ["drei begründete Zusammenhänge mit »weil«", "ein neues Problem genannt", "keine Einbahnstraße: weitere Bedingungen genannt"],
   "tip": ["Neue Möglichkeiten, neue Probleme", "theorie.html#probleme"], "besprechen": True},
 
- {"id": "a3", "img": "img/karte.png", "tipp1": 'Geh die Aussagen einzeln durch und frag dich: Gilt das nur für Uruk, nur für Ägypten – oder für beide?', "karteD": {'text': ['Mesopotamien liegt zwischen **Euphrat und Tigris**, Ägypten am **Nil**.', 'In Mesopotamien werden einzelne Städte mit ihrem Umland zu eigenen Staaten (Stadtstaat).', 'In Ägypten entsteht ein Königtum über das ganze Flusstal (Flächenkönigtum).'], 'bild': ['img/karte.png', 'Schemakarte: Nil, Euphrat und Tigris mit den frühen Städten']}, "tipp3": 'Lies im Buch S. 33–39 die Abschnitte zu Mesopotamien und Ägypten.', "nr": 3, "title": "Zwei frühe Organisationsformen", "src": "Buch S. 33–39", "own": True, "tag": "Stunde 1", "h": 1, "zeit": 7,
+ {"id": "a3", "img": "img/karte.png", "tipp1": 'Geh die Aussagen einzeln durch und frag dich: Gilt das nur für Uruk, nur für Ägypten – oder für beide?', "karteD": {'text': ['Mesopotamien liegt zwischen **Euphrat und Tigris**, Ägypten am **Nil**.', 'In Mesopotamien werden einzelne Städte mit ihrem Umland zu eigenen Staaten (Stadtstaat).', 'In Ägypten entsteht ein Königtum über das ganze Flusstal (Flächenkönigtum).'], 'bild': ['img/karte.png', 'Schemakarte: Nil, Euphrat und Tigris mit den frühen Städten']}, "tipp3": 'Lies im Buch S. 33–39 die Abschnitte zu Mesopotamien und Ägypten.', "nr": 3, "title": "Zwei frühe Organisationsformen", "src": "Buch S. 33–39", "own": True, "tag": "Stunde 1 und 2", "h": 2, "zeit": 23,
   "q": "Zwei Wege, ein Gemeinwesen zu organisieren: die Stadt Uruk und das Königtum am Nil. Ordnet zu zweit zu und vergleicht.",
-  "hint": "Auf Karte und Zeichnung findest du Nil, Euphrat und Tigris. Info: Theorieteil »Frühe Staaten: Stadtstaat und Flächenkönigtum«",
+  "hint": "Begonnen in Stunde 1, fertig in Stunde 2. Auf Karte und Zeichnung findest du Nil, Euphrat und Tigris. Info: Theorieteil »Frühe Staaten: Stadtstaat und Flächenkönigtum«",
   "type": "multi",
   "fields": [["s1", "a) Eine Stadt mit ihrem Umland bildet einen eigenen Staat.", SEL3, False],
              ["s2", "Ein Königtum umfasst ein langes Flusstal mit vielen Siedlungen.", SEL3, False],
@@ -137,198 +137,152 @@ T = [
   "tip": ["Frühe Staaten: Stadtstaat und Flächenkönigtum", "theorie.html#staaten"], "besprechen": True},
 
  # ======================================================= Teil 2 · Stunde 2
- {"id": "a4", "tipp1": 'Achte darauf, wer das Opfer ist. Dieselbe Tat, drei verschiedene Folgen – daran hängt die ganze Aufgabe.', "karteD": {'text': ['Die Sammlung ordnet das Zusammenleben: Wer Schaden anrichtet, haftet dafür.', 'Die Rechtsfolge hängt aber vom **Stand des Opfers** ab: Bürgersohn, muškēnum oder Knecht.', 'Aufgeschriebenes Recht heißt also noch lange nicht gleiches Recht für alle.']}, "tipp3": 'Lies im Buch S. 39–40 die Paragrafen und den Text dazu.', "nr": 4, "title": "Hammurabi: Ordnung, Verantwortung und Ungleichheit", "src": "Buch-Aufgabe S. 40", "own": False, "tag": "Stunde 2", "h": 2, "zeit": 9,
-  "q": "Auf dem Blatt stehen fünf Paragrafen in einer Arbeitsfassung. Lest sie zu zweit und arbeitet heraus, was dieses Recht ordnet – und für wen es nicht gleich gilt.",
-  "hint": "Neu formuliert nach der Buch-Aufgabe S. 40 (Nr. 1, 7, 10), auf fünf Paragrafen gekürzt (§ 53, 196, 198, 199, 233). Info: Theorieteil »Was die Regeln verraten« und »Recht ist nicht gleich Gleichheit«",
-  "type": "multi",
-  "fields": [["damm", "a) § 53 regelt das Problem …"],
-             ["f196", "b) § 196: Opfer ist ein Bürgersohn", FOLGE, False], ["f198", "§ 198: Opfer gehört einer mittleren Schicht an (muškēnum – kein Vollbürger)", FOLGE, False], ["f199", "§ 199: Opfer ist der Knecht (versklavte Mensch) eines Bürgers", FOLGE, False],
-             ["entsch", "c) Das entscheidet über die Rechtsfolge", ["Der gesellschaftliche Stand des Opfers", "Die Schwere der Verletzung", "Das Geschlecht des Täters", "Der Ort der Tat"]],
-             ["eigentum", "d) Beleg für den Schutz von Eigentum oder wirtschaftlichen Interessen"],
-             ["gleich", "e) Schriftliches Recht ↔ Rechtsgleichheit (1–2 Sätze)"],
-             ["zeigt", "f) Die Sammlung zeigt …"], ["offen", "g) Das lässt sich aus der Sammlung allein nicht feststellen:"]],
-  "chk": {"damm": {"kw": [["Damm, Überschwemmung oder Getreide", r"damm|deich|feld|überschwemm|ueberschwemm|getreide|nachbar|verantwort|ersatz|instand|schaden"]], "man": True},
-          "f196": {"sel": FOLGE[0]}, "f198": {"sel": FOLGE[1]}, "f199": {"sel": FOLGE[2]}, "entsch": {"sel": "Der gesellschaftliche Stand des Opfers"},
-          "eigentum": {"kw": [["§ und Begründung", r"damm|getreide|§|wand|baumeister|kaufpreis|silber|ersatz|haft|eigentum|mine|feld"]], "man": True},
-          "gleich": {"kw": [["Regel ≠ gleiche Rechte", r"nicht gleich|ungleich|unterschied|stand|status|rang|bürger|knecht|trotzdem|aber|obwohl|schriftlich|geschrieben"]], "man": True},
-          "zeigt": {"kw": [["Aussage über Gesellschaft", r"ungleich|hierarch|status|stand|eigentum|ordnung|konflikt|haftung|könig|koenig|verantwort"]], "man": True},
-          "offen": {"kw": [["Grenze der Quelle", r"anwend|alltag|tatsächlich|tatsaechlich|wirklich|jeder fall|gericht|entschied|praxis|befolgt|durchgesetzt"]], "man": True}},
-  "sol": [["Musterlösung", ["a) Wer seinen Damm nicht instand hält und dadurch fremde Felder überschwemmt, muss das vernichtete Getreide ersetzen: Infrastruktur und Verantwortung gegenüber Nachbarn.",
-                          "b) § 196: dem Täter wird ein Auge zerstört (Vergeltung) · § 198: eine Mine Silber · § 199: die Hälfte des Kaufpreises (der versklavte Mensch wird als Eigentum behandelt).",
-                          "c) Der gesellschaftliche Stand des Opfers – bei gleicher Verletzung unterschiedliche Folgen.",
-                          "d) z. B. § 53 (Getreide wird ersetzt) · § 233 (der Baumeister muss eine mangelhafte Wand auf eigene Kosten instand setzen) · § 199 (Zahlung an den Besitzer).",
-                          "e) Eine schriftliche Regel macht Folgen berechenbar, sagt aber nichts darüber, ob alle gleich behandelt werden: Hier hängt die Rechtsfolge vom Stand ab.",
-                          "f) Die Sammlung zeigt, welche Konflikte geordnet werden sollten und dass die Gesellschaft hierarchisch war; ob jeder Fall im Alltag genau so entschieden wurde, können wir aus ihr allein nicht feststellen.",
-                          "Hinweis: »Auge um Auge« ist eine Form der Vergeltung; daneben stehen Ausgleichszahlungen. Die Sammlung ist eine Darstellung königlicher Ordnung, keine Gerichtsakte."]]],
-  "fsol": {"damm": "Damm nicht instand → fremde Felder überschwemmt → Getreide ersetzen", "eigentum": "§ 53 oder § 233 (Haftung), § 199 (Zahlung an den Besitzer)",
-           "gleich": "Schriftlich ≠ gleich: Folge hängt vom Stand ab", "zeigt": "… hierarchische Gesellschaft und geordnete Konflikte", "offen": "… jeder Fall im Alltag so entschieden wurde"},
-  "kriterien": ["Gleiche Verletzung – ungleiche Folgen erkannt", "Eigentumsschutz mit Beleg", "Regel ≠ Gleichheit erklärt", "Grenze der Quelle genannt"],
-  "tab": [["§", "Arbeitsfassung (vereinfacht)"], ["53", "Wer den Damm seines Feldes nicht instand hält und dadurch andere Felder überschwemmt, ersetzt das vernichtete Getreide."],
-          ["196", "Wird einem Bürgersohn ein Auge zerstört, wird dem Täter ein Auge zerstört."], ["198", "Wird das Auge eines Untergebenen zerstört, ist eine Mine Silber zu zahlen."],
-          ["199", "Wird das Auge des Knechtes eines Bürgers zerstört, ist die Hälfte seines Kaufpreises zu zahlen."],
-          ["233", "Baut ein Baumeister eine Wand nicht fest genug und zeigt sie Schäden oder droht einzustürzen, muss er sie auf eigene Kosten instand setzen."]],
-  "tabnote": "Sprachlich vereinfachte Arbeitsfassung nach Buch S. 40, kein wörtliches Zitat. Eine Mine ist eine Gewichts- und Recheneinheit für Silber.",
-  "tip": ["Was die Regeln verraten", "theorie.html#regeln"], "besprechen": True},
+ # ---------------------------------------------------------------- Stunde 3: Metallzeiten, Hallstatt, La-Tène (Buch S. 29–32, 34)
+ {"id": "a4", "img": "img/metall.svg",
+  "tipp1": "Die Jahreszahlen stehen in der Tabelle im Buch. Du musst sie nicht auswendig können – nur richtig zuordnen.",
+  "karteD": {"text": ["Die Epochen heißen nach dem Werkstoff: **Stein – Kupfer – Bronze – Eisen**.",
+                      "**Bronze** ist eine Legierung aus etwa 90 % Kupfer und 10 % Zinn: härter und fester als Stein.",
+                      "**Eisen** setzte sich durch, weil die Erze fast überall vorkommen – Bronze brauchte Zinn aus der Ferne."],
+             "bild": ["img/metall.svg", "Zeitleiste: Steinzeit, Kupferzeit, Bronzezeit, Eisenzeit mit ihren Jahreszahlen"]},
+  "tipp3": "Lies im Buch S. 29 die Tabelle und die Randspalte mit den vier Zeitaltern.",
+  "nr": 4, "title": "Die Metallzeiten ordnen", "src": "Buch S. 29–30", "own": False, "tag": "Stunde 3", "h": 3, "zeit": 7,
+  "hd": "A", "niveau": 1, "ziel": 2, "type": "multi", "besprechen": True,
+  "q": "Schlag die Übersicht im Buch auf S. 29 auf. Ordne jeder Epoche ihre Zeit zu und beantworte dann b) bis d).",
+  "hint": "Die Zeiten stehen in der Tabelle, die Werkstoffe in der Randspalte. Info: Buch S. 29–30 und Theorieteil »Die Metallzeiten«",
+  "fields": [["m1", "a) Frühe Bronzezeit (Hockergräberkultur)", ["2300–1600 v. Chr.", "1600–1300 v. Chr.", "1300–750 v. Chr.", "750–400 v. Chr.", "400–15 v. Chr."]],
+             ["m2", "Mittlere Bronzezeit (Hügelgräberkultur)", ["1600–1300 v. Chr.", "2300–1600 v. Chr.", "1300–750 v. Chr.", "750–400 v. Chr.", "400–15 v. Chr."]],
+             ["m3", "Späte Bronzezeit (Urnenfelderkultur)", ["1300–750 v. Chr.", "2300–1600 v. Chr.", "1600–1300 v. Chr.", "750–400 v. Chr.", "400–15 v. Chr."]],
+             ["m4", "Ältere Eisenzeit (Hallstattzeit)", ["750–400 v. Chr.", "2300–1600 v. Chr.", "1600–1300 v. Chr.", "1300–750 v. Chr.", "400–15 v. Chr."]],
+             ["m5", "Jüngere Eisenzeit (La-Tène-Zeit)", ["400–15 v. Chr.", "2300–1600 v. Chr.", "1600–1300 v. Chr.", "1300–750 v. Chr.", "750–400 v. Chr."]],
+             ["reihe", "b) In welcher Reihenfolge kamen die Werkstoffe?",
+              ["Stein – Kupfer – Bronze – Eisen", "Kupfer – Stein – Bronze – Eisen", "Bronze – Kupfer – Eisen – Stein", "Eisen – Bronze – Kupfer – Stein"]],
+             ["eisen", "c) Warum setzte sich Eisen gegen die Bronze durch? (1 Satz)"],
+             ["oe", "d) Zwei Orte in Österreich, die im Buch zu den Metallzeiten vorkommen"]],
+  "chk": {"m1": {"sel": "2300–1600 v. Chr."}, "m2": {"sel": "1600–1300 v. Chr."}, "m3": {"sel": "1300–750 v. Chr."},
+          "m4": {"sel": "750–400 v. Chr."}, "m5": {"sel": "400–15 v. Chr."},
+          "reihe": {"sel": "Stein – Kupfer – Bronze – Eisen"},
+          "eisen": {"kw": [["die Erze sind weit verbreitet und leicht verfügbar", r"erz|verbreit|verfügbar|verfuegbar|überall|ueberall|leicht|häufig|haeufig|kein zinn"]], "man": True},
+          "oe": {"kw": [["zwei Orte aus dem Buch", r"mitterberg|bischofshofen|hallstatt|dürrnberg|duerrnberg|magdalensberg|wildon|bockberg|gratkorn|kanzelkogel|noricum|salzburg|graz"]], "man": True}},
+  "fsol": {"eisen": "Eisenerz gibt es fast überall – Zinn für Bronze musste von weit her kommen",
+           "oe": "z. B. Mitterberg bei Bischofshofen (Kupfer) und Hallstatt (Salz, Eisenzeit)"},
+  "sol": [["Musterlösung", [
+    "a) Frühe Bronzezeit 2300–1600 · Mittlere Bronzezeit 1600–1300 · Späte Bronzezeit 1300–750 · Ältere Eisenzeit (Hallstatt) 750–400 · "
+    "Jüngere Eisenzeit (La-Tène) 400–15 v. Chr.",
+    "b) Stein – Kupfer – Bronze – Eisen. Die Kupferzeit (ca. 3500–2300 v. Chr.) zählt im Buch noch zur Jungsteinzeit.",
+    "c) Weil die Eisenerze weit verbreitet und leicht verfügbar sind. Bronze brauchte Zinn, das es nur an wenigen Orten gab (z. B. Cornwall).",
+    "d) Mitterberg bei Bischofshofen (europaweit bedeutendes Kupfervorkommen), Hallstatt (Salz), Dürrnberg bei Salzburg, Magdalensberg in Kärnten, "
+    "Bockberg bei Wildon und Kanzelkogel bei Gratkorn in der Steiermark."]]],
+  "tip": ["Die Metallzeiten", "theorie.html#metallzeiten"]},
 
- # ======================================================= Teil 3 · Stunde 3
- {"id": "a5", "img": "img/athen.png", "tipp1": 'Zähl auf, wer in Athen nicht mitentscheiden durfte – das ist die halbe Antwort.', "karteD": {'text': ['In Athen entscheidet die **Volksversammlung**, viele Ämter werden **verlost**.', 'Mitentscheiden durften nur erwachsene männliche Bürger.', 'Frauen, Metöken und versklavte Menschen waren ausgeschlossen.'], 'bild': ['img/athen.png', 'Athen: Volksversammlung, Rat und Ämter – und wer ausgeschlossen war']}, "tipp3": 'Lies im Buch S. 111 den Abschnitt über die athenische Demokratie.', "nr": 5, "title": "Athen: Wer gehört zum entscheidenden Volk?", "src": "Buch S. 111 (Athen)", "own": False, "tag": "Stunde 3", "h": 3, "zeit": 7,
-  "q": "Wer hat in Athen wirklich mitentschieden? Arbeitet zu zweit mit dem Schaubild und dem Theorie-Teil.",
-  "hint": "Eigene Aufgabe zum Thema (Buch S. 109–111). Bilder von Athen sind meist spätere Darstellungen, keine Augenzeugenbilder. Info: Theorieteil »Athen: direkte Beteiligung mit Grenzen«",
-  "type": "multi",
-  "fields": [["einr", "a) Hier entscheiden Bürger unmittelbar", ["Volksversammlung", "Areopag", "Heer", "Rat der 500"]],
-             ["rat", "b) Rat der 500", LOS, False], ["arch", "Archonten (hohe Beamte)", LOS, False], ["strat", "Strategen (Heerführer)", LOS, False],
-             ["aus", "c) Drei Gruppen ohne politische Mitbestimmung"],
-             ["at", "d) Österreich heute: Wer entscheidet, welche Kontrolle?"],
-             ["urteil", "e) Dein Urteilssatz"]],
-  "chk": {"einr": {"sel": "Volksversammlung"}, "rat": {"sel": "Los"}, "arch": {"sel": "Los"}, "strat": {"sel": "Wahl"},
-          "aus": {"kw": [["Frauen", r"frau"], ["Versklavte", r"sklav|versklav|knecht"], ["Fremde (Metöken)", r"fremd|metök|metoek|ausländ|auslaend|zugezogen"]], "man": True},
-          "at": {"kw": [["Parlament oder Wahlen", r"parlament|nationalrat|gewählt|gewaehlt|abgeordnete|wahl|vertreter|verfassung|gericht|kontroll"]], "man": True},
-          "urteil": {"kw": [["Beteiligung und Grenze", r"bürger|buerger|beteilig|begrenzt|eingeschränkt|eingeschraenkt|ausgeschlossen|männer|maenner|weitreichend"]], "man": True}},
-  "sol": [["Musterlösung", ["a) Volksversammlung (die berechtigten erwachsenen männlichen Bürger entscheiden selbst).",
-                          "b) Rat der 500: Los · Archonten: Los · Strategen: Wahl (viele Ämter wurden gelost, die Heerführer gewählt).",
-                          "c) Frauen, Versklavte, Fremde (Metöken).",
-                          "d) In Österreich wählen die Wahlberechtigten Vertreter; diese wirken an der Gesetzgebung mit und kontrollieren die Regierung. Es gibt Rechtsbindung und Kontrolle. Auch heute haben nicht alle Einwohner automatisch alle Wahlrechte (z. B. Staatsbürgerschaft, Wahlalter).",
-                          "e) Athen war für seine Bürger weitreichend partizipativ. Nach heutigen Maßstäben war die politische Gleichberechtigung stark begrenzt."]]],
-  "fsol": {"aus": "Frauen · Versklavte · Fremde (Metöken)", "at": "gewählte Vertreter, Parlament kontrolliert, rechtliche Bindung",
-           "urteil": "… weitreichend partizipativ … stark begrenzt"},
-  "kriterien": ["unmittelbare Entscheidung erklärt", "Los und Wahl unterschieden", "drei ausgeschlossene Gruppen", "Vergleich nennt Vertretung und Kontrolle"],
-  "tip": ["Athen: direkte Beteiligung mit Grenzen", "theorie.html#athen"], "besprechen": True},
+ {"id": "a5", "tipp1": "Schau auf die Beigaben: Was jemand ins Grab mitbekommt, sagt etwas über seine Stellung im Leben.",
+  "karteD": {"text": ["In **Hallstatt** machte **Salz** Fleisch haltbar – deshalb häufte sich dort Reichtum an.",
+                      "Aus den Gräbern lassen sich **drei Schichten** ablesen: Bergherren, Krieger, Bergknappen.",
+                      "Was im Grab liegt, zeigt die **Stellung** – nicht den ganzen Menschen."],
+             "bild": ["img/hallstatt.svg", "Drei Gräber nebeneinander: reiche Beigaben, Waffen, einfaches Grab"]},
+  "tipp3": "Lies im Buch S. 31 die Randspalte über die drei sozialen Schichten.",
+  "nr": 5, "title": "Hallstatt: Was die Gräber verraten", "src": "Buch-Aufgabe S. 31", "own": False, "tag": "Stunde 3", "h": 3, "zeit": 7,
+  "hd": "C", "niveau": 2, "ziel": 3, "type": "multi", "besprechen": True,
+  "q": "Lies im Buch S. 31 über Hallstatt. Ordne dann die Gräber den drei Schichten zu und beantworte b) bis d).",
+  "hint": "Die drei Schichten stehen in der Randspalte, das Salz im Haupttext. Info: Buch S. 31 und Theorieteil »Hallstatt: Salz, Reichtum und drei Schichten«",
+  "fields": [["g1", "a) Reiche Beigaben: Schmuck, Waffen und Zierbeile mit aufgesetzten Figuren",
+              ["Bergherren und ihre Familien", "Krieger", "Bergknappen"]],
+             ["g2", "Waffen als Beigaben", ["Krieger", "Bergherren und ihre Familien", "Bergknappen"]],
+             ["g3", "Einfache Gräber ohne besondere Beigaben", ["Bergknappen", "Bergherren und ihre Familien", "Krieger"]],
+             ["salz", "b) Warum brachte gerade Salz Reichtum? (1 Satz)"],
+             ["schluss", "c) Warum kann man aus Gräbern auf Schichten schließen – und wo ist die Grenze dieses Schlusses?"],
+             ["heute", "d) Welche Materialien werden heute vor allem für Maschinen, Geräte und Werkzeuge verwendet? Nenne drei."]],
+  "chk": {"g1": {"sel": "Bergherren und ihre Familien"}, "g2": {"sel": "Krieger"}, "g3": {"sel": "Bergknappen"},
+          "salz": {"kw": [["Salz machte Fleisch haltbar", r"haltbar|konserv|fleisch|über-?lebensmittel|ueber-?lebensmittel|verderb|selten|handel"]], "man": True},
+          "schluss": {"kw": [["der Unterschied in den Beigaben", r"beigabe|unterschied|reich|arm|aufwand|schmuck|waffe|einfach"],
+                             ["eine Grenze (nicht, nur, unsicher)", r"nicht|nur|unsicher|vermut|deutung|wissen wir nicht|sagt nichts"]], "man": True},
+          "heute": {"kw": [["drei heutige Werkstoffe", r"stahl|eisen|alumin|kunststoff|plastik|kupfer|titan|beton|carbon|silizium|verbundstoff"]], "man": True}},
+  "fsol": {"salz": "Salz machte Fleisch haltbar und war selten – wer es abbaute, wurde reich",
+           "schluss": "Die Beigaben unterscheiden sich stark; sie zeigen aber die Stellung, nicht das ganze Leben",
+           "heute": "z. B. Stahl, Aluminium, Kunststoffe"},
+  "sol": [["Musterlösung", [
+    "a) Reiche Beigaben → Bergherren und ihre Familien · Waffen → Krieger · einfache Gräber → Bergknappen (die größte Gruppe).",
+    "b) Salz machte Fleisch haltbar – ein »Über-Lebensmittel«. Die Salzbergwerke waren selten, darum häufte sich in Hallstatt Reichtum an.",
+    "c) Wer Macht und Besitz hatte, bekam aufwendigere Beigaben mit. Grenze: Grabbeigaben zeigen, was die Hinterbliebenen zeigen wollten – "
+    "nicht den ganzen Alltag. Und es sind nur die Gräber erhalten, die gefunden wurden.",
+    "d) Heute vor allem Stahl und andere Eisenlegierungen, Aluminium, Kunststoffe, dazu Kupfer, Titan und Verbundwerkstoffe."]]],
+  "tip": ["Hallstatt: Salz, Reichtum und drei Schichten", "theorie.html#hallstatt"]},
 
- {"id": "a6", "tipp1": 'Frag nicht, welche Ämter es gibt, sondern wer das Heer und das letzte Wort hat.', "karteD": {'text': ['In der Republik teilen sich Ämter, Senat und Volksversammlungen die Macht.', 'Augustus lässt all das bestehen – er hat aber das **Heer** und die wichtigsten Befugnisse in der Hand.', 'Nach außen sieht es aus wie vorher. Das ist der Trick am **Prinzipat**.'], 'bild': ['img/rom.svg', 'Von der Republik zum Prinzipat: dieselben Einrichtungen, andere Macht']}, "tipp3": 'Lies im Buch S. 114 den Abschnitt über Caesar und Augustus.', "nr": 6, "title": "Augustus: Aussage und Machtverteilung", "src": "Buch S. 114 (Caesar und Augustus)", "own": False, "tag": "Stunde 3", "h": 3, "zeit": 6,
-  "q": "Augustus schreibt in seinem Tatenbericht: Er habe die Macht an Senat und Volk zurückgegeben, sein Vorrang beruhe nur auf seinem Ansehen. Prüft zu zweit, ob das zur wirklichen Machtverteilung passt.",
-  "hint": "Arbeitsfassung des Tatenberichts (Res gestae), sprachlich vereinfacht. Info: Theorieteil »Rom: Republik und Machtkonzentration«",
-  "type": "multi",
-  "fields": [["name", "a) Augustus nannte sich selbst", ["Princeps – Erster unter Gleichen", "König", "Diktator auf Lebenszeit", "Gott"]],
-             ["eindruck", "b) Diesen Eindruck will er erzeugen"], ["macht", "c) Machtmittel und Befugnisse bei Augustus"], ["quelle", "d) Nützlich, aber zu prüfen, weil …"]],
-  "chk": {"name": {"sel": "Princeps – Erster unter Gleichen"},
-          "eindruck": {"kw": [["Friedensstifter oder Wiederhersteller", r"frieden|wiederherst|republik|ordnung|bürgerkrieg|buergerkrieg|senat|volk|zurückgeg|zurueckgeg|bescheiden|rechtmäßig|rechtmaessig"]], "man": True},
-          "macht": {"kw": [["Heer, Provinzen oder Ämter", r"heer|militär|militaer|oberbefehl|provinz|konsul|tribun|befugnis|senat|ehrenname|macht"]], "man": True},
-          "quelle": {"kw": [["Selbstdarstellung", r"selbstdarstell|eigen|perspektive|sicht|bild|wollte|überprüf|ueberpruef|vergleich|andere quellen|nicht neutral|interesse"]], "man": True}},
-  "sol": [["Musterlösung", ["a) Princeps (»Erster unter Gleichen«), nicht König.",
-                          "b) Er stellt sich als Friedensstifter dar, der die Republik wiederhergestellt und die Macht zurückgegeben hat; sein Vorrang beruhe nur auf Ansehen.",
-                          "c) Entscheidend sind seine militärische Macht (Oberbefehl über das Heer, Statthalterschaft in wichtigen Provinzen) und weitreichende Befugnisse: wichtige Amtsgewalten, die sonst auf mehrere Ämter verteilt waren (Konsul, Volkstribun). Der Ehrenname Augustus und der Titel Princeps stützten sein Ansehen, waren aber keine Amtsgewalt. Die republikanischen Einrichtungen bestanden weiter.",
-                          "d) Der Tatenbericht ist nützlich, weil er zeigt, wie Augustus gesehen werden wollte. Er ist aber seine eigene Darstellung und keine unabhängige Gesamtbewertung; jede Behauptung muss man mit anderen Quellen und mit der tatsächlichen Machtverteilung vergleichen.",
-                          "Schlusssatz: Augustus verwendet die Sprache der Republik, während die entscheidende Macht bei ihm liegt. (Nicht gleich »jede Aussage ist gelogen«: Jede Behauptung konkret prüfen.)"]]],
-  "fsol": {"eindruck": "Friedensstifter, Wiederhersteller der Republik, nur Ansehen", "macht": "Heer, Provinzen, Konsul- und Tribunenbefugnisse (Ehrenname = Ansehen, keine Amtsgewalt)",
-           "quelle": "Selbstdarstellung – mit anderen Quellen und der tatsächlichen Macht vergleichen"},
-  "kriterien": ["Selbstbezeichnung Princeps", "gewünschter Eindruck", "mindestens zwei Machtmittel", "Quelle ist Selbstdarstellung"],
-  "tip": ["Rom: Republik und Machtkonzentration", "theorie.html#rom"], "besprechen": True},
+ {"id": "a6", "tipp1": "Geh die Tabelle im Buch Zeile für Zeile durch: Zone – Kultur – repräsentative Stadt.",
+  "karteD": {"text": ["Die Übersicht auf S. 34 ordnet frühe Hochkulturen nach **Zone, Kultur und Stadt**.",
+                      "Die Nummern in der Tabelle gehören zu den Nummern in der Karte daneben.",
+                      "Die **Oxus-Kultur** fehlt in der Karte – sie trägst du mit dem Atlas nach."]},
+  "tipp3": "Buch S. 34, Arbeitsaufgaben 1 und 2.",
+  "nr": 6, "title": "Hochkulturen im Überblick", "src": "Buch-Aufgabe S. 34", "own": False, "tag": "Stunde 3", "h": 3, "zeit": 5,
+  "hd": "B", "niveau": 1, "ziel": 4, "type": "multi", "besprechen": True,
+  "q": "Ordne im Buch auf S. 34 die Nummern der Städte in der Karte zu. Halte hier fest, was zusammengehört.",
+  "hint": "Teil 1 und 2 der Arbeitsaufgaben auf S. 34. Den Atlas brauchst du für die Oxus-Kultur. Info: Theorieteil »Hochkulturen im Überblick«",
+  "fields": [["h1", "a) Ur und Uruk", ["Mesopotamien (Sumerer)", "Niltal (Ägypter)", "Industal", "Huangtal (Shang)"]],
+             ["h2", "Memphis und Theben", ["Niltal (Ägypter)", "Mesopotamien (Sumerer)", "Industal", "Huangtal (Shang)"]],
+             ["h3", "Mohenjo-Daro und Harappa", ["Industal", "Mesopotamien (Sumerer)", "Niltal (Ägypter)", "Huangtal (Shang)"]],
+             ["h4", "Anyang", ["Huangtal (Shang)", "Mesopotamien (Sumerer)", "Niltal (Ägypter)", "Industal"]],
+             ["oxus", "b) Wo liegt die Oxus-Kultur? Schau im Atlas nach (Fluss und heutige Länder)."],
+             ["nachfolge", "c) Drei Nachfolgekulturen im Mittelmeerraum (aus der Übersicht)"]],
+  "chk": {"h1": {"sel": "Mesopotamien (Sumerer)"}, "h2": {"sel": "Niltal (Ägypter)"}, "h3": {"sel": "Industal"}, "h4": {"sel": "Huangtal (Shang)"},
+          "oxus": {"kw": [["Fluss oder Region", r"oxus|amu-?darja|amudarja|zentralasien|baktrien|turkmen|usbek|afghan|tadschik"]], "man": True},
+          "nachfolge": {"kw": [["drei Kulturen aus der Übersicht", r"minoer|mykene|knossos|etrusker|rom|felsina|ägäis|aegaeis|ägäischer|aegaeischer"]], "man": True}},
+  "fsol": {"oxus": "am Fluss Oxus (Amudarja) in Zentralasien – heute Turkmenistan, Usbekistan, Nordafghanistan",
+           "nachfolge": "Minoer und Mykener (Knossos, Mykene) sowie die Etrusker (Felsina, Rom)"},
+  "sol": [["Musterlösung", [
+    "a) Ur und Uruk → Mesopotamien (Sumerer) · Memphis und Theben → Niltal (Ägypter) · Mohenjo-Daro und Harappa → Industal · Anyang → Huangtal (Shang).",
+    "b) Die Oxus-Kultur (auch baktrisch-margianischer Komplex) lag am Oxus, dem heutigen Amudarja – im Gebiet von Turkmenistan, Usbekistan und "
+    "Nordafghanistan.",
+    "c) Aus der Übersicht im Mittelmeerraum: Minoer und Mykener im ägäischen Raum (Knossos, Mykene) und die Etrusker in Italien (Felsina, Rom)."]]],
+  "tip": ["Hochkulturen im Überblick", "theorie.html#ueberblick"]},
 
- {"id": "a7", "tipp1": 'Nimm für jede Ordnung dieselben zwei Fragen: Wer darf mitentscheiden? Wer kontrolliert die Macht?', "karteD": {'text': ['Vergleiche immer dasselbe: Beteiligung, Kontrolle und die Grenzen.', 'Die Form der Einrichtungen sagt wenig – entscheidend ist, wer wirklich bestimmt.', 'Darum ist der Prinzipat trotz Senat keine Republik.'], 'bild': ['img/rom.svg', 'Von der Republik zum Prinzipat: dieselben Einrichtungen, andere Macht']}, "tipp3": 'Lies im Buch S. 36–38 und S. 111–115.', "nr": 7, "title": "Vier Formen der Herrschaft vergleichen", "src": "Buch S. 36–38, 111–115", "own": True, "tag": "Stunde 3", "h": 3, "zeit": 5,
-  "q": "Vier Ordnungen, eine Tabelle: Ägypten und die Spalte »Wo liegt die Macht?« sind schon ausgefüllt. Ergänzt den Rest und begründet zwei Ordnungen.",
-  "hint": "Kein Ranking »primitiv – modern«. »Republik« allein sagt nicht, dass alle gleich mitentscheiden. Info: Theorieteile zu Ägypten, Athen und Rom",
-  "type": "multi",
-  "fields": [["ath_b", "a) Athen: Beteiligung und Ausschluss"], ["ath_k", "Athen: Kontrolle und Grenze"],
-             ["rep_b", "Römische Republik: Beteiligung und Ausschluss"], ["rep_k", "Römische Republik: Kontrolle und Grenze"],
-             ["pri_b", "Prinzipat des Augustus: Beteiligung und Ausschluss"], ["pri_k", "Prinzipat des Augustus: Kontrolle und Grenze"],
-             ["wahl", "b) Zwei Ordnungen: Wie beeinflusst die Machtverteilung Beteiligung oder Kontrolle? (mit je einem Merkmal)"]],
-  "chk": {"ath_b": {"kw": [["Bürger, Ausschluss", r"bürger|buerger|männer|maenner|volksversammlung|direkt|frauen|sklav|metök|metoek|fremde"]], "man": True},
-          "ath_k": {"kw": [["Amtszeit, Los oder Rechenschaft", r"los|befrist|amtszeit|rechenschaft|scherben|ostrak|rat|begrenzt|bürger|buerger"]], "man": True},
-          "rep_b": {"kw": [["Männer, unterschiedliches Gewicht", r"männer|maenner|bürger|buerger|senat|oberschicht|adel|vermögen|vermoegen|frauen|sklav|versammlung|gewicht|wahl"]], "man": True},
-          "rep_k": {"kw": [["Befristung oder Einspruch", r"befrist|amtszeit|zwei konsul|konsuln|tribun|einspruch|veto|mehrere|senat|soziale macht|oberschicht"]], "man": True},
-          "pri_b": {"kw": [["Einrichtungen bleiben, Mitbestimmung schwach", r"einrichtung|weiter|bleiben|senat|ämter|aemter|eingeschränkt|eingeschraenkt|schwach|kaum|nur noch|formal"]], "man": True},
-          "pri_k": {"kw": [["begrenzte Kontrolle", r"kaum|schwach|begrenzt|nur|formal|beschränkt|beschraenkt|einrichtung|heer|princeps|augustus|eine person"]], "man": True},
-          "wahl": {"kw": [["Machtverteilung und Merkmal", r"weil|dadurch|deshalb|macht|verteil|konzentr|beispiel|merkmal|los|konsul|heer|volksversammlung"]], "man": True}},
-  "sol": [["Musterlösung", ["Athen: Beteiligung – direkte Beteiligung der männlichen Bürger in der Volksversammlung; Frauen, Versklavte und Fremde (Metöken) ausgeschlossen · Kontrolle – zeitlich begrenzte Ämter, Los, Rechenschaft; nur innerhalb eines begrenzten Bürgerkreises.",
-                          "Römische Republik: Beteiligung – männliche Bürger mit unterschiedlichem politischem Gewicht; Oberschicht und Senat stark; Frauen und Versklavte ausgeschlossen · Kontrolle – Befristung, zwei Konsuln, Einspruch der Volkstribunen; soziale Macht begrenzt Gleichheit.",
-                          "Prinzipat: Beteiligung – republikanische Einrichtungen bestehen weiter, wirksame Mitbestimmung ist eingeschränkt · Kontrolle – formale Einrichtungen begrenzen die persönliche Vorrangstellung nur schwach.",
-                          "b) Beispiel: Athen – Weil die Volksversammlung entscheidet und viele Ämter gelost werden, ist die Beteiligung der Bürger groß; weil Frauen, Versklavte und Metöken fehlen, bleibt sie auf eine kleine Gruppe beschränkt. "
-                          "Prinzipat – Weil Heer und wichtige Befugnisse bei einer Person liegen, bleiben Senat und Ämter formal bestehen, kontrollieren ihn aber kaum.",
-                          "Nicht: »Rom war eine Republik, also entschieden alle gleichberechtigt.«"]]],
-  "fsol": {"ath_b": "Bürger (Männer) direkt; Frauen, Versklavte, Metöken ausgeschlossen", "ath_k": "Ämter befristet, Los, Rechenschaft – nur im Bürgerkreis",
-           "rep_b": "männliche Bürger, Oberschicht stark, Frauen und Versklavte ausgeschlossen", "rep_k": "Befristung, zwei Konsuln, Einspruch der Tribunen",
-           "pri_b": "Einrichtungen bleiben, Mitbestimmung eingeschränkt", "pri_k": "formale Einrichtungen begrenzen den Princeps kaum",
-           "wahl": "z. B. Athen: Volksversammlung + Los → große Beteiligung, aber nur Bürger"},
-  "kriterien": ["Athen vollständig", "Republik: Oberschicht und Einspruch erkannt", "Prinzipat: Machtkonzentration erkannt", "Begründung mit konkreten Merkmalen"],
-  "tab": [["Ordnung", "Wo liegt die entscheidende Macht?", "Beteiligung und Ausschluss", "Kontrolle und Grenze"],
-          ["Ägyptisches Königtum", "König und hierarchische Verwaltung, religiös begründet", "breite Bevölkerung ohne Mitentscheidungsrecht", "keine moderne Machtkontrolle"],
-          ["Klassisches Athen", "Volksversammlung der berechtigten Bürger, Rat und Ämter", "", ""],
-          ["Römische Republik", "mehrere Ämter, Senat und Versammlungen, starker Einfluss der Oberschicht", "", ""],
-          ["Prinzipat des Augustus", "entscheidende Befugnisse und militärische Macht beim Princeps", "", ""]],
-  "tabnote": "Gelb auszufüllen: Spalten 3 und 4 für Athen, Republik und Prinzipat.",
-  "tip": ["Athen und Rom im Vergleich", "theorie.html#vergleich"], "besprechen": True},
+ # ---------------------------------------------------------------- Zusatz (Aufgabenstellungen aus dem Buch)
+ {"id": "z1", "nr": 8, "title": "Ötzi genauer: Recherche beim Südtiroler Archäologiemuseum", "src": "Buch-Aufgabe S. 30 · Zusatz",
+  "own": False, "tag": "Zusatz", "h": 0, "zeit": 10, "hd": "B", "niveau": 2, "ziel": 1, "type": "multi",
+  "q": "Das Buch schickt dich auf die Seite des Südtiroler Archäologiemuseums (www.iceman.it). Hol dir dort vier Angaben zum Ötztalmann.",
+  "hint": "Buch S. 30, Aufgabenstellung 1–7. Nimm die Angaben von der Museumsseite, nicht aus dem Gedächtnis.",
+  "fields": [["fund", "a) Fundumstände: wo, wann, von wem gefunden?"],
+             ["alter", "b) Biologisches Alter und Datierung (wie alt war er, wie alt ist der Fund?)"],
+             ["tod", "c) Woran starb Ötzi – und zu welcher Jahreszeit?"],
+             ["sachen", "d) Zwei Werkzeuge oder Waffen, die er bei sich trug"],
+             ["quelle", "e) Quellenkritik: Warum ist die Museumsseite für diese Angaben eine gute Quelle? (1 Satz)"]],
+  "chk": {"fund": {"kw": [["Ort und Jahr", r"similaun|ötztal|oetztal|alpen|gletscher|1991|südtirol|suedtirol|wander"]], "man": True},
+          "alter": {"kw": [["zwei Zahlen", r"\d{2}"]], "man": True},
+          "tod": {"kw": [["Todesursache", r"pfeil|pfeilspitze|schulter|verletz|blut|gewalt|mord"]], "man": True},
+          "sachen": {"kw": [["zwei Gegenstände", r"beil|bogen|köcher|koecher|pfeil|dolch|messer|retuscheur|rucksack|kraxe"]], "man": True},
+          "quelle": {"kw": [["Begründung", r"museum|forsch|wissenschaft|original|mumie|untersuch|zuständig|zustaendig|verantwort"]], "man": True}},
+  "fsol": {"quelle": "Das Museum bewahrt den Fund selbst auf und veröffentlicht die Untersuchungsergebnisse"},
+  "sol": [["Hinweise für die Besprechung", [
+    "a) 1991 am Tisenjoch beim Similaungletscher (Ötztaler Alpen, Südtirol) von einem Wanderpaar gefunden.",
+    "b) Etwa 45 Jahre alt; der Fund wird auf ca. 3200 v. Chr. datiert (Buch S. 30).",
+    "c) Eine Pfeilspitze in der linken Schulter; die Jahreszeit wird aus Pollen erschlossen (Frühling bzw. Frühsommer).",
+    "d) Kupferbeil, Bogen und Köcher, Dolch, Retuscheur – das Buch nennt zusätzlich die »Reise-Apotheke«.",
+    "e) Das Museum verwahrt die Mumie und veröffentlicht die Forschungsergebnisse dazu – es ist die zuständige Einrichtung. "
+    "Trotzdem gilt: Auch ein Museum stellt seinen Fund vorteilhaft dar."]]],
+  "tip": ["Metall, Können und Austausch", "theorie.html#metall"]},
 
- {"id": "a8", "img": "img/zeitstrahl.png", "tipp1": 'Sortier zuerst grob: Was ist älter als die Schrift, was jünger? Die Feinarbeit kommt danach.', "karteD": {'text': ['Senkrecht stehen die Räume, waagrecht die Zeitbereiche.', 'Zwei Dinge können fast gleichzeitig passieren und trotzdem weit auseinander liegen.', 'Darum die drei Zeilen – eine Jahreszahl allein sagt wenig.'], 'bild': ['img/zeitstrahl.png', 'Raster: drei Räume, sechs Zeitbereiche']}, "tipp3": 'Die Zeittafel steht im Buch S. 24, die Ereignisse in den Kapiteln dazu.', "nr": 8, "title": "Gemeinsamer Zeitstrahl", "src": "Buch S. 24–40 und S. 105–118", "own": True, "tag": "Stunde 1 und 3", "h": 3, "zeit": 7,
-  "q": "Neun Karten, sechs Zeitbereiche. Legt den Zeitstrahl, begründet zwei Karten und ergänzt eine eigene.",
-  "hint": "Teil 1 (Stunde 1): Karten 1 bis 4 und der Schlusssatz d). Teil 2 (Stunde 3): Karten 5 bis 9, b) und c). Jahreszahlen sind Orientierung, die Begründung zählt mehr als das Datum. Info: Zeittafel im Theorieteil (Zeitstrahl) und Buch S. 24",
-  "type": "multi",
-  "fields": [["k1", "a) Teil 1 (Stunde 1) – 1 · Beginn landwirtschaftlicher Lebensweisen im Vorderen Orient", ZB, False], ["k2", "2 · Ötzis Kupferbeil", ZB, False], ["k3", "3 · Frühe Schrift in Mesopotamien", ZB, False],
-             ["k4", "4 · Uruk wächst zu einer Stadt", ZB, False], ["k5", "Teil 2 (Stunde 3) – 5 · Hammurabis Rechtssammlung", ZB, False], ["k6", "6 · Klassische athenische Demokratie", ZB, False],
-             ["k7", "7 · Beginn der römischen Republik (nach der Überlieferung)", ZB, False], ["k8", "8 · Beginn des Prinzipats des Augustus", ZB, False], ["k9", "9 · Ende Westroms als Epochenmarke", ZB, False],
-             ["warum", "b) Begründung bei zwei Karten (Nummer und Grund)"], ["eigen", "c) Eigene Karte: gleichzeitig, aber nicht überall"],
-             ["schluss", "d) Schlusssatz zu Teil 1 – schon in Stunde 1 (1 Satz)"]],
-  "chk": {"k1": {"sel": ZB[0]}, "k2": {"sel": ZB[1]}, "k3": {"sel": ZB[1]}, "k4": {"sel": ZB[1]}, "k5": {"sel": ZB[2]}, "k6": {"sel": ZB[3]}, "k7": {"sel": ZB[3]}, "k8": {"sel": ZB[4]}, "k9": {"sel": ZB[5]},
-          "warum": {"kw": [["die Kartennummer", r"\d"], ["eine Begründung (weil, denn, deshalb)", r"weil|da |denn|deshalb|darum"]], "man": True},
-          "eigen": {"kw": [["Region und Zeit", r"region|gleichzeitig|noch|schon|während|waehrend|amerika|china|ägypten|aegypten|mitteleuropa|alpen|\d"]], "man": True},
-          "schluss": {"kw": [["Organisation und Herrschaft", r"organis|herrschaft|verwalt|macht|vorrat|abgabe|staat|ordnung"]], "man": True}},
-  "sol": [["Musterlösung", ["a) 1 → 10.000–8000 v. Chr. (langer, regional verschiedener Prozess) · 2 → 4000–3000 (um 3300 v. Chr., Kupferzeit im Alpenraum) · 3 → 4000–3000 (spätes 4. Jahrtausend, grobe Orientierung um 3300/3200) · "
-                          "4 → 4000–3000 · 5 → 2000–1500 (um 1750 v. Chr.) · 6 → 600–400 (besonders 5. Jh. v. Chr.) · 7 → 600–400 (überliefert seit 509 v. Chr.) · 8 → 100 v. Chr.–100 n. Chr. (27 v. Chr.) · 9 → 400–500 n. Chr. (476).",
-                          "b) z. B. Karte 2 und 3 liegen im selben Zeitbereich: Ötzi lebte in den Alpen, die frühe Schrift entstand in Mesopotamien – gleichzeitig, aber in verschiedenen Regionen.",
-                          "c) z. B. Um 3300 v. Chr. kannte man in Mesopotamien schon Schrift, in den Alpen lebte Ötzi mit Kupferbeil und ohne Schrift. Oder: Eisen wurde in manchen Regionen schon früh genutzt, in anderen erst Jahrhunderte später.",
-                          "d) Landwirtschaft, Metall, Schrift und Städte schufen Vorräte, Spezialisten und Aufzeichnungen – das verlangte Organisation und eröffnete Möglichkeiten für Herrschaft.",
-                          "Hinweis: Nicht als Abfolge »Ötzi erfindet Metall, danach entsteht Schrift« darstellen."]]],
-  "fsol": {"warum": "z. B. Karte 2 und 3: gleicher Zeitbereich, verschiedene Regionen", "eigen": "z. B. Schrift in Mesopotamien, Ötzi ohne Schrift in den Alpen", "schluss": "Vorräte, Städte, Schrift verlangten Organisation – und boten Herrschaft Chancen"},
-  "kriterien": ["Karten richtig zugeordnet", "zwei Zuordnungen begründet", "eigene Karte zeigt Ungleichzeitigkeit", "Schlusssatz verbindet Organisation und Herrschaft"],
-  "tip": ["Der gemeinsame Zeitstrahl", "theorie.html#zeitstrahl"], "besprechen": True},
-
- # ======================================================= Zusatz · Für Schnelle (freiwillig, keine Hausübung)
- {"id": "a9", "nr": 10, "title": "Eine eigene Lieferliste", "src": "Buch S. 34–35 · Zusatz", "own": True, "tag": "Zusatz", "h": 0, "zeit": 10,
-  "q": "Mit der Hand auf Papier: Erfinde Zeichen für vier Waren und schreib eine kurze Lieferliste damit. Blatt fotografieren.",
-  "hint": "Kreativ, aber genau: Eine Liste ist erst brauchbar, wenn andere sie ohne Rückfrage lesen können. Info: Theorieteil »Schrift: Listen und Verwaltung«",
-  "type": "sketch",
-  "fields": [["raten", "a) Das musste mein Partner raten"], ["zahlen", "b) Darum braucht man Zahlzeichen"], ["heute", "c) Heute sieht eine Magazin-Liste anders aus, weil …"]],
-  "chk": {"raten": {"kw": [["Zeichen oder Menge", r"zeichen|menge|zahl|ware|nicht klar|unklar|bedeutung|erraten|raten"]], "man": True},
-          "zahlen": {"kw": [["Mengen und Abgaben", r"menge|abgabe|anzahl|zähl|zaehl|verwalt|kontroll|vorrat|liefer|wie viel"]], "man": True},
-          "heute": {"kw": [["einheitlich oder digital", r"einheit|norm|standard|digital|computer|scanner|barcode|artikelnummer|einheitlich|datenbank|schrift|alphabet"]], "man": True}},
-  "sol": [["Musterlösung", ["a) z. B. welches Zeichen für welche Ware steht und ob eine Zahl für Stück oder Krüge gilt – ohne gemeinsame Zeichenliste ist eine Liste kaum lesbar.",
-                          "b) Ohne Zahlen weiß man nicht, wie viel geliefert wurde oder wie viel als Abgabe zu leisten ist; Kontrolle und Verteilung brauchen Mengen.",
-                          "c) Heute gibt es einheitliche Bezeichnungen, Nummern und Datenbanken; jeder Gegenstand hat eine eindeutige Artikelnummer, und alle lesen dasselbe. (Andere sinnvolle Antworten zählen.)"]]],
-  "fsol": {"raten": "Bedeutung der Zeichen, Mengen", "zahlen": "Mengen für Kontrolle und Abgaben", "heute": "einheitliche Bezeichnungen, Nummern, Datenbank"},
-  "tip": ["Schrift: Listen und Verwaltung", "theorie.html#schrift"]},
-
- {"id": "a10", "nr": 11, "title": "Eine KI-Antwort prüfen", "src": "Buch S. 40, 64 · Zusatz", "own": True, "tag": "Zusatz", "h": 0, "zeit": 8,
-  "q": "Eine KI hat auf »Erkläre Hammurabi und Athen« geantwortet: »Hammurabi erfand das Recht und schrieb als Erster Gesetze auf. Vor dem Gesetz waren alle Babylonier gleich. In Athen durften alle Einwohner über die Gesetze abstimmen, weil Athen die erste Demokratie der Welt war.« Prüft diese Antwort.",
-  "hint": "Die KI hat dir keine fertige Lösung zu liefern – du prüfst sie. Info: Theorieteile zu Hammurabi und Athen",
-  "type": "multi",
-  "fields": [["fehler", "a) Drei Fehler und ihre Korrektur"], ["prompt", "b) Dein Prompt"], ["pruefen", "c) Das prüfe ich nach, und zwar hier"]],
-  "chk": {"fehler": {"kw": [["älter oder nicht gleich oder nicht alle", r"älter|aelter|vorher|schon vor|nicht der erste|nicht erste|ungleich|nicht gleich|stand|status|nicht alle|bürger|buerger|männer|maenner|frauen|sklav"]], "man": True},
-          "prompt": {"kw": [["Quellen und Unsicherheit", r"quelle|beleg|unsicher|belegt|wie sicher|welche quelle|nenne|gib an|unterschied|zeitraum"]], "man": True},
-          "pruefen": {"kw": [["Prüfweg", r"buch|theorie|museum|lexikon|quelle|vergleich|seite|nachschlag|nachlesen|louvre|parlament|uni"]], "man": True}},
-  "sol": [["Musterlösung", ["a) 1. Hammurabi war nicht der Erste: Es gibt ältere Rechtssammlungen (z. B. Ur-Nammu); seine Sammlung ist ein bedeutendes Zeugnis, kein »Erfinder des Rechts«. "
-                          "2. Vor dem Gesetz waren nicht alle gleich: Die Rechtsfolgen hingen vom Stand ab (§ 196, 198, 199). "
-                          "3. In Athen durften nur erwachsene männliche Bürger abstimmen – Frauen, Versklavte und Metöken nicht. (Auch »erste Demokratie der Welt« ist eine Behauptung, die man belegen müsste.)",
-                          "b) z. B. »Erkläre Hammurabis Rechtssammlung und die attische Demokratie. Nenne zu jeder Aussage die Quelle und sage dazu, was in der Forschung unsicher oder umstritten ist.«",
-                          "c) z. B. die Aussage über die Gleichheit: im Buch S. 40 (Paragrafen) und in einer Museumsseite nachlesen; die Athen-Aussage im Buch S. 109–111."]]],
-  "fsol": {"fehler": "nicht der Erste · nicht alle gleich · nur männliche Bürger", "prompt": "… mit Quellen und Angabe, was unsicher ist", "pruefen": "z. B. Buch S. 40 und eine Museumsseite"},
-  "tip": ["Recht ist nicht gleich Gleichheit", "theorie.html#regeln"]},
-
- {"id": "a11", "nr": 12, "title": "Woher kam das Kupfer?", "src": "Buch S. 30 · Zusatz", "own": True, "tag": "Zusatz", "h": 0, "zeit": 8,
-  "q": "Ötzis Beil ist aus Kupfer. Aber woher kam das Kupfer? Lies die Pressemeldung und beantworte die drei Fragen.",
-  "hint": "Recherche: Pressemeldung des Südtiroler Archäologiemuseums und der Universität Padua vom 1. März 2024 – über 50 Metallgegenstände untersucht. Link im Theorie-Teil »Metall, Können und Austausch« unter »Zum Lesen«, Suchtipp »Archäometallurgie Ötzi Kupfer Pressemeldung«. Info: Theorieteil »Metall, Können und Austausch«",
-  "type": "multi",
-  "fields": [["methode", "a) So bestimmt man die Herkunft"], ["herkunft", "b) Das Kupfer stammt aus"], ["reise", "c) Warum kein Beweis für eine Reise?"]],
-  "chk": {"methode": {"kw": [["Isotope oder Verunreinigungen", r"isotop|blei|verunreinig|analyse|chemisch"]], "man": True},
-          "herkunft": {"kw": [["südliche Toskana", r"toskana|italien"]], "man": True},
-          "reise": {"kw": [["Metall wurde gehandelt", r"handel|austausch|weitergegeben|transport|metall|rohstoff|nicht ötzi|nicht oetzi|material|zwischenhändler|zwischenhaendler"]], "man": True}},
-  "sol": [["Musterlösung", ["a) Man vergleicht Bleiisotope und chemische Verunreinigungen im Kupfer mit denen von Lagerstätten; das Bleiisotopenverhältnis bleibt beim Verhütten und Verarbeiten gleich.",
-                          "b) Aus der südlichen Toskana (nicht aus lokaler Produktion in den Alpen).",
-                          "c) Die Analyse zeigt den Weg des Metalls, nicht den Weg einer Person. Metall und Waren wurden weitergegeben und gehandelt; wer sie transportierte, sagt der Befund nicht."]]],
-  "fsol": {"methode": "Bleiisotope und Verunreinigungen im Kupfer", "herkunft": "südliche Toskana", "reise": "Metall wurde gehandelt – Befund zeigt den Weg des Materials"},
-  "tip": ["Quellen prüfen: Befund und Deutung", "theorie.html#quelle"]},
-
- {"id": "a12", "nr": 13, "title": "Partnercheck", "src": "Buch S. 25–40", "own": True, "tag": "Zusatz", "h": 0, "zeit": 5,
-  "q": "Zu zweit, ohne Handy: A nimmt vier Karten aus dem Abschnitt »Partnercheck« im Theorieteil und liest die Fragen vor. B antwortet, A vergleicht mit der Antwort auf der Karte und hakt ab. "
-       "Dann tauscht ihr. Trag ein, mit wem du geübt hast und wie viele deiner vier Antworten gepasst haben.",
-  "hint": "Ehrlich zählen – es geht um deine Wiederholung, nicht um Punkte.",
-  "type": "multi",
-  "fields": [["partner", "Partnercheck mit (Vorname)"], ["richtig", "Davon hat gepasst", ["4 von 4", "3 von 4", "2 von 4", "1 von 4", "0 von 4"], False],
-             ["unsicher", "Da war ich noch unsicher (Stichwort, freiwillig)"]],
-  "opt": ["unsicher"],
-  "chk": {"partner": {"kw": [["Name", r"[a-zäöüß]{2,}"]], "man": True}},
-  "sol": [["Hinweis", ["Kein Lösungsschlüssel – die Antworten stehen auf den Karten im Theorieteil."]]],
-  "tip": ["Partnercheck", "theorie.html#partnercheck"]},
+ {"id": "z2", "nr": 9, "title": "Keltische Sprachen heute", "src": "Buch-Aufgabe S. 32 · Zusatz", "own": False, "tag": "Zusatz",
+  "h": 0, "zeit": 8, "hd": "C", "niveau": 2, "ziel": 3, "type": "multi",
+  "q": "Das Buch fragt: Wo werden heute noch keltische Sprachen gesprochen? Such es nach und schreib auf, was du findest.",
+  "hint": "Buch S. 32, Aufgabenstellung. Nenn auch, auf welcher Seite du nachgesehen hast.",
+  "fields": [["wo", "a) Drei Gebiete, in denen heute eine keltische Sprache gesprochen wird"],
+             ["sprache", "b) Nenne zu einem Gebiet den Namen der Sprache"],
+             ["warum", "c) Warum haben diese Sprachen gerade dort überlebt? (eine begründete Vermutung)"],
+             ["qu", "d) Deine Quelle (Seite und Datum des Abrufs)"]],
+  "chk": {"wo": {"kw": [["drei Gebiete", r"irland|schottland|wales|bretagne|cornwall|isle of man|man\b"]], "man": True},
+          "sprache": {"kw": [["Sprachname", r"irisch|gälisch|gaelisch|walisisch|kymrisch|bretonisch|kornisch|manx|schottisch"]], "man": True},
+          "warum": {"kw": [["eine Begründung", r"weil|rand|insel|abgelegen|küste|kueste|schule|unterricht|gesetz|förder|foerder|identität|identitaet"]], "man": True},
+          "qu": {"kw": [["Quelle und Datum", r"\d"]], "man": True}},
+  "fsol": {"wo": "Irland, Schottland, Wales, Bretagne, Cornwall, Isle of Man",
+           "warum": "Randlage, eigene Schulen und staatliche Förderung"},
+  "sol": [["Hinweise für die Besprechung", [
+    "a) Irland (Irisch), Schottland (Schottisch-Gälisch), Wales (Walisisch), Bretagne in Frankreich (Bretonisch), Cornwall (Kornisch), "
+    "Isle of Man (Manx).",
+    "b) z. B. Wales – Walisisch (Cymraeg).",
+    "c) Mögliche Begründungen: Randlage an der Atlantikküste, eigene Schulen und Medien, staatliche Förderung, starke regionale Identität. "
+    "Kornisch und Manx waren zeitweise ausgestorben und wurden wiederbelebt.",
+    "d) Hier zählt, dass überhaupt eine Quelle mit Datum genannt wird."]]],
+  "tip": ["Die Kelten und die La-Tène-Zeit", "theorie.html#kelten"]},
 ]
-assert sorted(t["nr"] for t in T) == [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13]   # 9 = »Ziele erreicht?«, wird unten eingefügt
+assert sorted(t["nr"] for t in T) == [1, 2, 3, 4, 5, 6, 8, 9]   # 7 = »Ziele erreicht?«, 10 = Zusatztheorie – beide werden unten eingefügt
 for _t in T:
     for _k, _c in _t["chk"].items():
         assert _k in [f[0] for f in _t["fields"]], (_t["id"], _k)
@@ -339,28 +293,28 @@ for _t in T:
         assert "√" not in _x and "≈" not in _x, (_t["id"], "Zeichen fehlt in der PDF-Schrift")
 
 PFLICHT = [t["nr"] for t in T if t["h"] and t["tag"] != "Zusatz"]
-assert PFLICHT == list(range(1, 9))
+assert PFLICHT == list(range(1, 7))
 BESPRECHEN = [t["nr"] for t in T if t.get("besprechen")]
 
 GRP = {1: "Stunde 1 · " + STUNDENTITEL[1] + " (Buch S. 25–39)",
-       2: "Stunde 2 · " + STUNDENTITEL[2] + " (Buch S. 39–40) · nach dem Test",
-       3: "Stunde 3 · " + STUNDENTITEL[3] + " (Buch S. 105–118)",
+       2: "Stunde 2 · " + STUNDENTITEL[2] + " (Buch S. 33–39) · mit Referat",
+       3: "Stunde 3 · " + STUNDENTITEL[3] + " (Buch S. 29–34)",
        0: "Zusatz · Für Schnelle und Neugierige · freiwillig, keine Hausübung"}
 
 LERNZIELE = ["erklären, wie **Landwirtschaft und Vorräte** das Zusammenleben veränderten, und Vorteile und Probleme nennen",
              "am Beispiel **Ägyptens und Mesopotamiens** zeigen, wie frühe Staaten organisiert waren",
-             "aus einem historischen Text Aussagen über **Macht und Gesellschaft** gewinnen und die Grenzen der Quelle erklären",
-             "**Athen, die römische Republik und die Herrschaft des Augustus** nach Beteiligung und Kontrolle vergleichen"]
+             "die **Metallzeiten** in der richtigen Reihenfolge nennen und erklären, warum Eisen die Bronze ablöste",
+             "an **Hallstatt und den Kelten** zeigen, was Gräber über eine Gesellschaft verraten – und wo der Schluss aufhört"]
 
 HEUTE_ZIEL = {1: "Vorrat, Spezialisierung und Streit um Verteilung erklären – und Stadtstaat und Flächenkönigtum vergleichen.",
-              2: "Eine Rechtssammlung als Quelle lesen: Was zeigt sie – und was nicht?",
-              3: "Athen, Republik und Prinzipat nach Beteiligung und Kontrolle vergleichen."}
+              2: "Aufgabe 3 fertig machen: Stadtstaat und Flächenkönigtum vergleichen – und beim Referat mitdenken.",
+              3: "Die Metallzeiten ordnen, aus den Gräbern von Hallstatt lesen und die Hochkulturen im Atlas finden."}
 
 WICHTIGSTE = ["**Landwirtschaft** ermöglichte Vorräte und Spezialisierung, brachte aber auch neue Probleme: Missernten, Krankheiten und Streit um die Verteilung. Der Wandel verlief regional sehr verschieden.",
               "**Stadtstaat** (Mesopotamien) und **Flächenkönigtum** (Ägypten) lösten ähnliche Aufgaben – Abgaben, Vorräte, Verwaltung, Religion – in unterschiedlicher Form. Ein großer Fluss erklärt keinen Staat allein.",
-              "**Hammurabis Rechtssammlung** (um 1750 v. Chr.) ordnet Konflikte und zeigt eine ungleiche Gesellschaft. Eine schriftliche Regel ist nicht dasselbe wie gleiches Recht, und aus dem Text allein wissen wir nicht, wie jeder Fall entschieden wurde.",
-              "**Athen** kannte direkte Beteiligung der Bürger – aber nur erwachsener Männer; Frauen, Versklavte und Fremde (Metöken) waren ausgeschlossen. Viele Ämter wurden gelost, die Strategen gewählt.",
-              "Die **römische Republik** verteilte Macht auf mehrere Ämter, blieb aber von der Oberschicht geprägt. **Augustus** ließ die Einrichtungen bestehen, vereinte aber die entscheidende Macht in seiner Person (Prinzipat)."]
+              "**Stein – Kupfer – Bronze – Eisen**: Die Werkstoffe kamen nacheinander dazu, lösten die alten aber nicht sofort ab. Eisenerz findet man fast überall, Zinn für Bronze nur an wenigen Stellen – darum setzte sich Eisen durch. Die Zeitgrenzen gelten nicht überall gleich.",
+              "In **Hallstatt** machte Salz eine Gemeinschaft reich. Die Gräber lassen drei Schichten erkennen: Bergherren, Krieger und Bergknappen. Gräber zeigen aber, was die Hinterbliebenen zeigen wollten – ein Hinweis, kein Beweis.",
+              "In der **La-Tène-Zeit** lebten im heutigen Österreich Kelten. Aus dem Königreich **Noricum** kam das begehrte norische Eisen; Handelsplatz war der **Magdalensberg**. 15 v. Chr. kam Noricum zum Römischen Reich."]
 
 FACHBEGRIFFE = [["Begriff", "Bedeutung"],
                 ["Neolithische Revolution", "tiefgreifender Wandel zu Ackerbau und Viehzucht, der viele Generationen dauerte und in mehreren Regionen eigenständig ablief"],
@@ -376,54 +330,50 @@ FACHBEGRIFFE = [["Begriff", "Bedeutung"],
                 ["Hierarchie", "Ordnung, in der Menschen und Ämter unterschiedliche Stellungen und Befugnisse haben"],
                 ["Legitimation", "Begründung, warum eine Herrschaft gelten soll (z. B. durch Religion oder Recht)"],
                 ["Abgaben", "Teil von Ernte oder Arbeit, der an die Herrschaft geht"],
-                ["Rechtssammlung", "gesammelte Regeln und Rechtsfälle – nicht dasselbe wie ein modernes Gesetzbuch"],
-                ["Stände bei Hammurabi", "Bürgersohn (awīlum, Vollbürger) · muškēnum (mittlere Schicht, kein Vollbürger) · Knecht (versklavter Mensch) – der Stand des Opfers entscheidet über die Rechtsfolge"],
-                ["Stele", "aufgerichteter Stein mit Inschrift"],
                 ["Befund / Deutung", "Befund: was man am Objekt oder Text feststellen kann · Deutung: was man daraus (begründet) schließt"],
-                ["Polis", "griechische Gemeinschaft aus Stadt und Umland, politisch selbstständig"],
-                ["Metöken", "dauerhaft in Athen lebende Menschen ohne athenisches Bürgerrecht"],
-                ["Volksversammlung", "Versammlung der berechtigten Bürger, in Athen oberstes Entscheidungsorgan"],
-                ["Los / Wahl", "zwei Verfahren, um Ämter zu besetzen: Zufall unter den Bewerbern oder Abstimmung"],
-                ["Strategen", "in Athen gewählte Heerführer"],
-                ["Republik (res publica)", "lat. »öffentliche Angelegenheit«; in Rom eine Ordnung mit mehreren Ämtern und Senat, geprägt von der Oberschicht"],
-                ["Konsul / Senat / Volkstribun", "zwei Spitzenbeamte mit begrenzter Amtszeit / Rat einflussreicher Familien / Vertreter der Plebejer mit Einspruchsrecht"],
-                ["Prinzipat / Princeps", "Herrschaftsform des Augustus: »Erster unter Gleichen« mit entscheidender Macht bei einer Person"]]
+                ["Metallzeiten", "Kupferzeit, Bronzezeit und Eisenzeit – benannt nach dem Werkstoff, der jeweils neu dazukam"],
+                ["Hallstattzeit", "ältere Eisenzeit (ca. 750–400 v. Chr.), benannt nach dem Fundort Hallstatt in Oberösterreich"],
+                ["La-Tène-Zeit", "jüngere Eisenzeit (ca. 400–15 v. Chr.), benannt nach einem Fundort am Neuenburger See in der Schweiz"],
+                ["Beigaben", "Gegenstände, die den Toten ins Grab gelegt wurden; aus ihnen schließt die Forschung auf Stellung und Arbeit"],
+                ["Kelten", "Sammelname für Gruppen mit verwandter Sprache und Kultur, die in der jüngeren Eisenzeit in weiten Teilen Europas lebten"],
+                ["Noricum", "keltisches Königreich im Gebiet des heutigen Österreich; 15 v. Chr. kam es zum Römischen Reich"],
+                ["norisches Eisen", "besonders hochwertiges Eisen aus Noricum – in Rom begehrt, Handelsplatz war der Magdalensberg"]]
 
 WEISST_DU_NOCH = {
-    2: [("Ein Damm bricht, mehrere Felder stehen unter Wasser. Wer sollte die Folgen tragen – und wer entscheidet darüber?", "Das ist eine Frage der Zuständigkeit: Eine Gemeinschaft braucht Regeln, wer verantwortlich ist und wer entscheidet. Genau das regelt § 53 bei Hammurabi."),
-        ("Warum musste man Vorräte verwalten?", "Vorräte mussten geschützt, gelagert und verteilt werden – sonst gab es Streit und Verluste.")],
-    3: [("Warum musste man Vorräte verwalten?", "Vorräte mussten geschützt, gelagert und verteilt werden; wer die Verteilung kontrolliert, gewinnt Einfluss."),
-        ("Was zeigt Hammurabis Sammlung über Ungleichheit?", "Gleiche Verletzung, ungleiche Folgen: Die Rechtsfolge hängt vom Stand des Opfers ab."),
-        ("Was bleibt bei dieser Quelle offen?", "Ob jeder Fall im Alltag wirklich so entschieden wurde – und wie der König gesehen werden wollte.")],
+    2: [("Warum musste man Vorräte verwalten?", "Vorräte mussten geschützt, gelagert und verteilt werden – und wer das organisiert, bekommt Einfluss."),
+        ("Was ist der Unterschied zwischen Stadtstaat und Flächenkönigtum?", "Stadt mit Umland als eigener Staat gegenüber einem Königtum über ein ganzes Flusstal.")],
+    3: [("Welche Aufgabe mussten Mesopotamien und Ägypten beide lösen?", "Abgaben, Arbeit und Vorräte organisieren – mit Aufzeichnungen."),
+        ("Was braucht man, um Kupfer zu verarbeiten?", "Rohstoff, Brennstoff und Können – und oft Austausch über weite Strecken."),
+        ("Was ist ein Befund, was eine Deutung?", "Befund ist das, was man feststellen kann; die Deutung geht mit Begründung darüber hinaus.")],
 }
 
 STOPPFRAGEN = {
     1: [("Warum führt Landwirtschaft nicht zwangsläufig zu einem Staat?", "Weil auch Handel, Konflikte, Religion und die örtlichen Bedingungen mitwirken – es gibt keinen Automatismus."),
         ("Warum zeigt Ötzis Kupferbeil nicht, dass er ein Anführer war?", "Das Beil belegt Kupferverarbeitung, aber weder Beruf noch Rang noch eine Reise Ötzis."),
         ("Stimmt der Satz »Hochkultur heißt: Diese Menschen waren besser«?", "Nein – der Begriff beschreibt frühe städtische Gesellschaften mit Verwaltung und Schrift, er bewertet keine Menschen.")],
-    2: [("Welche zwei Dinge zeigen § 53 und § 233 über die Gesellschaft?", "Infrastruktur und Bauleistung waren wirtschaftlich wichtig: Wer einen Schaden verursacht, haftet dafür."),
-        ("Warum sind Auge-Regeln ein Beleg für Ungleichheit?", "Dieselbe Verletzung hat je nach Stand des Opfers eine andere Folge.")],
-    3: [("Was ist der Unterschied zwischen Los und Wahl?", "Beim Los entscheidet der Zufall unter den Berechtigten, bei der Wahl die Stimmen."),
-        ("Warum ist Rom als Republik noch keine moderne Demokratie?", "Vermögen, Herkunft und Ausschluss (Frauen, Versklavte) prägten die Beteiligung stark; die Oberschicht hatte großen Einfluss."),
-        ("Was bedeutet Prinzipat?", "Die Einrichtungen der Republik bestehen weiter, die entscheidende Macht liegt aber beim Princeps.")],
+    2: [("Warum erklärt ein großer Fluss allein keinen Staat?", "Weil auch Handel, Konflikte, Religion und die örtlichen Bedingungen mitwirken."),
+        ("Welche Aufgaben mussten Stadtstaat und Flächenkönigtum beide lösen?", "Abgaben, Arbeit und Vorräte organisieren, Wasser nutzen, Herrschaft begründen – nur in anderer Form.")],
+    3: [("In welcher Reihenfolge kamen die Werkstoffe – und warum löste Eisen die Bronze ab?", "Stein – Kupfer – Bronze – Eisen. Eisenerz gibt es fast überall, Zinn für Bronze nur an wenigen Stellen."),
+        ("Was verraten die Gräber von Hallstatt – und wo hört der Schluss auf?", "Unterschiedliche Beigaben weisen auf Schichten hin (Bergherren, Krieger, Bergknappen). Gräber zeigen aber, was die Hinterbliebenen zeigen wollten."),
+        ("Was war Noricum?", "Ein keltisches Königreich im heutigen Österreich; sein norisches Eisen war in Rom begehrt. 15 v. Chr. kam es zum Römischen Reich.")],
 }
 
 PARTNERKARTEN = [("Warum entsteht aus Landwirtschaft nicht automatisch ein Staat?", "Auch Handel, Konflikte, Religion und örtliche Bedingungen wirken mit."),
                  ("Was ist ein Stadtstaat?", "Eine Stadt mit ihrem Umland als eigener Staat (z. B. Uruk)."),
                  ("Wofür wurde frühe Schrift in Mesopotamien gebraucht?", "Unter anderem für Listen: Mengen, Güter, Abgaben – Verwaltung."),
                  ("Was ist ein Flächenkönigtum?", "Ein Königtum über einen größeren zusammenhängenden Raum, z. B. am Nil mit einem Pharao an der Spitze."),
-                 ("Was zeigt Hammurabis Sammlung NICHT?", "Ob jeder Fall im Alltag genau so entschieden wurde."),
-                 ("Wer durfte im klassischen Athen mitentscheiden?", "Erwachsene männliche Bürger – nicht Frauen, Versklavte, Metöken."),
-                 ("Los oder Wahl: Wie wurden die Strategen bestimmt?", "Sie wurden gewählt. Viele andere Ämter wurden gelost."),
-                 ("Was heißt Prinzipat?", "Die Einrichtungen bleiben, aber die entscheidende Macht liegt beim Princeps (Augustus).")]
+                 ("In welcher Reihenfolge kamen die Werkstoffe?", "Stein – Kupfer – Bronze – Eisen."),
+                 ("Woraus besteht Bronze – und warum war Zinn so wichtig?", "Aus etwa 90 % Kupfer und 10 % Zinn. Zinn gibt es nur an wenigen Stellen, darum musste man es eintauschen."),
+                 ("Warum wurde man in Hallstatt reich?", "Salz machte Fleisch haltbar und war selten – das brachte Handel und Reichtum."),
+                 ("Was war das norische Eisen?", "Besonders hochwertiges Eisen aus dem keltischen Königreich Noricum, in Rom begehrt.")]
 
 STOLPERSTEINE = [("»Revolution« heißt »über Nacht«", "Die Neolithische Revolution dauerte viele Generationen und lief in mehreren Regionen eigenständig ab – nicht überall in derselben Reihenfolge von Sesshaftigkeit und Ackerbau."),
                  ("»Hochkultur« als Rangstufe", "Der Begriff beschreibt frühe städtische Gesellschaften mit Verwaltung und Schrift. Er wertet keine Menschen ab, und nicht jedes Merkmal gilt überall. Auch »Fluss = Staat« ist zu einfach."),
-                 ("Hammurabi = »erstes Gesetz«, alle gleich", "Es gab ältere Rechtssammlungen. Hammurabis Sammlung ist ein Zeugnis königlicher Rechtsetzung und Selbstdarstellung, kein modernes Gesetzbuch und kein Bericht über den Rechtsalltag."),
-                 ("Athen = Demokratie für alle", "Beteiligt waren nur erwachsene männliche Bürger. Frauen, Versklavte und Metöken waren ausgeschlossen. Viele Ämter wurden gelost, die Strategen gewählt. Das Perikles-Gemälde von 1852 ist eine späte Darstellung."),
-                 ("Republik = Demokratie, Augustus = Republik zurück", "Rom war eine Republik mit starkem Einfluss der Oberschicht. Augustus nannte sich Princeps, vereinte aber die Macht – die Selbstaussage ist Quelle, kein Urteil. 476 ist eine Orientierungsmarke für Westrom, Ostrom bestand weiter.")]
+                 ("»Bronzezeit heißt: ab jetzt nur Bronze«", "Die Werkstoffe lösten sich nicht wie ein Schalter ab. Stein, Holz und Knochen blieben in Gebrauch, und die Zeitgrenzen gelten nicht in jeder Region gleich."),
+                 ("Gräber sind ein Abbild der Gesellschaft", "Gräber zeigen zuerst, was die Hinterbliebenen zeigen wollten. Reiche Beigaben sind ein Hinweis auf eine gehobene Stellung, kein Beweis – und wer wenig im Grab hat, war nicht automatisch arm."),
+                 ("Asterix als Quelle über die Kelten", "Die Comics sind Unterhaltung aus dem 20. Jahrhundert. Über den Gallischen Krieg (ab 58 v. Chr.) berichtet Caesar selbst – auch das ist Selbstdarstellung und keine neutrale Beschreibung.")]
 
-QUIZ = [  # (Thema, Frage, [richtig, falsch, falsch, falsch], Erklärung, Buchseite) – aus dem ChatGPT-Pool, Auswahlmöglichkeiten überarbeitet
+QUIZ = [  # (Thema, Frage, [richtig, falsch, falsch, falsch], Erklärung, Buchseite) – Anzeige mischt die Antworten
  ("Landwirtschaft", "Warum spricht man von der »Neolithischen Revolution«?", ["Der Wandel veränderte das Leben tief, dauerte aber Generationen.", "Er geschah in allen Regionen im selben Jahr.", "Eine Regierung beschloss überall den Ackerbau.", "Er endete nach wenigen Jahren wieder."],
   "»Revolution« meint hier die große Wirkung, nicht einen einzelnen Tag.", "Buch S. 25–28"),
  ("Vorräte", "Welche Aussage über Vorräte ist begründet?", ["Sie ermöglichen Spezialisierung, können aber Streit auslösen.", "Sie machen alle Menschen automatisch gleich reich.", "Sie führen zwangsläufig zu einer Demokratie.", "Sie waren nur für Tiere wichtig."],
@@ -440,26 +390,22 @@ QUIZ = [  # (Thema, Frage, [richtig, falsch, falsch, falsch], Erklärung, Buchse
   "Listen machen Entscheidungen nachvollziehbar – und geben denen Einfluss, die sie führen und kontrollieren.", "Buch S. 34–35"),
  ("Fluss", "Warum erklärt ein großer Fluss allein die Entstehung eines Staates nicht?", ["Auch Handel, Konflikte, Religion und Machtbildung wirken mit.", "Frühe Staaten lagen nie an Flüssen.", "Wasser erfordert keine Organisation.", "Flüsse waren damals ausgetrocknet."],
   "Bewässerung verlangt Organisation, aber es gibt keinen zwingenden Weg von Wasserwirtschaft zu Alleinherrschaft.", "Buch S. 33, 36, 39"),
- ("Hammurabi", "Was zeigen die unterschiedlichen Rechtsfolgen für eine Augenverletzung bei Hammurabi?", ["Die Rechtsfolge hing vom gesellschaftlichen Stand des Opfers ab.", "Alle wurden rechtlich gleich behandelt.", "Es gab keine schriftlichen Regeln.", "Nur Frauen wurden bestraft."],
-  "Gleiche Art der Verletzung, unterschiedliche Folgen – das zeigt eine hierarchische Gesellschaft.", "Buch S. 40"),
- ("Quelle", "Was lässt sich aus Hammurabis Rechtssammlung allein NICHT belegen?", ["Ob jeder Fall im Alltag genau so entschieden wurde.", "Dass bestimmte Konflikte geordnet werden sollten.", "Dass Rechtsfolgen sich nach dem Stand unterschieden.", "Dass der König seine Ordnung zeigen wollte."],
-  "Vorschrift und tatsächliche Anwendung sind verschiedene Quellenfragen.", "Buch S. 40"),
- ("Hammurabi", "Gilt Hammurabis Sammlung als die erste Rechtssammlung der Geschichte?", ["Nein, es gab ältere Rechtssammlungen.", "Ja, davor gab es keine Regeln.", "Ja, weil sie als Einzige aufgeschrieben wurde.", "Nein, sie ist nur eine Legende."],
-  "Hammurabis Sammlung ist bedeutend, aber ältere Sammlungen (z. B. von Ur-Nammu) sind bekannt.", "Buch S. 40"),
- ("Athen", "Wer durfte im klassischen Athen in der Volksversammlung mitentscheiden?", ["Erwachsene männliche Bürger.", "Alle erwachsenen Männer, die in Athen lebten, auch Fremde.", "Alle Einwohner, auch Frauen und Versklavte.", "Nur der Adel."],
-  "Große Gruppen waren ausgeschlossen; entscheidend war der Bürgerstatus.", "Buch S. 109–111"),
- ("Athen", "Welche Aussage zu den Ämtern in Athen stimmt?", ["Viele Ämter wurden gelost, die Strategen gewählt.", "Alle Ämter wurden vererbt.", "Alle Ämter wurden gewählt.", "Ein König ernannte alle Beamten."],
-  "Die Auswahlverfahren unterschieden sich nach Aufgabe.", "Buch S. 109–111"),
- ("Republik", "Warum ist die römische Republik keine moderne Demokratie?", ["Vermögen, Herkunft und Ausschluss prägten die Beteiligung stark.", "Weil das Wort aus dem Lateinischen stammt.", "Weil es keine Ämter gab.", "Weil alle Einwohner abstimmen durften."],
-  "Der Name »Republik« allein beschreibt die tatsächliche Beteiligung nicht.", "Buch S. 113"),
- ("Augustus", "Warum muss Augustus' eigener Tatenbericht geprüft werden?", ["Er enthält auch das Bild, das Augustus von sich vermitteln wollte.", "Alte Texte sind immer gelogen.", "Man darf Quellen nie vergleichen.", "Er ist ein neutraler Bericht Dritter."],
-  "Die Quelle ist nützlich, aber sie ist seine eigene Perspektive.", "Buch S. 114–115"),
- ("Prinzipat", "Was kennzeichnet den Prinzipat des Augustus?", ["Die Einrichtungen bleiben, die entscheidende Macht liegt bei einer Person.", "Alle Römer haben gleich viel Macht.", "Es gibt keinen Senat und keine Ämter mehr.", "Der Herrscher regiert nur als Priester."],
-  "Formale Einrichtungen und tatsächliche Machtverteilung müssen verglichen werden.", "Buch S. 114–115"),
- ("476", "Welche Aussage zum Jahr 476 ist angemessen?", ["Eine Orientierungsmarke für das Ende Westroms; Ostrom bestand weiter.", "An diesem Tag endete überall jede römische Lebensform.", "Damals begann die Renaissance.", "Das ganze Römische Reich war damit erledigt."],
-  "Eine Epochenmarke ersetzt keine Erklärung längerer Veränderungen.", "Buch S. 115–118"),
- ("Zeitstrahl", "Ötzi lebte um 3300 v. Chr., die frühe Schrift entstand in Mesopotamien im späten 4. Jahrtausend v. Chr. Was stimmt?", ["Beides liegt ungefähr in derselben Zeit, aber in verschiedenen Regionen.", "Die Schrift entstand erst lange nach Ötzi – und überall zugleich.", "Ötzi lebte nach Hammurabi.", "Schrift gab es schon vor der Landwirtschaft."],
-  "Entwicklungen verlaufen gleichzeitig, aber nicht überall gleich.", "Buch S. 24–35"),
+ ("Metallzeiten", "In welcher Reihenfolge kamen die Werkstoffe?", ["Stein – Kupfer – Bronze – Eisen", "Kupfer – Stein – Bronze – Eisen", "Bronze – Kupfer – Eisen – Stein", "Eisen – Bronze – Kupfer – Stein"],
+  "Jeder neue Werkstoff kam dazu – die alten blieben daneben in Gebrauch.", "Buch S. 29"),
+ ("Metallzeiten", "Warum setzte sich Eisen gegen die Bronze durch?", ["Eisenerz gibt es fast überall, Zinn für Bronze nur an wenigen Stellen.", "Eisen lässt sich leichter schmelzen als Bronze.", "Bronze rostet schneller als Eisen.", "Es gab keine Kupfervorkommen mehr."],
+  "Eisen zu verarbeiten ist aufwendiger, aber der Rohstoff war leicht zu bekommen.", "Buch S. 29–30"),
+ ("Hallstatt", "Warum brachte Salz den Menschen in Hallstatt Reichtum?", ["Salz machte Fleisch haltbar und war selten – es war ein begehrtes Handelsgut.", "Salz wurde als Geld geprägt.", "Salz war der einzige Dünger für Getreide.", "Salz brauchte man zur Eisenherstellung."],
+  "Darum heißt Salz in Texten über diese Zeit oft »das weiße Gold«.", "Buch S. 31"),
+ ("Hallstatt", "Welche drei Schichten lassen die Gräber von Hallstatt erkennen?", ["Bergherren, Krieger und Bergknappen", "Könige, Priester und Bauern", "Herren, Händler und Versklavte", "Adel, Bürger und Bettler"],
+  "Die Beigaben sind ein Hinweis auf die Stellung – ein Beweis sind sie nicht.", "Buch S. 31"),
+ ("Kelten", "Was war das »norische Eisen«?", ["Besonders hochwertiges Eisen aus dem keltischen Königreich Noricum.", "Ein Eisen aus Nordafrika.", "Der römische Name für Bronze.", "Ein Erz vom Mitterberg."],
+  "Noricum lag im Gebiet des heutigen Österreich; 15 v. Chr. kam es zum Römischen Reich.", "Buch S. 32"),
+ ("Kelten", "Wonach ist die La-Tène-Zeit benannt?", ["Nach einem Fundort in der Schweiz.", "Nach einem keltischen Fürsten.", "Nach einem Ort in Oberösterreich.", "Nach einem römischen Feldherrn."],
+  "Hallstatt steht für die ältere, La-Tène für die jüngere Eisenzeit.", "Buch S. 29, 32"),
+ ("Hochkulturen", "Welche Städte gehören zur Hochkultur im Industal?", ["Mohenjo-Daro und Harappa", "Ur und Uruk", "Memphis und Theben", "Anyang und Luoyang"],
+  "Ur und Uruk liegen in Mesopotamien, Memphis und Theben am Nil, Anyang am Huang He.", "Buch S. 34"),
+ ("Quellenkritik", "Taugen die Asterix-Comics als Quelle über die Kelten?", ["Nein – sie sind Unterhaltung aus dem 20. Jahrhundert.", "Ja, sie beruhen auf Augenzeugenberichten.", "Ja, weil Caesar darin selbst vorkommt.", "Nein, weil es die Kelten nie gegeben hat."],
+  "Über den Gallischen Krieg berichtet Caesar selbst – auch das ist Selbstdarstellung.", "Buch S. 32"),
 ]
 for _q in QUIZ:
     assert len(_q[2]) == 4 and len(set(_q[2])) == 4, _q[1]
@@ -468,17 +414,17 @@ for _q in QUIZ:
 # ====================================================================== Kompetenzmodell (Skill bhak-kompetenzmodell, 20.11.2026)
 # hd: A verstehen und wiedergeben · B anwenden und analysieren · C diskutieren, interpretieren, begründen, bewerten
 # niveau 1 = + (Grundlegendes) · 2 = ++ (Vertiefung). Chip = Kompetenz, nicht mit der Marke (DEMO, GRUPPENARBEIT …) verwechseln.
-ZIELE = [{"nr": 1, "hd": "B", "text": "Ich kann erklären, wie Landwirtschaft, Vorräte und Spezialisierung das Zusammenleben verändert haben – mit Vorteilen und Problemen.",
-          "theorie": "vorrat", "buch": "Buch S. 25–28"},
-         {"nr": 2, "hd": "A", "text": "Ich kann Stadtstaat und Flächenkönigtum vergleichen und sagen, welche Aufgaben beide lösen mussten.",
+ZIELE = [{"nr": 1, "hd": "B", "text": "Ich kann Stadtstaat und Flächenkönigtum vergleichen und sagen, welche Aufgaben beide lösen mussten.",
           "theorie": "staaten", "buch": "Buch S. 33–39"},
-         {"nr": 3, "hd": "B", "text": "Ich kann aus Hammurabis Rechtssammlung herauslesen, was sie über Ordnung und Ungleichheit zeigt – und wo ihre Grenze liegt.",
-          "theorie": "regeln", "buch": "Buch S. 39–40"},
-         {"nr": 4, "hd": "C", "text": "Ich kann Athen, die römische Republik und das Prinzipat nach Beteiligung und Kontrolle vergleichen und meine Einschätzung begründen.",
-          "theorie": "vergleich", "buch": "Buch S. 109–115"}]
-KOMPETENZ = {"a1": ("B", 1, 1), "a2": ("C", 2, 1), "a3": ("A", 1, 2), "a4": ("B", 2, 3),
-             "a5": ("A", 1, 4), "a6": ("B", 2, 4), "a7": ("C", 2, 4), "a8": ("A", 1, 2),
-             "a9": ("B", 2, 2), "a10": ("C", 2, 3), "a11": ("B", 2, 1), "a12": ("A", 1, 2)}
+         {"nr": 2, "hd": "A", "text": "Ich kann die Metallzeiten in der richtigen Reihenfolge nennen und erklären, warum Kupfer, Bronze und Eisen nacheinander kamen.",
+          "theorie": "metallzeiten", "buch": "Buch S. 29–30"},
+         {"nr": 3, "hd": "C", "text": "Ich kann an Hallstatt zeigen, was Gräber über eine Gesellschaft verraten – und wo dieser Schluss seine Grenze hat.",
+          "theorie": "hallstatt", "buch": "Buch S. 31–32"},
+         {"nr": 4, "hd": "B", "text": "Ich kann frühe Hochkulturen ihren Räumen und Städten zuordnen und Nachfolgekulturen im Mittelmeerraum nennen.",
+          "theorie": "ueberblick", "buch": "Buch S. 33–34"}]
+KOMPETENZ = {"a1": ("B", 1, 1), "a2": ("C", 2, 1), "a3": ("A", 1, 1),
+             "a4": ("A", 1, 2), "a5": ("C", 2, 3), "a6": ("B", 1, 4),
+             "z1": ("B", 2, 1), "z2": ("C", 2, 3)}
 for _t in T:
     if _t["id"] in KOMPETENZ:
         _t["hd"], _t["niveau"], _t["ziel"] = KOMPETENZ[_t["id"]]
@@ -487,9 +433,10 @@ assert sum(t["niveau"] == 1 for t in _pf) >= 2 and any(t["niveau"] == 2 for t in
 assert {t["hd"] for t in T if "hd" in t} == {"A", "B", "C"}, "A, B und C müssen vorkommen"
 
 # ---------------------------------------------------------------- »Ziele erreicht?« (Selbsteinschätzung, keine Punkte)
-_ZT = {1: "Theorie »Vom Sammeln zum Vorrat« · Buch S. 25–28", 2: "Theorie »Frühe Staaten« · Buch S. 33–39",
-       3: "Theorie »Was die Regeln verraten« · Buch S. 39–40", 4: "Theorie »Athen und Rom im Vergleich« · Buch S. 109–115"}
-_ZZ = ({"id": "zz", "nr": 9, "title": "Ziele erreicht? Deine Selbsteinschätzung", "src": "Meine Ziele (Theorie oben)", "own": True,
+_ZT = {1: "Theorie »Frühe Staaten« · Buch S. 33–39", 2: "Theorie »Die Metallzeiten« · Buch S. 29–30",
+       3: "Theorie »Hallstatt: Salz, Reichtum und drei Schichten« · Buch S. 31–32",
+       4: "Theorie »Hochkulturen im Überblick« · Buch S. 33–34"}
+_ZZ = ({"id": "zz", "nr": 7, "title": "Ziele erreicht? Deine Selbsteinschätzung", "src": "Meine Ziele (Theorie oben)", "own": True,
   "tag": "Selbsteinschätzung", "h": 3, "zeit": 2, "type": "multi", "vorhersage": True,
   "q": "Schätz ehrlich ein, wie gut du die vier Ziele der Einheit erreicht hast. Es gibt keine Punkte. Bei »noch nicht«: Lies den angegebenen Theorie-Teil und die Buchseite noch einmal.",
   "hint": "Ehrlich ist besser als schön – das hilft dir beim Lernen für den Test.",
@@ -498,13 +445,13 @@ _ZZ = ({"id": "zz", "nr": 9, "title": "Ziele erreicht? Deine Selbsteinschätzung
   "chk": {}, "sol": [["Hinweis", ["Selbsteinschätzung – keine richtige oder falsche Antwort."]]],
   "tip": ["Meine Ziele", "theorie.html#ziele"]})
 T.insert(min(i for i, t in enumerate(T) if t["tag"] == "Zusatz"), _ZZ)   # vor den Zusatzaufgaben, damit der Stundenkasten nur einmal kommt
-assert [t["nr"] for t in T] == list(range(1, 14)), "Aufgaben müssen in Reihenfolge stehen (Stephan 23.11.2026)"
+assert [t["nr"] for t in T] == list(range(1, 10)), "Aufgaben müssen in Reihenfolge stehen (Stephan 23.11.2026)"
 
 # ====================================================================== Zusatztheorie für Schnelle (Standard 23.11.2026)
 # Geprüfter Artikel: Spektrum, »Neolithische Revolution: Ackern, ohne satt zu werden«, 09.03.2011, Kürzel »jd«,
 # zur Studie von Samuel Bowles (Santa Fe Institute), PNAS 2011, doi 10.1073/pnas.1010733108. Von Claude selbst geöffnet und geprüft (22.11.2026).
 LESE_LINK = "https://www.spektrum.de/news/ackern-ohne-satt-zu-werden/1065918"
-T.append({"id": "les", "nr": 14, "title": "Lesen und prüfen: Ackern, ohne satt zu werden", "src": "Spektrum, 09.03.2011 · Zusatz", "own": True,
+T.append({"id": "les", "nr": 10, "title": "Lesen und prüfen: Ackern, ohne satt zu werden", "src": "Spektrum, 09.03.2011 · Zusatz", "own": True,
   "tag": "Zusatz", "h": 0, "zeit": 10, "type": "multi", "hd": "C", "niveau": 2, "ziel": 1,
   "q": "Du bist mit allem fertig? Dann lies den kurzen Artikel (Link in der Theorie, Abschnitt »Noch mehr wissen«) und filtere das Wichtigste heraus.",
   "hint": "Quelle: Spektrum, »Neolithische Revolution: Ackern, ohne satt zu werden«, 09.03.2011, Kürzel »jd«, zur Studie von Samuel Bowles (PNAS 2011). "
@@ -544,7 +491,7 @@ T.append({"id": "les", "nr": 14, "title": "Lesen und prüfen: Ackern, ohne satt 
     "der Artikel sagt das selbst. Für eine Prüfung bräuchte man die Studie (PNAS) oder eine zweite Quelle.",
     "f) Die Landwirtschaft war kein sofortiger Gewinn: Erst kamen mehr Arbeit und neue Probleme – genau das steht im Theorie-Teil."]]],
   "tip": ["Neue Möglichkeiten, neue Probleme", "theorie.html#probleme"]})
-assert [t["nr"] for t in T] == list(range(1, 15)), "Aufgaben müssen in Reihenfolge stehen"
+assert [t["nr"] for t in T] == list(range(1, 11)), "Aufgaben müssen in Reihenfolge stehen"
 
 
 # ====================================================================== ABCD-Karte (Standard 15.11.2026)
@@ -558,15 +505,22 @@ WDN_ABCD = {
       "Äußere Quellenkritik: Papier, Tinte, Schrift. Bei den Hitler-Tagebüchern fiel genau das auf."),
      ("Welches Jahr ist die übliche Marke für das Ende der Antike?", "476 n. Chr.", ["1492", "1789", "800 n. Chr."],
       "476 = Ende Westroms. Eine Epochenmarke ist eine Orientierung, kein Schalter.")],
- 3: [("Warum musste man Vorräte verwalten?", "Weil sie geschützt, gelagert und verteilt werden mussten",
+ 2: [("Warum musste man Vorräte verwalten?", "Weil sie geschützt, gelagert und verteilt werden mussten",
       ["Weil Vorräte von allein verderben", "Weil es schon Geld gab", "Weil die Schrift das vorschrieb"],
       "Wer die Verteilung kontrolliert, bekommt Einfluss – daraus kann Macht entstehen."),
-     ("Was zeigt Hammurabis Sammlung über die Gesellschaft?", "Gleiche Verletzung, ungleiche Folge – je nach Stand des Opfers",
-      ["Alle waren vor dem Recht gleich", "Es gab keine Strafen", "Nur Könige wurden bestraft"],
-      "Schriftliches Recht ordnet, macht aber nicht gleich."),
-     ("Was bleibt bei dieser Quelle offen?", "Ob im Alltag wirklich jeder Fall so entschieden wurde",
-      ["Wie alt der Stein ist", "Ob Hammurabi gelebt hat", "In welcher Sprache sie geschrieben ist"],
-      "Eine Regel auf Stein ist nicht der Beweis für die gelebte Praxis.")],
+     ("Was ist der Unterschied zwischen Stadtstaat und Flächenkönigtum?", "Stadt mit Umland gegenüber einem Königtum über ein ganzes Flusstal",
+      ["Der eine hatte Schrift, der andere nicht", "Der eine lag am Fluss, der andere nicht", "Es ist dasselbe mit zwei Namen"],
+      "Mesopotamien: viele eigenständige Städte. Ägypten: ein König über den ganzen Nil-Raum."),
+     ("Was ist ein Befund, was eine Deutung?", "Befund ist das, was man feststellen kann – Deutung geht mit Begründung darüber hinaus",
+      ["Beides ist dasselbe", "Ein Befund ist immer falsch", "Eine Deutung braucht keine Begründung"],
+      "Aus dem Kupferbeil folgt weder Beruf noch Rang noch eine Reise.")],
+ 3: [("Welcher Werkstoff kam vor der Bronze?", "Kupfer", ["Eisen", "Stahl", "Glas"],
+      "Reihenfolge im Buch: Stein – Kupfer – Bronze – Eisen (S. 29)."),
+     ("Woraus besteht Bronze?", "Aus etwa 90 % Kupfer und 10 % Zinn", ["Aus Eisen und Kohle", "Aus Kupfer und Silber", "Aus Zinn und Blei"],
+      "Darum war Zinn so begehrt – im Buch steht Cornwall als Hauptquelle."),
+     ("Wonach ist die Hallstattzeit benannt?", "Nach dem Fundort Hallstatt in Oberösterreich",
+      ["Nach einem Fürsten", "Nach einem Fluss in der Schweiz", "Nach einem römischen Feldherrn"],
+      "1846 Zufallsfund, 1874 wurde der Abschnitt so benannt. La-Tène liegt dagegen in der Schweiz.")],
 }
 VERMUTUNG_ABCD = {
  "K2.1-D1": ("Woher stammt das Kupfer von Ötzis Beil?", "Aus der südlichen Toskana",
@@ -597,25 +551,28 @@ MCHECK = [
     ["Die Wahl eines Parlaments", "Die Ausgabe von Geldscheinen", "Den Bau von Eisenbahnen"], "S. 33–39"),
    ("s4", "Warum erklärt ein großer Fluss allein keinen Staat?", "Weil auch Handel, Konflikte, Religion und örtliche Bedingungen mitwirken",
     ["Weil Flüsse unwichtig waren", "Weil es damals keine Flüsse gab", "Weil Wasser keine Arbeit macht"], "S. 33–39")]},
- {"thema": "Hammurabi", "n": 2, "fragen": [
-   ("h1", "Was entscheidet bei Hammurabi über die Rechtsfolge?", "Der gesellschaftliche Stand des Opfers",
-    ["Das Alter des Täters", "Der Wohnort des Täters", "Der Wochentag der Tat"], "S. 39–40"),
-   ("h2", "Was ist eine Rechtssammlung?", "Gesammelte Regeln und Rechtsfälle",
-    ["Ein modernes Gesetzbuch mit Paragrafen für alle", "Eine Liste von Königen", "Ein Vertrag zwischen zwei Städten"], "S. 39–40"),
-   ("h3", "Was zeigt § 53 (Dammbruch)?", "Wer einen Schaden verursacht, haftet dafür",
-    ["Dämme waren verboten", "Wasser gehörte dem König", "Bauern durften keine Felder besitzen"], "S. 39–40")]},
- {"thema": "Athen und Rom", "n": 2, "fragen": [
-   ("a1", "Wer durfte in Athen in der Volksversammlung entscheiden?", "Erwachsene männliche Bürger",
-    ["Alle Einwohner der Stadt", "Nur die Strategen", "Alle, die in Athen geboren wurden"], "S. 109–111"),
-   ("a2", "Wie wurden in Athen die Strategen bestimmt?", "Durch Wahl", ["Durch das Los", "Durch Erbfolge", "Durch den Rat der 500 allein"], "S. 109–111"),
-   ("a3", "Was kennzeichnet den Prinzipat des Augustus?", "Die Einrichtungen bleiben, die entscheidende Macht liegt bei einer Person",
-    ["Der Senat wurde abgeschafft", "Alle Römer hatten gleich viel Macht", "Es gab keine Ämter mehr"], "S. 114–115"),
-   ("a4", "Warum war die römische Republik keine moderne Demokratie?", "Herkunft und Vermögen prägten die Beteiligung stark",
-    ["Es gab gar keine Ämter", "Alle Bewohner durften abstimmen", "Der Kaiser bestimmte alles"], "S. 112–115")]},
- {"thema": "Zeitstrahl", "n": 1, "fragen": [
+  {"thema": "Die Metallzeiten", "n": 2, "fragen": [
+   ("m1", "In welcher Reihenfolge kamen die Werkstoffe?", "Stein – Kupfer – Bronze – Eisen",
+    ["Kupfer – Stein – Bronze – Eisen", "Bronze – Kupfer – Eisen – Stein", "Eisen – Bronze – Kupfer – Stein"], "S. 29"),
+   ("m2", "Woraus besteht Bronze?", "Aus etwa 90 % Kupfer und 10 % Zinn",
+    ["Aus Eisen und Kohle", "Aus Kupfer und Silber", "Aus Zinn und Blei"], "S. 30"),
+   ("m3", "Warum setzte sich Eisen durch?", "Weil die Erze weit verbreitet und leicht verfügbar sind",
+    ["Weil Eisen leichter zu schmelzen ist als Bronze", "Weil es keine Kupfervorkommen mehr gab", "Weil Eisen billiger zu kaufen war"], "S. 30"),
+   ("m4", "Wo lag ein europaweit bedeutendes Kupfervorkommen in Österreich?", "Am Mitterberg bei Bischofshofen",
+    ["Am Magdalensberg in Kärnten", "In Hallstatt", "Auf dem Dürrnberg bei Salzburg"], "S. 29")]},
+ {"thema": "Hallstatt und die Kelten", "n": 2, "fragen": [
+   ("k1", "Warum wurde man in Hallstatt reich?", "Weil Salz Fleisch haltbar machte und selten war",
+    ["Weil dort Gold gefunden wurde", "Weil dort die Römer Steuern zahlten", "Weil dort Eisen abgebaut wurde"], "S. 31"),
+   ("k2", "Welche drei Schichten lassen sich aus den Gräbern ablesen?", "Bergherren, Krieger und Bergknappen",
+    ["Könige, Priester und Bauern", "Herren, Händler und Sklaven", "Adel, Bürger und Bettler"], "S. 31"),
+   ("k3", "Wonach ist die La-Tène-Zeit benannt?", "Nach einem Fundort in der Schweiz",
+    ["Nach einem keltischen Fürsten", "Nach einem Ort in Oberösterreich", "Nach einem römischen Feldherrn"], "S. 29, 32"),
+   ("k4", "Was war das »norische Eisen«?", "Ein besonders hochwertiges Eisen aus dem Königreich Noricum",
+    ["Ein Eisen aus Nordafrika", "Der römische Name für Bronze", "Ein Erz vom Mitterberg"], "S. 32")]},
+{"thema": "Zeit ordnen", "n": 1, "fragen": [
    ("z1", "Was war zuerst da?", "Die Landwirtschaft im Vorderen Orient – lange vor der Schrift",
     ["Die Schrift – erst danach die Landwirtschaft", "Beides begann gleichzeitig", "Die Städte – erst danach die Landwirtschaft"], "S. 24–40"),
-   ("z2", "Was zeigt der gemeinsame Zeitstrahl?", "Die Entwicklungen liefen nicht überall gleichzeitig ab",
+   ("z2", "Was gilt für die frühen Hochkulturen?", "Die Entwicklungen liefen nicht überall gleichzeitig ab",
     ["Überall begann alles zur selben Zeit", "Jede Entwicklung dauerte genau 100 Jahre", "Die Reihenfolge ist bis heute unbekannt"], "S. 24–40"),
    # Zahlenfrage: check.py würfelt die Jahreszahlen bei jedem Start neu (Marke: Fragetext == "jahre")
    ("z3", "jahre", "", [], "S. 24–40")]},

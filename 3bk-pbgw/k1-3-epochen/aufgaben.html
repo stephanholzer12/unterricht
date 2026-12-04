@@ -2684,6 +2684,7 @@ window.LH_VARIANTEN = [];
     T.forEach(function (t) {
       var a = S.a[t.id] || {}, beantwortet = Object.keys(a).some(function (k) { return k !== "foto" && a[k] !== "" && a[k] != null; }) || !!a.foto;
       if ((t.tag === "Zusatz" || t.hl) && !beantwortet) return;
+      if (t.tag === "Selbsteinschätzung") return;   /* »Ziele erreicht?«: keine Punkte und keine Bewertung durch die Lehrkraft (04.12.2026) */
       var ev = null; try { ev = t.chk ? evalTask(t) : null; } catch (e) {}
       if (!ev) { selbst.push(t.nr); return; }
       var viewed = (typeof LH_viewed === "function" && LH_viewed(t)) || !!S.solSeen, teile = 0, erreicht = 0;

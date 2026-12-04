@@ -311,9 +311,62 @@ def rom_svg():
     open(IMG + "rom.svg", "w", encoding="utf-8").write(_svg(900, 345, b, "Von der Republik zum Prinzipat"))
 
 
+def _zeile(x, y, w, h, titel, rechts, fuell=None, rand=None):
+    """Breite Zeile: Titel links fett, Stichwort rechts – für Zeitleisten (besser lesbar als zentrierter Text)."""
+    f, r = HEX(fuell or PALE), HEX(rand or OLIVE)
+    o = f"<rect x='{x}' y='{y}' width='{w}' height='{h}' rx='12' fill='{f}' stroke='{r}' stroke-width='3'/>"
+    o += f"<text class='b' x='{x + 18}' y='{y + h / 2 + 8}' font-size='23'>{titel}</text>"
+    o += f"<text x='{x + w - 18}' y='{y + h / 2 + 8}' font-size='20' text-anchor='end' style='fill:{HEX(MUTED)}'>{rechts}</text>"
+    return o
+
+
+def metall_svg():
+    """Zeitleiste der Metallzeiten – OHNE Jahreszahlen: die stehen im Buch (Aufgabe 4 a) soll sie dort suchen)."""
+    zeilen = [("Steinzeit", "Stein, Holz, Knochen", LIGHT, GREY),
+              ("Kupferzeit", "Ötzis Beil · Mitterberg", (251, 242, 214), (201, 162, 39)),
+              ("Frühe Bronzezeit", "Hockergräber", None, None),
+              ("Mittlere Bronzezeit", "Hügelgräber", None, None),
+              ("Späte Bronzezeit", "Urnenfelder", None, None),
+              ("Ältere Eisenzeit", "Hallstattzeit", (243, 226, 221), (140, 59, 46)),
+              ("Jüngere Eisenzeit", "La-Tène-Zeit", (243, 226, 221), (140, 59, 46))]
+    b = f"<line x1='40' y1='24' x2='40' y2='{24 + 6 * 56 + 30}' stroke='{HEX(GREY)}' stroke-width='4' stroke-linecap='round'/>"
+    b += _pfeil(40, 24 + 6 * 56 + 30, 40, 24 + 6 * 56 + 54, GREY, 4)
+    for i, (t, r, fu, ra) in enumerate(zeilen):
+        y = 14 + i * 56
+        b += _blende(_zeile(66, y, 604, 46, t, r, fu, ra), 0.03 + i * 0.075)
+    b += _blende(f"<text class='b' x='350' y='{14 + 7 * 56 + 24}' font-size='21' text-anchor='middle' style='fill:{HEX((140, 59, 46))}'>"
+                 f"Jeder Werkstoff kommt dazu – Stein und Holz bleiben in Gebrauch.</text>", 0.62)
+    b += _blende(f"<text x='350' y='{14 + 7 * 56 + 52}' font-size='18' text-anchor='middle' fill='{HEX(MUTED)}'>"
+                 f"Die Jahreszahlen stehen im Buch S. 29–30.</text>", 0.70)
+    open(IMG + "metall.svg", "w", encoding="utf-8").write(_svg(700, 14 + 7 * 56 + 70, b,
+        "Zeitleiste der Metallzeiten von der Steinzeit über Kupfer- und Bronzezeit bis zur älteren und jüngeren Eisenzeit"))
+
+
+def hallstatt_svg():
+    """Drei Gräber: zuerst der Befund (was im Grab liegt), dann die Deutung (welche Schicht)."""
+    graeber = [("Grab A", ["Schmuck", "Waffen", "Zierbeil mit Figuren"], "Bergherren", (251, 242, 214), (201, 162, 39)),
+               ("Grab B", ["Waffen", "sonst wenig"], "Krieger", None, None),
+               ("Grab C", ["keine besonderen", "Beigaben"], "Bergknappen", LIGHT, GREY)]
+    b = ""
+    for i, (t, zeilen, deut, fu, ra) in enumerate(graeber):
+        x = 20 + i * 225
+        g = f"<rect x='{x}' y='24' width='205' height='150' rx='12' fill='{HEX(fu or PALE)}' stroke='{HEX(ra or OLIVE)}' stroke-width='3'/>"
+        g += f"<text class='b' x='{x + 102}' y='54' font-size='23' text-anchor='middle'>{t}</text>"
+        for j, z in enumerate(zeilen):
+            g += f"<text x='{x + 102}' y='{86 + j * 30}' font-size='19' text-anchor='middle'>{z}</text>"
+        b += _blende(g, 0.03 + i * 0.07)
+        b += _blende(_pfeil(x + 102, 182, x + 102, 214), 0.34 + i * 0.07)
+        b += _blende(_kasten(x, 220, 205, 56, deut), 0.40 + i * 0.07)
+    b += _blende(f"<text class='b' x='350' y='312' font-size='21' text-anchor='middle' style='fill:{HEX((140, 59, 46))}'>"
+                 f"Oben der Befund, unten die Deutung.</text>", 0.64)
+    b += _blende(f"<text x='350' y='338' font-size='18' text-anchor='middle' fill='{HEX(MUTED)}'>"
+                 f"Beigaben sind ein Hinweis auf die Stellung – kein Beweis.</text>", 0.72)
+    open(IMG + "hallstatt.svg", "w", encoding="utf-8").write(_svg(700, 356, b,
+        "Drei Gräber nebeneinander: Grab A mit Schmuck, Waffen und Zierbeil, Grab B mit Waffen, Grab C ohne besondere Beigaben; darunter die Deutung Bergherren, Krieger, Bergknappen"))
+
+
 if __name__ == "__main__":
-    beil(); kette(); karte(); athen(); rom()
-    kette_svg(); rom_svg()                                    # animiert: zeigen einen Vorgang (Standard 16.11.2026)
-    zeitstrahl()                                              # öffentlich: leeres Raster
-    zeitstrahl(True, "zeitstrahl_loesung.png")                # nur Lehrerzentrale und Sicherungsfolie
+    beil(); karte()                                           # kette.png wird nicht mehr gebraucht (die Seite zeigt kette.svg)
+    kette_svg(); metall_svg(); hallstatt_svg()                # animiert: zeigen einen Vorgang (Standard 16.11.2026)
+    # athen(), rom(), rom_svg() und zeitstrahl() gehören zu den am 04.12.2026 gestrichenen Aufgaben – Code bleibt, wird aber nicht gebaut.
     print("Bilder:", sorted(os.listdir(IMG)))

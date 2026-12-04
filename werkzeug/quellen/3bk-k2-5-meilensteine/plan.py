@@ -2,7 +2,8 @@
 HTML-Präsentation und Lösungsseite.
 
 Standards 07.11.–20.11.2026: 50 min je Stunde = 10 min Organisation/Reserve + 40 min Arbeit. Drei Einzelstunden, jede ist abgeschlossen.
-In Stunde 2 steht der 1. Test (22 min einschließlich Austeilen und Einsammeln) in den 40 min Arbeit; der Test ersetzt dort »Weißt du noch?«.
+Stand 04.12.2026: Stunde 1 ist gehalten. In Stunde 2 steht das Referat »Mongolisches Reich« (15 min) und Aufgabe 3 wird fertig;
+Stunde 3 bringt Metallzeiten, Hallstatt, Kelten und die Hochkulturen-Übersicht. Der 1. Test ist erledigt und steht nicht mehr im Plan.
 KEINE DATEN in dieser Quelle (Standard 13.11.2026): Termine stehen nur privat im Kalender der Lösungsseite.
 Phasen: (Name, Minuten, ohne Handy?, Art, Marke). Art: "a<n>" Aufgabe n · "demo" · "erkl" KURZ KLÄREN · "wdh" Weißt du noch? ·
 "bespr" BESPRECHEN/Sicherung · "lesen" · "test" · "org" · "pdf" · "reserve" · "referat" · "pause"."""
@@ -25,42 +26,41 @@ STUNDE = {
      ("SELBSTSTUDIUM: Buch S. 25–28 lesen und den Merksatz markieren", 4, True, "lesen", "SELBSTSTUDIUM"),
      ("KURZ KLÄREN: Befund und Deutung · Vorrat, Spezialisierung, Abhängigkeit", 3, True, "erkl", "BESPRECHEN"),
      ("Aufgabe 2: Landwirtschaft – was hängt womit zusammen?", 7, False, "a2", "GRUPPENARBEIT"),
-     ("Aufgabe 3: Stadtstaat und Flächenkönigtum", 7, False, "a3", "GRUPPENARBEIT"),
-     ("Aufgabe 8, Teil 1: Zeitstrahl-Karten 1–4 legen", 3, True, "a8", "GRUPPENARBEIT"),
+     ("Aufgabe 3: Stadtstaat und Flächenkönigtum (Beginn)", 10, False, "a3", "GRUPPENARBEIT"),
      ("BESPRECHEN: Sicherung – Vorrat, Macht und die Grenze einer Quelle", 4, True, "bespr", "BESPRECHEN"),
      ("Zwischenstand als PDF sichern", 1, False, "pdf", ""),
      ("Reserve", 6, True, "reserve", "")],
- 2: [("Beginn: Klassenbuch, Anwesenheit, Plätze ordnen", 4, True, "org", ""),
-     ("1. Test einschließlich Austeilen und Einsammeln (Stoff laut Teststoff)", TEST_MIN, True, "test", ""),
-     ("KURZ KLÄREN: Arbeitsfassung, Wenn-dann-Regeln, Quelle ist nicht der Alltag (Paragrafenblatt auf Papier)", 4, True, "erkl", "BESPRECHEN"),
-     ("Aufgabe 4: Hammurabi – Ordnung, Verantwortung und Ungleichheit", 9, False, "a4", "GRUPPENARBEIT"),
-     ("BESPRECHEN: Sicherung – gleiche Verletzung, ungleiche Folge", 4, True, "bespr", "BESPRECHEN"),
-     ("Zwischenstand als PDF sichern", 1, False, "pdf", ""),
+ 2: [("Beginn: Klassenbuch, Anwesenheit", 4, True, "org", ""),
+     ("Weißt du noch? Drei Fragen zu Stunde 1 – mit der ABCD-Karte am Handy antworten", 3, True, "wdh", "BESPRECHEN"),
+     ("Referat: Das Mongolische Reich – zuhören, mitschreiben, zwei Fragen stellen", 15, True, "referat", "BESPRECHEN"),
+     ("KURZ KLÄREN: Stadtstaat und Flächenkönigtum – die vier Vergleichspunkte", 3, True, "erkl", "BESPRECHEN"),
+     ("Aufgabe 3 fertig: Zuordnung, gemeinsame Aufgabe, Unterschied, Flussfrage", 13, False, "a3", "GRUPPENARBEIT"),
+     ("BESPRECHEN: Sicherung – was beide Ordnungen leisten mussten", 4, True, "bespr", "BESPRECHEN"),
+     ("Zwischenstand als PDF sichern", 2, False, "pdf", ""),
      ("Reserve", 6, True, "reserve", "")],
  3: [("Beginn: Klassenbuch, Anwesenheit", 4, True, "org", ""),
-     ("Weißt du noch? Drei Fragen zu Stunde 1 und 2 – mit der ABCD-Karte am Handy antworten", 3, True, "wdh", "BESPRECHEN"),
-     ("SELBSTSTUDIUM: Buch S. 105–110 lesen (Athen)", 3, True, "lesen", "SELBSTSTUDIUM"),
-     ("KURZ KLÄREN: Los und Wahl – wer gehört zum »Volk«?", 2, True, "erkl", "BESPRECHEN"),
-     ("Aufgabe 5: Athen – wer entscheidet mit?", 7, False, "a5", "GRUPPENARBEIT"),
-     ("SELBSTSTUDIUM: Buch S. 111–115 lesen (Republik und Prinzipat)", 3, True, "lesen", "SELBSTSTUDIUM"),
-     ("Aufgabe 6: Augustus – Aussage und Machtverteilung", 6, False, "a6", "GRUPPENARBEIT"),
-     ("Aufgabe 7: Vier Formen der Herrschaft vergleichen", 5, False, "a7", "GRUPPENARBEIT"),
-     ("Aufgabe 8, Teil 2: Karten 5–9, Begründung und eigene Karte", 4, True, "a8", "GRUPPENARBEIT"),
-     ("Ziele erreicht? Selbsteinschätzung im Arbeitsblatt", 2, False, "a9", ""),
-     ("BESPRECHEN: Aufstellen auf einer Skala (0–10) und Sicherung", 3, True, "bespr", "BESPRECHEN"),
+     ("Weißt du noch? Drei Fragen zu Metall und Hallstatt – mit der ABCD-Karte am Handy antworten", 3, True, "wdh", "BESPRECHEN"),
+     ("SELBSTSTUDIUM: Buch S. 29–30 lesen, die Tabelle der Epochen markieren", 5, True, "lesen", "SELBSTSTUDIUM"),
+     ("KURZ KLÄREN: Stein – Kupfer – Bronze – Eisen und warum die Reihenfolge so ist", 3, True, "erkl", "BESPRECHEN"),
+     ("Aufgabe 4: Die Metallzeiten ordnen", 7, False, "a4", "GRUPPENARBEIT"),
+     ("SELBSTSTUDIUM: Buch S. 31–32 lesen (Hallstatt, Kelten, La-Tène)", 3, True, "lesen", "SELBSTSTUDIUM"),
+     ("Aufgabe 5: Hallstatt – was die Gräber verraten", 7, False, "a5", "GRUPPENARBEIT"),
+     ("Aufgabe 6: Hochkulturen im Überblick (Buch S. 34, mit Atlas)", 5, False, "a6", "GRUPPENARBEIT"),
+     ("Ziele erreicht? Selbsteinschätzung im Arbeitsblatt", 2, False, "a7", ""),
+     ("BESPRECHEN: Sicherung – Metallzeiten, Hallstatt und der Blick auf Asterix", 3, True, "bespr", "BESPRECHEN"),
      ("PDF-Abgabe: Arbeitsblatt in LMS", 2, False, "pdf", ""),
      ("Reserve", 6, True, "reserve", "")],
 }
 
 METHODE = {1: "Mini-Whiteboard und Zeitstrahl-Karten legen",
-           2: "Test und Quellenarbeit am Paragrafenblatt (Papier, markieren)",
-           3: "Aufstellen auf einer Skala (Bewegung) und Vergleich zu zweit"}
+           2: "Referat hören, mitschreiben und zu zweit weiterarbeiten",
+           3: "Bucharbeit: Tabelle lesen, Karte zuordnen, mit dem Atlas ergänzen"}
 
 ZIEL = {1: "Erklären, wie aus Vorräten, Können und Austausch größere Gemeinschaften und frühe Staaten wurden.",
-        2: "An Hammurabis Rechtssammlung zeigen, was schriftliches Recht ordnet – und was es nicht gleich macht.",
-        3: "Athen, die römische Republik und das Prinzipat nach Beteiligung und Kontrolle vergleichen."}
+        2: "Das Referat mitdenken und den Vergleich Stadtstaat – Flächenkönigtum fertig begründen.",
+        3: "Die Metallzeiten ordnen und an Hallstatt zeigen, was Gräber über eine Gesellschaft verraten."}
 
-MARKE = {1: "DEMO", 2: "GRUPPENARBEIT", 3: "DISKUSSION"}
+MARKE = {1: "DEMO", 2: "BESPRECHEN", 3: "SELBSTSTUDIUM"}
 PLAN = {k: [{"std": n, "methode": METHODE[n], "phasen": STUNDE[n]} for n in sorted(STUNDE)] for k in I.KLASSEN}
 
 # ---------------------------------------------------------------- Kontrollen
@@ -79,38 +79,37 @@ for n, ph in STUNDE.items():
             _teile.setdefault(int(art[1:]), []).append((n, mi))
 for nr, lst in _teile.items():                      # jede Aufgabe: Summe ihrer Phasen = Zeit der Aufgabe
     assert sum(m for _n, m in lst) == _Z[nr], (nr, lst, _Z[nr])
-assert sorted(_teile) == I.PFLICHT + [9], (sorted(_teile), I.PFLICHT)   # 9 = »Ziele erreicht?« (Selbsteinschätzung)
-assert [n for n, _m in _teile[8]] == [1, 3], "Aufgabe 8 läuft über Stunde 1 und 3"
+assert sorted(_teile) == I.PFLICHT + [7], (sorted(_teile), I.PFLICHT)   # 7 = »Ziele erreicht?« (Selbsteinschätzung)
+assert [n for n, _m in _teile[3]] == [1, 2], "Aufgabe 3 läuft über Stunde 1 und 2"
 for nr, lst in _teile.items():                      # einteilige Aufgaben stehen in ihrer Stunde laut inhalt.py
     if len(lst) == 1:
         assert lst[0][0] == [t for t in I.T if t["nr"] == nr][0]["h"], (nr, lst)
-assert sum(p[1] for p in STUNDE[2] if p[3] == "test") == TEST_MIN
+# Der 1. Test ist gehalten; in diesen beiden Stunden steht keiner mehr (Stephan, 04.12.2026).
 
 # ---------------------------------------------------------------- Kürzen, Ausfall, Supplier
 KUERZEN = {
- 1: "Wenn es knapp wird: Aufgabe 8 Teil 1 (Zeitstrahl-Karten) wandert in Stunde 3; Aufgabe 2 a) nur zwei statt drei Zusammenhänge. "
-    "Aufgabe 3 bleibt vollständig (K02, K04).",
- 2: "Der Test hat Vorrang. Wenn es danach knapp wird: Aufgabe 4 d) und f) werden Zusatz, die Sicherung läuft mündlich über b) und c). "
+ 1: "Wenn es knapp wird: Aufgabe 2 a) nur zwei statt drei Zusammenhänge. Aufgabe 3 wird ohnehin in Stunde 2 fertig gemacht.",
+ 2: "Das Referat hat Vorrang. Wenn es danach knapp wird: Aufgabe 3 d) (Flussfrage) wird Zusatz, die Sicherung läuft mündlich über b) und c). "
     "Nichts wird Hausübung.",
- 3: "Wenn es knapp wird: Aufgabe 7 nur für Athen und das Prinzipat ausfüllen (Republik gemeinsam an der Tafel), "
-    "Aufgabe 8 c) wird Zusatz. Die Skala am Schluss kann auf zwei Minuten gekürzt werden.",
+ 3: "Wenn es knapp wird: Aufgabe 6 (Buch S. 34) wird Zusatz für Schnelle, die Städte-Zuordnung kommt mündlich in die Sicherung. "
+    "Aufgabe 5 d) (Materialien heute) kann entfallen.",
 }
-AUSFALL = ("Fällt eine der drei Stunden aus, wird nichts zusammengepresst. Entfällt Stunde 1, rücken die anderen nach und Aufgabe 1 wird "
-           "gemeinsam im Einstieg der nächsten Stunde erledigt. Entfällt Stunde 3, werden Aufgabe 7 und Aufgabe 8 Teil 2 Zusatz für Schnelle, "
-           "die Arbeitsblatt-PDF wird am Ende von Stunde 2 abgegeben, und der Vergleich Athen–Rom wird beim Einstieg der nächsten Einheit in fünf Minuten "
-           "mündlich nachgeholt. Der Test in Stunde 2 bleibt in jedem Fall. Keine Hausübung.")
-SUPPLIER = 3   # Stunde 3 braucht kein Material: lesen, Aufgaben 5–8 mit Tipp-Stufen; die Skala nur, wenn jemand da ist
+AUSFALL = ("Stunde 1 ist gehalten. Fällt Stunde 2 aus, wandert das Referat in Stunde 3 und Aufgabe 3 wird dort in den ersten zehn Minuten "
+           "fertig gemacht; Aufgabe 6 wird dann Zusatz. Fällt Stunde 3 aus, bleiben die Metallzeiten als Selbststudium mit Aufgabe 4 übrig, "
+           "Hallstatt und Buch S. 34 kommen in fünf Minuten beim Einstieg der nächsten Einheit (Industrielle Revolution) zur Sprache. "
+           "Die Arbeitsblatt-PDF wird dann am Ende von Stunde 2 abgegeben. Keine Hausübung.")
+SUPPLIER = 3   # Stunde 3 braucht nur Buch und Atlas: lesen, Aufgaben 4–6 mit Tipp-Stufen
 
 # ---------------------------------------------------------------- Ablauf je Termin: Referat und Doppelstunde
-REF_KUERZEN = {   # Phasen-Index -> neue Minuten (Summe der Kürzungen = REFERAT_MIN); Organisation, Reserve und Test bleiben immer
+REF_KUERZEN = {   # Phasen-Index -> neue Minuten (Summe der Kürzungen = REFERAT_MIN); Organisation und Reserve bleiben immer
  1: {1: 0, 2: 2, 4: 1, 5: 1},                       # »Weißt du noch?« entfällt, DEMO und Lesen kürzer, Sicherung bleibt
- 3: {1: 0, 3: 0, 7: 0},                             # »Weißt du noch?« und KURZ KLÄREN entfallen, Aufgabe 7 wird Zusatz (siehe REF_HINWEIS)
+ 3: {1: 0, 2: 3, 7: 0},                             # »Weißt du noch?« entfällt, Lesen kürzer, Aufgabe 6 wird Zusatz (siehe REF_HINWEIS)
 }
 REF_HINWEIS = {1: "Kein Problem: »Weißt du noch?« fällt weg, DEMO und Lesen werden kürzer. Die Sicherung bleibt vollständig.",
-               2: "In Stunde 2 geht kein Referat: Der Test braucht 22 Minuten. Referat bitte in Stunde 1 oder in einer anderen Einheit.",
-               3: "Nur mit Abstrich: »Weißt du noch?« und das kurze Erklären fallen weg, Aufgabe 7 (Vergleichstabelle) wird Zusatz für Schnelle. "
-                  "Der Vergleich kommt dann in der Sicherung mündlich."}
-REF_AUFGABE_ZUSATZ = {3: [7]}                        # Aufgaben, die bei einem Referat zu Zusatz werden
+               2: "Das Referat (Mongolisches Reich) ist in dieser Stunde schon eingeplant – 15 Minuten einschließlich Rückfragen.",
+               3: "Nur mit Abstrich: »Weißt du noch?« fällt weg, das erste Lesen wird kürzer, Aufgabe 6 (Buch S. 34) wird Zusatz für Schnelle. "
+                  "Die Zuordnung der Städte kommt dann in der Sicherung mündlich."}
+REF_AUFGABE_ZUSATZ = {3: [6]}                        # Aufgaben, die bei einem Referat zu Zusatz werden
 for _n, _c in REF_KUERZEN.items():
     assert sum(STUNDE[_n][i][1] - m for i, m in _c.items()) == REFERAT_MIN, (_n, "Kürzungen ergeben nicht die Referatzeit", sum(STUNDE[_n][i][1] - m for i, m in _c.items()))
     assert all(STUNDE[_n][i][3] not in ("org", "reserve", "test") for i in _c), _n
@@ -119,8 +118,8 @@ for _n, _c in REF_KUERZEN.items():
         assert not _m or int(_m.group(1)) in REF_AUFGABE_ZUSATZ.get(_n, []), (_n, _i, "Aufgabe gekürzt, aber nicht als Zusatz vermerkt")
     assert all(0 <= m < STUNDE[_n][i][1] for i, m in _c.items()), _n
 assert set(REF_HINWEIS) == set(STUNDE) and set(REF_KUERZEN) <= set(STUNDE)
-DOPPEL_HINWEIS = {(1, 2): "Geht: Vom Vorrat direkt zum Recht. Der Test liegt dann in der zweiten Hälfte – Pause vorher einhalten.",
-                  (2, 3): "Geht: Nach dem Test Hammurabi und Athen am Stück. Paragrafenblätter für beide Teile vorbereiten."}
+DOPPEL_HINWEIS = {(1, 2): "Geht: Aufgabe 3 am Stück, das Referat liegt dann in der zweiten Hälfte – Pause vorher einhalten.",
+                  (2, 3): "Geht: Nach dem Referat gleich weiter zu den Metallzeiten. Atlas für Aufgabe 6 bereitlegen."}
 
 
 def _zeilen(n, cuts=None):
@@ -185,10 +184,10 @@ def bereich(nrs):
 
 
 LESEN = {1: "DEMO Ötzis Beil · Buch S. 25–28 lesen · Vorrat, Metall, Schrift, frühe Staaten",
-         2: "1. Test · Hammurabis Rechtssammlung am Paragrafenblatt",
-         3: "Athen und Rom lesen · vergleichen · Aufstellen auf einer Skala"}
+         2: "Referat Mongolisches Reich hören · Aufgabe 3 fertig machen",
+         3: "Buch S. 29–32 lesen · Metallzeiten, Hallstatt, Kelten · Buch S. 34 mit dem Atlas"}
 ABGABE = {1: "–", 2: "–", 3: "Arbeitsblatt-PDF in LMS"}
-BUCH = {1: "Buch S. 25–39", 2: "Buch S. 39–40", 3: "Buch S. 105–118"}
+BUCH = {1: "Buch S. 25–39", 2: "Buch S. 33–39", 3: "Buch S. 29–34"}
 DEMO_NAME = {1: "Ötzis Kupferbeil"}
 DEMO_ID = {1: "K2.1-D1"}
 
@@ -196,9 +195,10 @@ DEMO_ID = {1: "K2.1-D1"}
 # die Abschnitte heißen bei den Kadetten wie auf der Theorie-Seite, damit Verweise im Text weiter stimmen.
 THEORIE_TEILE_IDS = {
  1: [("vorrat", "Vom Sammeln zum Vorrat"), ("probleme", "Neue Möglichkeiten, neue Probleme"), ("metall", "Metall, Können und Austausch"),
-     ("schrift", "Schrift: Listen und Verwaltung"), ("staaten", "Frühe Staaten"), ("zeitstrahl", "Der gemeinsame Zeitstrahl")],
- 2: [("regeln", "Was die Regeln verraten"), ("gleichheit", "Recht ist nicht gleich Gleichheit")],
- 3: [("athen", "Athen"), ("rom", "Rom"), ("vergleich", "Athen und Rom im Vergleich"), ("anschluss", "Antike und spätere Zeiten")],
+     ("schrift", "Schrift: Listen und Verwaltung"), ("staaten", "Frühe Staaten")],
+ 2: [("referat", "Referat: worauf du hörst"), ("staaten", "Frühe Staaten (noch einmal nachlesen)")],
+ 3: [("metallzeiten", "Die Metallzeiten"), ("hallstatt", "Hallstatt: Salz und drei Schichten"), ("kelten", "Die Kelten, Noricum und Asterix"),
+     ("ueberblick", "Hochkulturen im Überblick")],
 }
 THEORIE_TEILE = {n: ", ".join(name for _id, name in v) for n, v in THEORIE_TEILE_IDS.items()}
 
@@ -213,12 +213,14 @@ def folge(n):
         if m:
             nr = int(m.group(1))
             tid = next(t["id"] for t in I.T if t["nr"] == nr)
-            name = ("Ziele erreicht?" if nr == 9 else "Aufgabe %d" % nr + (" (Teil %d)" % (1 if n == 1 else 2) if nr == 8 else ""))
+            name = "Ziele erreicht?" if nr == I.NR["zz"] else "Aufgabe %d" % nr
+            if nr == 3: name += " (Beginn)" if n == 1 else " (fertig machen)"
             out.append(["" if marke in ("", "GRUPPENARBEIT") else marke, name, "aufgaben.html#card_" + tid])
         elif art == "demo": out.append(["DEMO", "DEMO " + DEMO_NAME[n]])
         elif art == "wdh": out.append(["BESPRECHEN", "Weißt du noch?"])
         elif art == "erkl": out.append(["BESPRECHEN", "Prof. HOLZER erklärt"])
         elif art == "lesen": out.append(["SELBSTSTUDIUM", "Buch lesen"])
+        elif art == "referat": out.append(["BESPRECHEN", "Referat: Mongolisches Reich"])
         elif art == "test": out.append(["", "1. Test"])
         elif art == "bespr": out.append(["BESPRECHEN", "Sicherung"])
         else: raise ValueError(art)
@@ -231,24 +233,26 @@ SICHERUNG = {
  1: {"teile": [(2, ["staat"]), (3, ["s1", "s2", "s5", "gemeinsam"])], "auch": ["DEMO Ötzis Beil", "Aufgabe 1: Befund – Vermutung – Grenze"],
      "merken": ["Vorräte machen **Spezialisierung** möglich – und wer die **Verteilung** kontrolliert, bekommt **Macht**.",
                 "Ein **Befund** ist das, was man feststellen kann. Eine **Deutung** geht darüber hinaus und braucht eine Begründung."]},
- 2: {"teile": [(4, ["f196", "f198", "f199", "entsch", "gleich"])], "auch": ["Grenze der Quelle: was die Sammlung nicht zeigt"],
-     "merken": ["Hammurabis Sammlung ordnet **Verantwortung**: Wer Schaden verursacht, haftet – nach festen **Wenn-dann-Regeln**.",
-                "**Schriftlich heißt nicht gleich**: Die Folge hing vom **Stand des Opfers** ab."]},
- 3: {"teile": [(5, ["rat", "arch", "strat", "aus"]), (6, ["name", "macht"]), (7, ["wahl"])],
-     "auch": ["Aufgabe 8: Zeitstrahl", "Skala: Wie demokratisch war Athen?"],
-     "merken": ["In Athen entschied die **Volksversammlung** – aber nur erwachsene männliche Bürger; Frauen, Metöken und versklavte Menschen blieben außen vor.",
-                "Augustus ließ die **Formen der Republik** bestehen und hielt die **Macht** über Heer, Ämter und Geld selbst."]},
+ 2: {"teile": [(3, ["gemeinsam", "unterschied", "fluss"])], "auch": ["Referat Mongolisches Reich: zwei Rückfragen der Klasse"],
+     "merken": ["Stadtstaat und Flächenkönigtum lösen **ähnliche Aufgaben** – Abgaben, Vorräte, Verwaltung, Religion – in **verschiedener Form**.",
+                "Ein großer Fluss erklärt noch keinen Staat: Es kommt darauf an, **wer** die Arbeit und die Vorräte organisiert."]},
+ 3: {"teile": [(4, ["reihe", "eisen"]), (5, ["salz", "schluss"]), (6, ["h1", "nachfolge"])],
+     "auch": ["Blick auf Asterix: Woher wissen wir etwas über die Kelten?"],
+     "merken": ["**Stein – Kupfer – Bronze – Eisen**: Jeder Werkstoff kam dazu, löste die alten aber nicht sofort ab. Eisen setzte sich durch, "
+                "weil man das Erz **fast überall** findet.",
+                "Gräber zeigen zuerst, was die **Hinterbliebenen** zeigen wollten. Reiche Beigaben sind ein **Hinweis** auf Stellung – kein Beweis."]},
 }
 ANTWORT = {   # Felder ohne Auswahl: kurze Musterantwort für die Sicherungs-Folien
  (2, "staat"): "Kein Automatismus: Handel, Konflikte, Religion und örtliche Bedingungen wirken mit.",
  (3, "gemeinsam"): "Abgaben, Arbeit und Vorräte organisieren – mit Aufzeichnungen.",
- (4, "gleich"): "Schriftlich heißt nicht gleich: Die Strafe hing vom Stand des Opfers ab.",
- (5, "aus"): "Frauen · zugewanderte Metöken · versklavte Menschen.",
- (6, "macht"): "Befehl über die wichtigsten Heere, Amtsbefugnisse auf Dauer, Geld und Ansehen.",
- (7, "wahl"): "Athen: Volksversammlung und Los – viele Bürger entscheiden mit, aber eben nur Bürger. "
-             "Prinzipat: Heer und die wichtigsten Befugnisse bei einer Person – Senat und Ämter kontrollieren ihn kaum. "
-             "(Nicht: »verteilte Macht = alle entscheiden mit« – in der römischen Republik war die Macht auf viele Ämter verteilt, "
-             "mitentschieden hat trotzdem vor allem die Oberschicht.)",
+ (3, "unterschied"): "Mesopotamien: viele eigenständige Städte mit ihrem Umland. Ägypten: ein König über das ganze Flusstal.",
+ (3, "fluss"): "Der Fluss macht Landwirtschaft möglich. Ein Staat entsteht erst, wenn jemand Arbeit, Abgaben und Vorräte organisiert – "
+               "dazu kommen Handel, Konflikte und religiöse Begründung.",
+ (4, "eisen"): "Eisenerz findet man fast überall, Zinn für Bronze nur an wenigen Stellen – man war nicht mehr auf Fernhandel angewiesen.",
+ (5, "salz"): "Salz machte Fleisch und Fisch haltbar und kam nur an wenigen Orten aus dem Berg – ein begehrtes Handelsgut.",
+ (5, "schluss"): "Verschiedene Beigaben weisen auf verschiedene Stellungen hin. Grenze: Ein Grab zeigt, was die Hinterbliebenen zeigen wollten, "
+                 "nicht unbedingt das wirkliche Leben.",
+ (6, "nachfolge"): "Zum Beispiel Minoer auf Kreta, Mykene, Phöniker, Etrusker (auch Griechen und Römer).",
 }
 
 
@@ -299,6 +303,7 @@ BALKEN_TEXT = {"demo": "Jetzt DEMO am Beamer: {d}. Erst vermuten – ABCD-Karte 
                "lesen": "Jetzt SELBSTSTUDIUM: {t}.",
                "erkl": "Jetzt erklärt Prof. HOLZER: {t}. Handy weg, zuhören.",
                "test": "Jetzt der 1. Test. Handys weg, Unterlagen in die Tasche.",
+               "referat": "Jetzt das Referat: {t}. Handy weg, mitschreiben – am Schluss kommen eure Fragen.",
                "bespr": "Jetzt SICHERUNG mit Prof. HOLZER: {s}.",
                "wdh": "Jetzt »Weißt du noch?«: Antwort mit der ABCD-Karte zeigen."}
 
@@ -328,13 +333,13 @@ def balken():
 
 # Überblicksfolie der ganzen Einheit (Standard 18.11.2026) – eine Quelle für die Präsentation
 EINHEIT = {
- "ziel": "Wir schauen uns an, wie Menschen ihr Zusammenleben organisiert haben, als die Gruppen größer wurden: Vorräte, Verwaltung, Recht und "
-         "Mitbestimmung. Dieselben Fragen stellen sich heute in jedem Verein, in jeder Firma und in jedem Staat.",
- "am_ende": "Am Ende kannst du erklären, wie aus Dörfern Staaten wurden, was Hammurabis Recht über Ungleichheit zeigt und wie viel Mitbestimmung "
-            "es in Athen und Rom wirklich gab.",
+ "ziel": "Wir schauen uns an, wie Menschen ihr Zusammenleben organisiert haben, als die Gruppen größer wurden: Vorräte, Verwaltung und Herrschaft. "
+         "Danach gehen wir zurück in den Alpenraum: Metall, Salz und die Kelten.",
+ "am_ende": "Am Ende kannst du erklären, wie aus Dörfern Staaten wurden, die Metallzeiten in der richtigen Reihenfolge nennen und sagen, "
+            "was die Gräber von Hallstatt über eine Gesellschaft verraten.",
  "stunden": [(1, "DEMO", "Vorrat, Metall und Schrift: Wie Macht entsteht"),
-             (2, "GRUPPENARBEIT", "1. Test, danach Hammurabis Rechtssammlung"),
-             (3, "DISKUSSION", "Athen, Rom und der Vergleich – mit Skala und Mitarbeits-Check danach")],
+             (2, "BESPRECHEN", "Referat Mongolisches Reich – und Aufgabe 3 fertig"),
+             (3, "SELBSTSTUDIUM", "Metallzeiten, Hallstatt, Kelten und die Hochkulturen im Überblick")],
 }
 
 
@@ -348,21 +353,22 @@ def fahrplan_zeilen():
     z = []
     for n in sorted(STUNDE):
         auf = bereich(aufgaben_der(n)) or "–"
-        if n in (1, 3): auf += " (Aufgabe 8: Teil %d)" % (1 if n == 1 else 2)
+        if n == 1: auf += " (Aufgabe 3 wird in Stunde 2 fertig)"
         z.append({"wann": f"Stunde {n}", "titel": I.STUNDENTITEL[n], "marke": MARKE[n], "lesen": LESEN[n], "folge": folge(n), "buch": BUCH[n],
                   "aufgaben": auf, "theorie": THEORIE_TEILE[n],
                   "theorie_links": [[name, "theorie.html#" + tid] for tid, name in THEORIE_TEILE_IDS[n]],
                   "zusatz": "Zusatz %s" % bereich(ZUSATZ_NRS), "zusatz_links": ZUSATZ_LINKS,
                   "abgabe": ABGABE[n]})
-    z.append({"wann": "Für Schnelle", "lesen": "Eigene Lieferliste, KI-Fehlerjagd, Woher kam das Kupfer?, Partnercheck, Artikel lesen und prüfen",
-              "aufgaben": "Zusatz %s" % bereich(ZUSATZ_NRS), "zeit": "ca. 41 min", "abgabe": "freiwillig"})
+    z.append({"wann": "Für Schnelle", "lesen": "Ötzi genauer recherchieren, keltische Sprachen heute, Artikel lesen und prüfen",
+              "aufgaben": "Zusatz %s" % bereich(ZUSATZ_NRS), "zeit": "ca. %d min" % sum(t["zeit"] for t in I.T if t["tag"] == "Zusatz"),
+              "abgabe": "freiwillig"})
     z.append({"wann": "Danach", "lesen": "Mitarbeits-Check: 10 Fragen zur ganzen Einheit, ca. 8 min, zählt zur Mitarbeit – Start mit dem Code von Prof. HOLZER"})
     return z
 
 
-FAHRPLAN_TEXT = ("Drei Stunden vom Vorrat zum Staat: Stunde 1 Landwirtschaft, Metall und frühe Staaten, Stunde 2 der 1. Test und Hammurabis Recht, "
-                 "Stunde 3 Athen, Rom und der Vergleich. Alles steht in EINEM Arbeitsblatt, du gibst EIN PDF ab. Keine Hausübung. "
-                 "Welche Stunde heute dran ist, sagt dir Prof. HOLZER.")
+FAHRPLAN_TEXT = ("Drei Stunden vom Vorrat zum Staat: Stunde 1 Landwirtschaft, Metall und frühe Staaten, Stunde 2 Referat und Aufgabe 3 fertig, "
+                 "Stunde 3 die Metallzeiten, Hallstatt, die Kelten und die Hochkulturen im Überblick. Alles steht in EINEM Arbeitsblatt, "
+                 "du gibst EIN PDF ab. Keine Hausübung. Welche Stunde heute dran ist, sagt dir Prof. HOLZER.")
 
 STUNDENVORSCHLAG = [[f"Stunde {n}", LESEN[n], bereich(aufgaben_der(n)) or "–", f"{ARBEIT} min Arbeit + 10 min Org./Reserve", METHODE[n]] for n in sorted(STUNDE)]
 
