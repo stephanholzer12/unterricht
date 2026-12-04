@@ -52,7 +52,7 @@ STUNDE = {
      ("Reserve", 6, True, "reserve", "")],
 }
 
-METHODE = {1: "Mini-Whiteboard und Zeitstrahl-Karten legen",
+METHODE = {1: "Mini-Whiteboard und Partnerarbeit",
            2: "Referat hören, mitschreiben und zu zweit weiterarbeiten",
            3: "Bucharbeit: Tabelle lesen, Karte zuordnen, mit dem Atlas ergänzen"}
 
