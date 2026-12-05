@@ -51,6 +51,8 @@ class KadettenLayoutTest(unittest.TestCase):
                 p = ROOT / e["ordner"] / datei
                 if not p.exists():
                     continue
+                if 'name="bhak-neues-design"' in p.read_text(encoding="utf-8"):
+                    continue   # neues Design bringt Kopf und Navigation selbst mit (wie kadetten_layout.py, 05.12.2026)
                 with self.subTest(seite=str(p.relative_to(ROOT))):
                     s, parsed = p.read_text(encoding="utf-8"), Seite(p)
                     self.assertEqual(s.count('<!-- ks-navigation:start -->'), 1)

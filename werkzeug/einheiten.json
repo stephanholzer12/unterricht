@@ -1728,6 +1728,29 @@
   "lehrerseite": "https://claude.ai/artifact/TTopFaGJM1GEoWybNVspqJ"
  },
  {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/k2-5-optik",
+  "kapitel": "K2.5",
+  "titel": "Optik und Auge – wie aus Licht ein Bild wird",
+  "block": "C Akustik, Optik & Sinne",
+  "jahresplan": "E11, E12",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "lehrerseite": "https://claude.ai/artifact/Kihg1698qA2mfU4pCiVEb2",
+  "dateien": {
+   "liste": [
+    "26-27-4AB-K2.5-Optik-AB-v1.docx",
+    "26-27-4AB-K2.5-Optik-AB-v1.pdf",
+    "26-27-4AB-K2.5-Optik-VS-v1.docx",
+    "26-27-4AB-K2.5-Optik-VS-v1.pdf"
+   ],
+   "zip": "26-27-4AB-K2.5-Optik-Quellen-v1.zip"
+  }
+ },
+ {
   "klasse": "5AK",
   "fach": "IWK",
   "ordner": "5ak-iwk/k1-2-kulturen",
