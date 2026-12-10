@@ -1542,7 +1542,6 @@
    "check.html"
   ],
   "versteckt": false,
-  "aktuell": true,
   "kapitelmenue": true,
   "fahrplan": {
    "ansicht": "kompakt",
@@ -1738,7 +1737,7 @@
   "seiten": [
    "aufgaben.html"
   ],
-  "versteckt": true,
+  "aktuell": true,
   "lehrerseite": "https://claude.ai/artifact/Kihg1698qA2mfU4pCiVEb2",
   "dateien": {
    "liste": [
