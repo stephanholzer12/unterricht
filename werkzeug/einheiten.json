@@ -463,6 +463,207 @@
   "lehrerseite": "https://claude.ai/artifact/P5FT79ChxUCqjD4pWqYpw5"
  },
  {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/k2-2-energie",
+  "kapitel": "K2.2",
+  "titel": "Arbeit und Energie – wer ist das stärkste Kraftwerk der Klasse?",
+  "block": "E Physik",
+  "jahresplan": "E18",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "aktuell": true,
+  "fahrplan": {
+   "ansicht": "kompakt",
+   "text": "Vier Stunden. Arbeitsblatt und Theorie stehen auf EINER Seite, du gibst EIN PDF ab. Keine Hausübung. Welche Stunde heute dran ist, tippst du oben auf der Seite an.",
+   "zeilen": [
+    {
+     "wann": "Stunde 1",
+     "titel": "Schuften für nix? Wann Physiker von Arbeit sprechen",
+     "marke": "DEMO",
+     "lesen": "Kraftmesser · Buch S. 66–68 · Arbeit = Kraft mal Weg",
+     "folge": [
+      [
+       "BESPRECHEN",
+       "Weißt du noch?"
+      ],
+      [
+       "",
+       "Aufgabe 1"
+      ],
+      [
+       "SELBSTSTUDIUM",
+       "Buch lesen"
+      ],
+      [
+       "DEMO",
+       "DEMO Kraftmesser"
+      ],
+      [
+       "BESPRECHEN",
+       "Prof. HOLZER erklärt"
+      ],
+      [
+       "",
+       "Aufgabe 2"
+      ],
+      [
+       "BESPRECHEN",
+       "Sicherung"
+      ]
+     ],
+     "buch": "Buch S. 66–68",
+     "aufgaben": "1, 2",
+     "theorie": "Teil 1 Arbeit",
+     "abgabe": "Zwischenstand-PDF"
+    },
+    {
+     "wann": "Stunde 2",
+     "titel": "Energie-Detektive: Höhe und Tempo",
+     "marke": "BESPRECHEN",
+     "lesen": "Hubschrauber · Buch S. 68–71 · Energie hat viele Formen · Lageenergie und Bewegungsenergie",
+     "folge": [
+      [
+       "BESPRECHEN",
+       "Weißt du noch?"
+      ],
+      [
+       "SELBSTSTUDIUM",
+       "Buch lesen"
+      ],
+      [
+       "BESPRECHEN",
+       "Prof. HOLZER erklärt"
+      ],
+      [
+       "PODCAST",
+       "Podcast"
+      ],
+      [
+       "",
+       "Aufgabe 3"
+      ],
+      [
+       "DEMO",
+       "DEMO Hubschrauber"
+      ],
+      [
+       "BESPRECHEN",
+       "Sicherung"
+      ]
+     ],
+     "buch": "Buch S. 68–71",
+     "aufgaben": "3",
+     "theorie": "Teil 2 Energieformen, Teil 3 Lage und Bewegung",
+     "abgabe": "Zwischenstand-PDF"
+    },
+    {
+     "wann": "Stunde 3",
+     "titel": "Perpetuum mobile – der Faktencheck",
+     "marke": "GRUPPENARBEIT",
+     "lesen": "Trinkvogel · Buch S. 72–73 · Energie geht nicht verloren",
+     "folge": [
+      [
+       "BESPRECHEN",
+       "Weißt du noch?"
+      ],
+      [
+       "DEMO",
+       "DEMO Trinkvogel"
+      ],
+      [
+       "SELBSTSTUDIUM",
+       "Buch lesen"
+      ],
+      [
+       "BESPRECHEN",
+       "Prof. HOLZER erklärt"
+      ],
+      [
+       "GRUPPENARBEIT",
+       "Aufgabe 4"
+      ],
+      [
+       "BESPRECHEN",
+       "Sicherung"
+      ],
+      [
+       "PARTNERCHECK",
+       "Partnercheck"
+      ]
+     ],
+     "buch": "Buch S. 72–73",
+     "aufgaben": "4",
+     "theorie": "Teil 4 Energieerhaltung",
+     "abgabe": "Zwischenstand-PDF"
+    },
+    {
+     "wann": "Stunde 4",
+     "titel": "Wer ist das stärkste Kraftwerk der Klasse?",
+     "marke": "VERSUCH",
+     "lesen": "Buch S. 73–75 · Leistung: Wie schnell? · Wirkungsgrad: Wie viel wird nützlich?",
+     "folge": [
+      [
+       "BESPRECHEN",
+       "Weißt du noch?"
+      ],
+      [
+       "SELBSTSTUDIUM",
+       "Buch lesen"
+      ],
+      [
+       "BESPRECHEN",
+       "Prof. HOLZER erklärt"
+      ],
+      [
+       "VERSUCH",
+       "VERSUCH · Aufgabe 5"
+      ],
+      [
+       "",
+       "Aufgabe 6"
+      ],
+      [
+       "BESPRECHEN",
+       "Sicherung"
+      ],
+      [
+       "",
+       "Auflösung"
+      ]
+     ],
+     "buch": "Buch S. 73–75",
+     "aufgaben": "5, 6",
+     "theorie": "Teil 5 Leistung, Teil 6 Wirkungsgrad",
+     "abgabe": "Arbeitsblatt-PDF in LMS"
+    },
+    {
+     "wann": "Für Schnelle",
+     "lesen": "Energieriegel gegen Stiegenhaus, Der Aufzug der Achterbahn, KI-Fehlerjagd: Was stimmt hier nicht?, Energie-Spickzettel per Hand, Energielabel: Was kostet der Kühlschrank?, Lesen und prüfen: Strom vom Trinkvogel?",
+     "aufgaben": "Zusatz 7–12",
+     "zeit": "ca. 48 min",
+     "abgabe": "freiwillig"
+    },
+    {
+     "wann": "Danach",
+     "lesen": "Mitarbeits-Check: 10 Fragen aus deinen Pflichtaufgaben, ca. 10 min (8 min Fragen, dann PDF), zählt zur Mitarbeit – Start mit dem Code von Prof. HOLZER"
+    }
+   ]
+  },
+  "lehrerseite": "https://claude.ai/artifact/NDrZx5Vad4P57E8NZgai6L",
+  "dateien": {
+   "stand": "06.12.2026",
+   "liste": [
+    "26-27-1AB-K2.2-Energie-AB-v4.docx",
+    "26-27-1AB-K2.2-Energie-AB-v4.pdf",
+    "26-27-1AB-K2.2-Energie-VS-v4.docx",
+    "26-27-1AB-K2.2-Energie-VS-v4.pdf"
+   ],
+   "zip": "26-27-1AB-K2.2-Energie-Quellen-v5.zip"
+  }
+ },
+ {
   "klasse": "2AB",
   "fach": "NAWI",
   "ordner": "2ab-nawi/test1-training",
