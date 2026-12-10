@@ -82,7 +82,8 @@ class KadettenLayoutTest(unittest.TestCase):
             p = ROOT / gruppe / 'index.html'
             s, parsed = p.read_text(encoding='utf-8'), Seite(p)
             with self.subTest(gruppe=gruppe):
-                self.assertIn('Was soll ich machen?', s)
+                # Einheiten im neuen Design haben ihren Fahrplan auf der eigenen Seite: dann zeigt die Klassenseite den Hinweis.
+                self.assertTrue('Was soll ich machen?' in s or 'Beachte den Arbeitsauftrag deines Lehrers' in s)
                 self.assertIn('id="ks-themen-suche"', s)
                 self.assertFalse(any('open' in a for a in parsed.mit(tag='details', klasse='ks-themenblock')))
                 hrefs = {a['href'] for a in parsed.mit(tag='a', attr='href')}
