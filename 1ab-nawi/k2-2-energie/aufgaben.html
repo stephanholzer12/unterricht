@@ -1649,7 +1649,7 @@ function feld(t, f) {
     const kurz = c.kurz || c.num !== undefined || c.calc !== undefined || fid === "grp";
     const id = "i_" + t.id + "_" + fid;
     w.appendChild(el("label", { for: id, html: md(lab) + (opt ? ' <span class="frw">freiwillig</span>' : "") }));
-    const inp = kurz ? el("input", { type: "text", id, autocomplete: "off", inputmode: c.num !== undefined || c.calc !== undefined || /^m\d|^m_/.test(fid) ? "decimal" : null, value: a[fid] || "" })
+    const inp = kurz ? el("input", { type: "text", id, autocomplete: "off", inputmode: "text", value: a[fid] || "" })
       : el("textarea", { id, rows: 3 }, a[fid] || "");
     if (c.man) inp.setAttribute("placeholder", kurz ? "" : "In ganzen Sätzen …");
     inp.addEventListener("input", () => { A(t.id)[fid] = inp.value; w.classList.remove("ok", "falsch"); save(); fertigMarke(t); });
@@ -1854,7 +1854,7 @@ function uebungBox(u) {
     Object.entries(u.abl || {}).forEach(([k, f]) => { v[k] = +rechne(f, v).toFixed(6); });
     inh.appendChild(el("p", { html: md(u.text.replace(/\{(\w+)\}/g, (m, k) => zahl(v[k]))) }));
     const zeilen = u.felder.map(([lab, form, einh]) => {
-      const soll = rechne(form, v), inp = el("input", { type: "text", inputmode: "decimal", autocomplete: "off", "aria-label": lab }), msg = el("span", { class: "ue-m", "aria-live": "polite" });
+      const soll = rechne(form, v), inp = el("input", { type: "text", inputmode: "text", autocomplete: "off", "aria-label": lab }), msg = el("span", { class: "ue-m", "aria-live": "polite" });
       let fehl = 0;
       const z = el("label", { class: "ue-z" }, el("span", {}, lab + (einh ? " in " + einh : "")), inp, msg);
       z._pruef = () => {
@@ -2231,8 +2231,78 @@ function fachRgb() {
   const m = /^#?([0-9a-f]{6})$/i.exec(h); if (!m) return [18, 59, 51];
   const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255];
 }
-const ohneMd = s => String(s || "").replace(/\*\*/g, "").replace(/<[^>]+>/g, "");
-function zusammenfassungPdf() {
+const ohneMd = s => String(s || "").replace(/\*\*/g, "").replace(/<[^>]+>/g, "").replace(/\s*≈\s*/g, " = ca. ");   // ≈ fehlt in der PDF-Schrift
+/* Theorie kurz in der Zusammenfassung (Stephan 11.12.2026, Startpaket v10): je Stunde die Theorie-Karten –
+   Titel, Grafik, Kernsätze, Formeln, »Im Buch S. …« (nur Trauner). Die Grafiken (SVG, in der Seite eingebettet) werden
+   einmal in Bilder für das PDF umgewandelt; klappt das auf einem Gerät nicht, steht ein Hinweis statt der Grafik. */
+const ZF_BILD = {};
+function svgStandbild(src, t) {   // animierte SVG (»Geschichte« mit keyTimes) im Zustand kurz vor dem Neustart einfrieren
+  try {
+    const roh = decodeURIComponent(escape(atob(src.split(",")[1])));
+    if (!/<animate|<set\b/.test(roh)) return src;
+    const d = new DOMParser().parseFromString(roh, "image/svg+xml"), zahl = /-?\d*\.?\d+(?:e-?\d+)?/gi;
+    const wert = (a) => {
+      let v = (a.getAttribute("values") || "").split(";").map(x => x.trim()).filter(x => x !== "");
+      if (!v.length) v = [a.getAttribute("from"), a.getAttribute("to")].filter(x => x != null);
+      if (!v.length) return null; if (v.length === 1) return v[0];
+      const lin = (a.getAttribute("calcMode") || (a.localName === "animateMotion" ? "paced" : "linear")) !== "discrete";
+      let kt = (a.getAttribute("keyTimes") || "").split(";").map(Number).filter(x => !isNaN(x));
+      if (kt.length !== v.length) kt = v.map((_, i) => lin ? i / (v.length - 1) : i / v.length);
+      let i = 0; while (i < kt.length - 1 && kt[i + 1] <= t) i++;
+      if (!lin || i >= v.length - 1) return v[i];
+      const f = (t - kt[i]) / ((kt[i + 1] - kt[i]) || 1), A = v[i].match(zahl) || [], B = v[i + 1].match(zahl) || [];
+      if (A.length !== B.length || !A.length) return v[i];
+      let k = 0; return v[i].replace(zahl, () => { const x = +A[k] + (+B[k] - +A[k]) * f; k++; return String(Math.round(x * 1000) / 1000); });
+    };
+    [...d.querySelectorAll("animate,animateTransform,animateMotion,set")].forEach(a => {
+      const el = a.parentNode, at = a.getAttribute("attributeName"), w = a.localName === "set" ? a.getAttribute("to") : wert(a);
+      if (el && at && w != null && a.localName !== "animateMotion") {
+        if (a.localName === "animateTransform") { const tr = (a.getAttribute("type") || "translate") + "(" + w + ")"; el.setAttribute("transform", a.getAttribute("additive") === "sum" ? ((el.getAttribute("transform") || "") + " " + tr).trim() : tr); }
+        else { el.setAttribute(at, w); if (el.style) el.style.removeProperty(at); }
+      }
+      a.remove();
+    });
+    return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(d))));
+  } catch (e) { return src; }
+}
+function zfBild(pfad) {
+  if (pfad in ZF_BILD) return Promise.resolve(ZF_BILD[pfad]);
+  const src = /^data:image\/svg/.test(bildSrc(pfad)) ? svgStandbild(bildSrc(pfad), 0.94) : bildSrc(pfad);
+  if (!/^data:image\//.test(src)) return Promise.resolve(ZF_BILD[pfad] = null);
+  return new Promise(ok => {
+    const im = new Image(), fertig = v => { ZF_BILD[pfad] = v; ok(v); };
+    const t = setTimeout(() => fertig(null), 4000);
+    im.onload = () => {
+      clearTimeout(t);
+      try {
+        const w0 = im.naturalWidth || 800, h0 = im.naturalHeight || 500, f = 1000 / w0;
+        const c = document.createElement("canvas"); c.width = 1000; c.height = Math.max(1, Math.round(h0 * f));
+        const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        fertig({ src: c.toDataURL("image/jpeg", 0.88), w: c.width, h: c.height });
+      } catch (e) { fertig(null); }
+    };
+    im.onerror = () => { clearTimeout(t); fertig(null); };
+    im.src = src;
+  });
+}
+function zfKarten() {   // [[Stunde, Teil-Titel, [Karte …]], …] in der Reihenfolge der Theorie
+  const K = Object.values(E.theorie.karten || {}), out = [];
+  (E.theorie.parts || []).forEach(p => {
+    const ks = K.filter(k => k.teil === p[0]); if (!ks.length) return;
+    const m = /Stunde\s+(\d+)/.exec(p[1] || ""); out.push([m ? m[1] : "", p[2] || "", ks]);
+  });
+  return out;
+}
+const buchNur = b => String(b || "").replace(/\s*·\s*$/, "").trim();
+async function zusammenfassungPdf() {
+  const st = $("#pdf-st");
+  if (S.name.trim() && (S.klasse || !E.meta.klassen.length) && window.jspdf) {
+    st.textContent = "Zusammenfassung wird erstellt …";
+    for (const [, , ks] of zfKarten()) for (const k of ks) if (k.bild) await zfBild(k.bild);
+  }
+  zusammenfassungBauen();
+}
+function zusammenfassungBauen() {
   const st = $("#pdf-st");
   if (!S.name.trim()) { st.textContent = "Bitte zuerst deinen Namen eintragen."; $("#name").focus(); return; }
   if (!S.klasse && E.meta.klassen.length) { st.textContent = "Bitte zuerst deine Klasse antippen – sie steht in der PDF und im Dateinamen, damit Prof. HOLZER sie in LMS richtig zuordnet."; const kb = $(".seg-kl button"); if (kb) { kb.scrollIntoView({ block: "center" }); kb.focus(); } return; }
@@ -2255,6 +2325,50 @@ function zusammenfassungPdf() {
   else if ((E.theorie.lernziele || []).length) { ueber("Das kann ich nachher"); E.theorie.lernziele.forEach(z => { platz(6); doc.setDrawColor(...GRAU); doc.rect(L + 2, y - 3.2, 3.4, 3.4); txt(z, 10.5, "normal", null, L + 8, R - L - 8); y += .6; }); }
   // Das Wichtigste
   if ((E.theorie.wichtigste || []).length) { ueber("Das Wichtigste"); E.theorie.wichtigste.forEach((w, i) => { txt((i + 1) + ".", 10.5, "bold", FARBE, L + 2); y -= 4.7; txt(w, 10.5, "normal", null, L + 8, R - L - 8); y += .8; }); }
+  // Die Theorie kurz: je Stunde die Theorie-Karten mit Grafik und Buchseite
+  const zfMass = k => {
+    // Grafik groß (Stephan 11.12.2026): breite Grafiken unter dem Text über fast die ganze Breite, hohe rechts daneben
+    const b = k.bild ? ZF_BILD[k.bild] : null, r = b ? b.w / b.h : 1, unten = !!b && r >= 1.25;
+    const bh = !b ? 0 : unten ? Math.min(95, Math.min(R - L - 10, 160) / r) : Math.min(112, 84 / r), bwr = bh * r;
+    const tb = R - L - (b && !unten ? bwr + 7 : 0) - 2;
+    const saetze = (k.satz || []).map(ohneMd), fo = (k.formeln || []).filter(f => f && f[0]);
+    doc.setFont("C", "normal"); doc.setFontSize(10.5);
+    let th = saetze.reduce((a, x) => a + doc.splitTextToSize("• " + x, tb - 1).length * 4.75 + 1.2, 0);
+    fo.forEach(f => { doc.setFont("C", "bold"); doc.setFontSize(10.5); const fw = doc.getTextWidth(ohneMd(f[0])); doc.setFont("C", "normal"); doc.setFontSize(9.5);
+      th += Math.max(1, f[1] ? doc.splitTextToSize("– " + ohneMd(f[1]), Math.max(25, tb - fw - 8)).length : 1) * 4.4 + .8; });
+    return { b, r, unten, bh, bwr, tb, saetze, fo, th, hoehe: 10 + (unten ? th + bh + 5 : Math.max(th, bh)) + (k.bild && !b ? 5 : 0) };
+  };
+  const TK = zfKarten();
+  if (TK.length) {
+    platz(28 + zfMass(TK[0][2][0]).hoehe);   // Überschrift nie allein unten: mit der ersten Karte zusammen
+    ueber("Die Theorie kurz – mit Grafiken");
+    txt("Das Wichtigste aus jedem Theorie-Teil. Ausführlich steht alles im Schulbuch auf der angegebenen Seite.", 9.5, "normal", GRAU);
+    let altStd = null;
+    TK.forEach(([n, titel, ks]) => {
+      ks.forEach((k, ki) => {
+        const neuStd = ki === 0 && n && n !== altStd;
+        const { b, r, unten, bh, bwr, tb, saetze, fo, th } = zfMass(k);
+        const buch = buchNur(k.buch);
+        platz(10 + (unten ? th + bh + 5 : Math.max(th, bh)) + (k.bild && !b ? 5 : 0) + (neuStd ? 8 : 0));
+        if (neuStd) { y += 2; txt("Stunde " + n, 10, "bold", GRAU); altStd = n; }
+        y += 2.5; const yk = y;
+        doc.setDrawColor(...FARBE); doc.setLineWidth(.4); doc.line(L, yk - 4.6, R, yk - 4.6); doc.setLineWidth(.2);
+        txt(k.titel, 12, "bold", FARBE, L, R - L - 48);
+        if (buch) { doc.setFont("C", "bold"); doc.setFontSize(10); doc.setTextColor(...BLAU); doc.text("Im " + buch, R, yk, { align: "right" }); }
+        y += 1; const y0 = y;
+        if (b && !unten) { try { doc.addImage(b.src, "JPEG", R - bwr, y0 - 2.5, bwr, bh); } catch (e) {} }
+        saetze.forEach(x => { txt("• " + x, 10.5, "normal", null, L + 1, tb - 1); y += 1.2; });
+        fo.forEach(f => { const f0 = ohneMd(f[0]); doc.setFont("C", "bold"); doc.setFontSize(10.5); doc.setTextColor(...TINTE); doc.text(f0, L + 3, y);
+          const fw = doc.getTextWidth(f0);
+          if (f[1]) { doc.setFont("C", "normal"); doc.setFontSize(9.5); doc.setTextColor(...GRAU); doc.splitTextToSize("– " + ohneMd(f[1]), Math.max(25, tb - fw - 8)).forEach((z, zi) => { doc.text(z, L + 5 + fw + (zi ? 2.5 : 0), y); y += 4.4; }); y += .8; }
+          else y += 5.2; });
+        if (k.bild && !b) txt("(Grafik: siehe Theorie im Arbeitsblatt)", 9, "normal", GRAU, L + 1, tb);
+        if (b && unten) { y += 1.5; try { doc.addImage(b.src, "JPEG", L + (R - L - bwr) / 2, y - 2.5, bwr, bh); } catch (e) {} y += bh + 1; }
+        else y = Math.max(y, y0 + bh - 1);
+        y += 3;
+      });
+    });
+  }
   // Fachbegriffe
   const BG = (E.theorie.begriffe || []).slice(1);
   if (BG.length) { ueber("Fachbegriffe"); BG.forEach(([b, d]) => { platz(10); const y0 = y; txt(b, 10.5, "bold", null, L + 2, 40); const y1 = y; y = y0; txt(d, 10, "normal", null, L + 46, R - L - 46); y = Math.max(y, y1) + 1; doc.setDrawColor(220, 226, 222); doc.line(L, y - 2.2, R, y - 2.2); }); }
