@@ -689,6 +689,12 @@ html.leisten-weg .fp-knopf{transform:translateY(calc(170px + env(safe-area-inset
 .qr-t{margin:4px 0 6px;font-size:clamp(30px,5vw,56px);font-weight:700;line-height:1.05}
 .qr-u{margin:0 0 14px;font-size:15px;word-break:break-all;color:#3d5249;max-width:340px}
 .qr-zu{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid #14231d;background:#fff;color:#14231d;font:inherit;font-weight:700;cursor:pointer}
+
+/* Stunde zum Kapitel in der Theorie-Leiste und im Kapitel-Menü (Stephan 11.12.2026): kleine Zeile über bzw. unter dem Namen */
+.kap-akt .kap-std{display:block;font-size:12px;font-weight:700;line-height:1.1;opacity:.75;letter-spacing:.02em}
+.kap-akt .kap-t{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kapmenue a .km-t{display:flex;flex-direction:column;min-width:0}
+.kapmenue a .kap-std{font-size:12px;font-weight:600;opacity:.75;line-height:1.1}
 </style>
 <style>/* Fachfarben (Claude, 27.11.2026) – wie im Vorab-Design v10: jedes Fach hat seine eigene Hauptfarbe.
    NAWI bleibt Feldgrün (Standard in design.css). Weiß auf jeder Fachfarbe mind. 7 : 1. */
@@ -1932,7 +1938,7 @@ function baueTheorie() {
     el("span", { class: "kap-akt", id: "kap-akt" }, "Start"),
     el("button", { type: "button", class: "btn klein", onclick: () => go("blatt", (naechsteAufgabe(stunde || 1) || {}).id) }, "Arbeitsblatt"));
   const menue = el("nav", { class: "kapmenue", id: "kapmenue", hidden: true, "aria-label": "Kapitel" },
-    TH.parts.map(([pid, eb, titel]) => el("a", { href: "#theorie/" + pid, onclick: e => { e.preventDefault(); kapMenue(false); go("theorie", pid); } }, el("span", { class: "km-n" }, /^\d/.test(TH.toc[pid] || "") ? TH.toc[pid].split(" ")[0] : "★"), el("span", {}, (TH.toc[pid] || titel).replace(/^\d+ /, "")))),
+    TH.parts.map(([pid, eb, titel]) => el("a", { href: "#theorie/" + pid, onclick: e => { e.preventDefault(); kapMenue(false); go("theorie", pid); } }, el("span", { class: "km-n" }, /^\d/.test(TH.toc[pid] || "") ? TH.toc[pid].split(" ")[0] : "★"), el("span", { class: "km-t" }, el("span", {}, (TH.toc[pid] || titel).replace(/^\d+ /, "")), (eb.match(/Stunde (\d)/) ? el("span", { class: "kap-std" }, "Stunde " + eb.match(/Stunde (\d)/)[1]) : null)))),
     el("a", { href: "#theorie/kurz", onclick: e => { e.preventDefault(); kapMenue(false); go("theorie", "kurz"); } }, el("span", { class: "km-n" }, "✓"), el("span", {}, "Kurz & knapp")));
   v.appendChild(leiste); v.appendChild(menue);
   const mz = meineZiele(); if (mz) v.appendChild(mz);
@@ -1945,7 +1951,8 @@ function baueTheorie() {
   const ersterTeil = {}; Object.keys(proStd).forEach(n => { ersterTeil[proStd[n][0].pid] = +n; });
   TH.parts.forEach(([pid, eb, titel, items]) => {
     if (ersterTeil[pid]) { const n = ersterTeil[pid]; v.appendChild(el("div", { class: "th-trenn", role: "separator", "aria-label": "Stunde " + n }, el("span", {}, "Stunde " + n), el("span", {}, teilText(proStd[n])))); }
-    const sec = el("section", { class: "teil", id: pid, "data-kap": TH.toc[pid] || titel }, el("div", { class: "eyebrow" }, eb), el("h2", {}, titel));
+    const _st = (thStd.find(x => x.pid === pid) || {}).std;
+    const sec = el("section", { class: "teil", id: pid, "data-kap": TH.toc[pid] || titel, "data-std": _st || "" }, el("div", { class: "eyebrow" }, eb), el("h2", {}, titel));
     items.forEach(it => {
       if (Array.isArray(it)) { if (it[0] === "jetzt") { const r = intern(it[2]); sec.appendChild(el("button", { type: "button", class: "btn hell jetzt-b pfeil", onclick: () => r && go(r[0], r[1]) }, it[1])); } return; }
       const ab = el("div", { class: "abschn", id: it.id }, el("h3", {}, it.title, it.pill ? el("span", { class: "pill" }, it.pill) : null));
@@ -1960,7 +1967,9 @@ function baueTheorie() {
     el("h3", {}, "Fachbegriffe"), tabelle(TH.begriffe || []));
   v.appendChild(kurz);
   // aktuelles Kapitel beim Scrollen
-  const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) $("#kap-akt").textContent = e.target.dataset.kap; }); }, { rootMargin: "-80px 0px -70% 0px" });
+  // oben: Stunde und Kapitel (Stephan 11.12.2026)
+  const kapAkt = s => { const k = $("#kap-akt"); k.textContent = ""; if (s.dataset.std) k.appendChild(el("span", { class: "kap-std" }, "Stunde " + s.dataset.std)); k.appendChild(el("span", { class: "kap-t" }, s.dataset.kap)); };
+  const io = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) kapAkt(e.target); }); }, { rootMargin: "-80px 0px -70% 0px" });
   $$(".teil", v).forEach(s => io.observe(s));
 }
 function kapMenue(auf) { const m = $("#kapmenue"), b = $(".kap-b"); const o = auf === undefined ? m.hidden : auf; m.hidden = !o; b.setAttribute("aria-expanded", String(o)); }
