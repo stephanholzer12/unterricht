@@ -160,7 +160,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .ov .ovb img{background:#fff;border-radius:10px;max-width:none;width:min(100%,900px);transition:transform .2s}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
+</style><style id="heute-20261211">.anl{margin-top:16px}.anl-l{margin:8px 0 0;padding-left:1.35em;display:grid;gap:7px;line-height:1.4}.anl-l li::marker{font-weight:700}.anl-l b{font-weight:700}.an-link{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;padding:12px 0;margin:-12px 0}.an-link:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}.anl-hinw{margin:10px 0 0;font-size:.9em;opacity:.85}.anl.kurz .anl-l{margin-top:2px}.noch-offen.std-ende{margin:14px 0 4px;padding:10px 12px;border-radius:10px;background:var(--warn-bg,rgba(180,83,9,.08))}</style>
 <style>
 .sim { border: 2px solid #2E7D8C; border-radius: 12px; background: #fff; padding: 12px 14px; display: grid; gap: 8px; color: #1F2A1C; }
 .simh { display: flex; gap: 8px; align-items: center; font-size: 18px; flex-wrap: wrap; }
@@ -1434,6 +1434,20 @@ function intern(href) {   // Links aus den Quellen auf die App umbiegen
 }
 
 /* ---------- HEUTE ---------- */
+/* Kurze Anleitung je Stunde statt Ablauf-Kette (Stephan 11.12.2026): Reihenfolge und Demos sagt Prof. HOLZER an, sie stehen nur in der Lehrerzentrale */
+function stdAnleitung(n, kurz) {
+  const st = E.stunden[n], A = st.aufgaben || [];
+  const aTxt = A.length ? "Aufgabe " + (A.length > 1 ? A[0] + "–" + A[A.length - 1] : A[0]) : "Arbeitsblatt";
+  const lk = (txt, fn) => el("button", { type: "button", class: "an-link", onclick: fn }, txt);
+  return el("div", { class: "anl" + (kurz ? " kurz" : "") },
+    kurz ? null : el("span", { class: "ds-l" }, "So arbeitest du heute"),
+    el("ol", { class: "anl-l" },
+      el("li", {}, el("b", {}, "Lesen: "), (st.buch ? st.buch + " und in der Theorie " : "in der Theorie "), lk(st.theorie || "Theorie", () => go("theorie", teilVon(n)))),
+      el("li", {}, el("b", {}, "Besprechen: "), "Prof. HOLZER geht das Wichtigste mit euch durch – dann Handy weg."),
+      el("li", {}, el("b", {}, "Arbeitsblatt: "), lk(aTxt, () => go("blatt", "std" + n))),
+      el("li", {}, el("b", {}, "Am Ende: "), !st.abgabe || st.abgabe === "–" ? "PDF als Zwischenstand" : st.abgabe)),
+    kurz ? null : el("p", { class: "anl-hinw" }, "Was gerade dran ist, sagt Prof. HOLZER an."));
+}
 function renderHeute() {
   const v = views.heute; v.innerHTML = "";
   v.appendChild(el("section", { class: "held" },
@@ -1450,14 +1464,11 @@ function renderHeute() {
   const n = stunde || 1, st = E.stunden[n];
   const nxt = naechsteAufgabe(n);
   const dieser = el("section", { class: "diese", "aria-labelledby": "ds-t" },
-    el("div", { class: "ds-kopf" }, el("span", { class: "ds-std" }, "Diese Stunde · Stunde " + n), mk(st.marke)),
+    el("div", { class: "ds-kopf" }, el("span", { class: "ds-std" }, "Diese Stunde · Stunde " + n)),
     el("h2", { id: "ds-t" }, st.titel),
     el("button", { type: "button", class: "btn gross weiss pfeil", onclick: () => go("blatt", nxt ? nxt.id : "abgabe") },
       nxt && angefangen(nxt) ? "Weiter bei Aufgabe " + nxt.nr : nxt ? "Arbeitsblatt öffnen" : "Arbeitsblatt: zur Abgabe"),
-    el("p", { class: "ds-zeile" }, "Aufgabe " + (st.aufgaben.length > 1 ? st.aufgaben[0] + "–" + st.aufgaben[st.aufgaben.length - 1] : st.aufgaben[0]) + " · " + st.buch + " · " + (st.abgabe === "–" ? "PDF als Zwischenstand" : st.abgabe)),
-    el("div", { class: "ds-ablauf" }, el("span", { class: "ds-l" }, "So läuft die Stunde"),
-      el("ol", { class: "kette", "aria-label": "So läuft die Stunde" }, st.folge.map(([m, txt]) => el("li", {}, kettenChip(m, txt, n))))),
-    el("button", { type: "button", class: "ds-link", onclick: () => go("theorie", teilVon(n)) }, "Dazu in der Theorie: " + st.theorie));
+    stdAnleitung(n));
   v.appendChild(dieser);
   // Fortschritt steht oben im Kopf (Balken + »n von m Pflicht erledigt«) – nicht noch einmal hier
   // andere Stunden
@@ -1467,9 +1478,8 @@ function renderHeute() {
     if (m === n) { alle.appendChild(el("button", { type: "button", class: "std-z aktiv std-jetzt", onclick: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
       el("span", { class: "std-nr" }, String(m)), el("span", { class: "std-t" }, s.titel), el("span", { class: "std-hier" }, "jetzt · oben"))); return; }
     const d = el("details", { class: "auf std-z" },
-      el("summary", {}, el("span", { class: "std-nr" }, String(m)), el("span", { class: "std-t" }, s.titel), mk(s.marke, true)),
-      el("div", { class: "inh" }, el("ol", { class: "kette" }, s.folge.map(([mm, txt]) => el("li", {}, kettenChip(mm, txt, m)))),
-        el("p", { class: "leise-t" }, s.buch + " · Theorie: " + s.theorie),
+      el("summary", {}, el("span", { class: "std-nr" }, String(m)), el("span", { class: "std-t" }, s.titel)),
+      el("div", { class: "inh" }, stdAnleitung(m, true),
         el("button", { type: "button", class: "btn klein leise", onclick: () => go("blatt", "std" + m) }, "Stunde " + m + " im Arbeitsblatt öffnen")));
     alle.appendChild(d);
   });
@@ -1541,8 +1551,10 @@ function renderBlatt() {
           tid ? el("a", { href: "#blatt/" + tid, onclick: e => { e.preventDefault(); go("blatt", tid); } }, txt) : el("span", {}, txt));
       })), el("p", { class: "leise-t" }, "Fett = machen wir gemeinsam, ohne Handy.")));
     // »So läuft die Stunde« steht auf »Heute« – im Arbeitsblatt nicht doppelt (Stephan 28.11.)
-    aufgabenDer(n).forEach(t => { (BALKEN.vor[t.nr] || []).forEach(b => rumpf.appendChild(balken(b))); rumpf.appendChild(aufgabe(t)); (BALKEN.nach[t.nr] || []).forEach(b => rumpf.appendChild(balken(b))); });
+    aufgabenDer(n).forEach(t => { (BALKEN.vor[t.nr] || []).filter(b => !/^Jetzt /.test(b[1])).forEach(b => rumpf.appendChild(balken(b))); rumpf.appendChild(aufgabe(t)); (BALKEN.nach[t.nr] || []).filter(b => !/^Jetzt /.test(b[1])).forEach(b => rumpf.appendChild(balken(b))); });
     $$(".balken", rumpf).filter(b => /SICHERUNG/.test(b.textContent)).forEach(b => { const d = b.querySelector("div"); if (d) d.appendChild(el("p", { class: "noch-offen", "data-std": String(n), hidden: true })); });
+    // ohne »Jetzt SICHERUNG«-Balken (Stephan 11.12.2026): Hinweis »Noch offen« am Ende der Stunde
+    if (!$$(".noch-offen", rumpf).length) rumpf.appendChild(el("p", { class: "noch-offen std-ende", "data-std": String(n), hidden: true, role: "status" }));
     v.appendChild(sec);
     stdZu(n, stdIstZu(n), true);
   });
@@ -2020,7 +2032,7 @@ function renderMehr() {
   v.appendChild(el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "Deine Antworten"), el("p", { id: "stand-mehr", class: "leise-t" }),
     el("div", { id: "resetwrap" })));
   v.appendChild(el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "So funktioniert's"),
-    el("ol", { class: "fl" }, ["Oben auf »Heute« tippst du die Stunde an, die Prof. HOLZER ansagt.", "Dann arbeitest du im Arbeitsblatt der Reihe nach. Farbige Balken zeigen, wann alle gemeinsam etwas machen – dann Ohne Handy.",
+    el("ol", { class: "fl" }, ["Oben auf »Heute« tippst du die Stunde an, die Prof. HOLZER ansagt.", "Unter »Heute« steht kurz, was du liest und welche Aufgaben dran sind. Was gerade dran ist, sagt Prof. HOLZER an – wenn wir gemeinsam besprechen: Handy weg.",
       "Bei jeder Aufgabe gibt es drei Tipps. Tipps kosten nichts.", "Am Ende jeder Stunde: PDF erstellen. Die PDF ist auch deine Sicherheitskopie.", "Die Theorie ist zum Nachschlagen. Über »Kapitel« springst du direkt hin."].map(s => el("li", {}, s)))));
   zeigeStand();
 }
