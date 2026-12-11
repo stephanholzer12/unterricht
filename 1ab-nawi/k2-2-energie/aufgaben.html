@@ -1367,8 +1367,7 @@ function intern(href) {   // Links aus den Quellen auf die App umbiegen
 }
 
 /* ---------- HEUTE ---------- */
-
-/* Kurze Anleitung je Stunde statt Ablauf-Kette (Stephan 11.12.2026): Reihenfolge und Demos nur in der Lehrerzentrale */
+/* Kurze Anleitung je Stunde statt Ablauf-Kette (Stephan 11.12.2026): Reihenfolge und Demos sagt Prof. HOLZER an, sie stehen nur in der Lehrerzentrale */
 function stdAnleitung(n, kurz) {
   const st = E.stunden[n], A = st.aufgaben || [];
   const aTxt = A.length ? "Aufgabe " + (A.length > 1 ? A[0] + "–" + A[A.length - 1] : A[0]) : "Arbeitsblatt";
@@ -1376,10 +1375,10 @@ function stdAnleitung(n, kurz) {
   return el("div", { class: "anl" + (kurz ? " kurz" : "") },
     kurz ? null : el("span", { class: "ds-l" }, "So arbeitest du heute"),
     el("ol", { class: "anl-l" },
-      el("li", {}, el("b", {}, "Lesen: "), st.buch + " und in der Theorie ", lk(st.theorie, () => go("theorie", teilVon(n)))),
-      el("li", {}, el("b", {}, "Besprechen: "), "Prof. HOLZER geht das Wichtigste mit euch durch – dann Handy weg."),
+      el("li", {}, el("b", {}, "Lesen: "), (st.buch ? st.buch + " und in der Theorie " : "in der Theorie "), lk(st.theorie || "Theorie", () => go("theorie", teilVon(n)))),
+      el("li", {}, el("b", {}, "Besprechen: "), "Prof. HOLZER geht das Wichtigste mit euch durch – ohne Handy."),
       el("li", {}, el("b", {}, "Arbeitsblatt: "), lk(aTxt, () => go("blatt", "std" + n))),
-      el("li", {}, el("b", {}, "Am Ende: "), st.abgabe === "–" ? "PDF als Zwischenstand" : st.abgabe)),
+      el("li", {}, el("b", {}, "Am Ende: "), !st.abgabe || st.abgabe === "–" ? "PDF als Zwischenstand" : st.abgabe)),
     kurz ? null : el("p", { class: "anl-hinw" }, "Was gerade dran ist, sagt Prof. HOLZER an."));
 }
 function renderHeute() {
@@ -1485,8 +1484,10 @@ function renderBlatt() {
           tid ? el("a", { href: "#blatt/" + tid, onclick: e => { e.preventDefault(); go("blatt", tid); } }, txt) : el("span", {}, txt));
       })), el("p", { class: "leise-t" }, "Fett = machen wir gemeinsam, ohne Handy.")));
     // »So läuft die Stunde« steht auf »Heute« – im Arbeitsblatt nicht doppelt (Stephan 28.11.)
-    aufgabenDer(n).forEach(t => { (BALKEN.vor[t.nr] || []).forEach(b => rumpf.appendChild(balken(b))); rumpf.appendChild(aufgabe(t)); (BALKEN.nach[t.nr] || []).forEach(b => rumpf.appendChild(balken(b))); });
+    aufgabenDer(n).forEach(t => { (BALKEN.vor[t.nr] || []).filter(b => !/^Jetzt /.test(b[1])).forEach(b => rumpf.appendChild(balken(b))); rumpf.appendChild(aufgabe(t)); (BALKEN.nach[t.nr] || []).filter(b => !/^Jetzt /.test(b[1])).forEach(b => rumpf.appendChild(balken(b))); });
     $$(".balken", rumpf).filter(b => /SICHERUNG/.test(b.textContent)).forEach(b => { const d = b.querySelector("div"); if (d) d.appendChild(el("p", { class: "noch-offen", "data-std": String(n), hidden: true })); });
+    // ohne »Jetzt SICHERUNG«-Balken (Stephan 11.12.2026): Hinweis »Noch offen« am Ende der Stunde
+    if (!$$(".noch-offen", rumpf).length) rumpf.appendChild(el("p", { class: "noch-offen std-ende", "data-std": String(n), hidden: true, role: "status" }));
     v.appendChild(sec);
     stdZu(n, stdIstZu(n), true);
   });
@@ -2006,7 +2007,7 @@ function renderMehr() {
   v.appendChild(el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "Deine Antworten"), el("p", { id: "stand-mehr", class: "leise-t" }),
     el("div", { id: "resetwrap" })));
   v.appendChild(el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "So funktioniert's"),
-    el("ol", { class: "fl" }, ["Oben auf »Heute« tippst du die Stunde an, die Prof. HOLZER ansagt.", "Unter »Heute« steht kurz, was du liest und welche Aufgaben dran sind. Was gerade dran ist, sagt Prof. HOLZER an – wenn wir gemeinsam besprechen: Handy weg.",
+    el("ol", { class: "fl" }, ["Oben auf »Heute« tippst du die Stunde an, die Prof. HOLZER ansagt.", "Unter »Heute« steht kurz, was du liest und welche Aufgaben dran sind. Was gerade dran ist, sagt Prof. HOLZER an – wenn wir gemeinsam besprechen: Ohne Handy.",
       "Bei jeder Aufgabe gibt es drei Tipps. Tipps kosten nichts.", "Am Ende jeder Stunde: PDF erstellen. Die PDF ist auch deine Sicherheitskopie.", "Die Theorie ist zum Nachschlagen. Über »Kapitel« springst du direkt hin."].map(s => el("li", {}, s)))));
   zeigeStand();
 }
@@ -2568,9 +2569,8 @@ function designWahl() {
     el("div", { class: "dw-w" }, el("span", {}, "Design"),
       el("div", { class: "dw", role: "group", "aria-label": "Design wählen" },
         ...[["light", "Hell"], ["dark", "Dunkel"], ["", "Wie Handy"]].map(([w, t]) => el("button", { type: "button", "data-w": w, "aria-pressed": String(w === jetzt), onclick: () => setThema(w) }, t)))),
-    el("div", { class: "dw-w" }, el("span", {}, "Farbe"),
-      el("div", { class: "dw fw", role: "group", "aria-label": "Farbe wählen" },
-        ...[["", "Fach (" + NAME[FACH0] + ")"], ...Object.keys(NAME).filter(k => k !== FACH0).map(k => [k, NAME[k]])].map(([w, t]) => el("button", { type: "button", "data-w": w, "data-f": w || FACH0, "aria-pressed": String(w === fj), onclick: () => setFach(w) }, el("i", { class: "fw-p", "aria-hidden": "true" }), t)))));
+    // Stephan 11.12.2026: keine Farbwahl mehr für Kadetten – jede Einheit hat fest ihre Fachfarbe
+    null);
 }
 let letzteY = 0, weg = false, tick = false, ruhigBis = 0;   // ruhig: Springen per Programm blendet nichts aus
 function leistenZeigen() { if (weg) { weg = false; document.documentElement.classList.remove("leisten-weg"); } }
@@ -2603,7 +2603,7 @@ function render() { renderHeute(); renderBlatt(); renderMehr(); stdZahlen(); pdf
 (function start() {
   const g = lsGet("bhak-gross"); if (g) document.documentElement.dataset.gross = g;
   const th = lsGet("bhak-theme"); if (th) document.documentElement.dataset.theme = th;
-  const fa = lsGet("bhak-fach"); if (fa) document.documentElement.dataset.fach = fa;
+  try { localStorage.removeItem("bhak-fach"); } catch (e) {}   // früher gewählte Farbe nicht mehr anwenden (Stephan 11.12.2026)
   themaKnopf(); DUNKEL_SYS.addEventListener && DUNKEL_SYS.addEventListener("change", themaKnopf);
   $("#thema-k").addEventListener("click", () => setThema(istDunkel() ? "light" : "dark"));
   (() => {   // QR-Code zur Seite (für die Tafel)
