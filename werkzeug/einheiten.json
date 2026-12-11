@@ -481,38 +481,7 @@
     {
      "wann": "Stunde 1",
      "titel": "Schuften für nix? Wann Physiker von Arbeit sprechen",
-     "marke": "DEMO",
-     "lesen": "Kraftmesser · Buch S. 66–68 · Arbeit = Kraft mal Weg",
-     "folge": [
-      [
-       "BESPRECHEN",
-       "Weißt du noch?"
-      ],
-      [
-       "",
-       "Aufgabe 1"
-      ],
-      [
-       "SELBSTSTUDIUM",
-       "Buch lesen"
-      ],
-      [
-       "DEMO",
-       "DEMO Kraftmesser"
-      ],
-      [
-       "BESPRECHEN",
-       "Prof. HOLZER erklärt"
-      ],
-      [
-       "",
-       "Aufgabe 2"
-      ],
-      [
-       "BESPRECHEN",
-       "Sicherung"
-      ]
-     ],
+     "lesen": "Buch S. 66–68 · Arbeit = Kraft mal Weg",
      "buch": "Buch S. 66–68",
      "aufgaben": "1, 2",
      "theorie": "Teil 1 Arbeit",
@@ -521,38 +490,7 @@
     {
      "wann": "Stunde 2",
      "titel": "Energie-Detektive: Höhe und Tempo",
-     "marke": "BESPRECHEN",
-     "lesen": "Hubschrauber · Buch S. 68–71 · Energie hat viele Formen · Lageenergie und Bewegungsenergie",
-     "folge": [
-      [
-       "BESPRECHEN",
-       "Weißt du noch?"
-      ],
-      [
-       "SELBSTSTUDIUM",
-       "Buch lesen"
-      ],
-      [
-       "BESPRECHEN",
-       "Prof. HOLZER erklärt"
-      ],
-      [
-       "PODCAST",
-       "Podcast"
-      ],
-      [
-       "",
-       "Aufgabe 3"
-      ],
-      [
-       "DEMO",
-       "DEMO Hubschrauber"
-      ],
-      [
-       "BESPRECHEN",
-       "Sicherung"
-      ]
-     ],
+     "lesen": "Buch S. 68–71 · Energie hat viele Formen · Lageenergie und Bewegungsenergie",
      "buch": "Buch S. 68–71",
      "aufgaben": "3",
      "theorie": "Teil 2 Energieformen, Teil 3 Lage und Bewegung",
@@ -561,38 +499,7 @@
     {
      "wann": "Stunde 3",
      "titel": "Perpetuum mobile – der Faktencheck",
-     "marke": "GRUPPENARBEIT",
-     "lesen": "Trinkvogel · Buch S. 72–73 · Energie geht nicht verloren",
-     "folge": [
-      [
-       "BESPRECHEN",
-       "Weißt du noch?"
-      ],
-      [
-       "DEMO",
-       "DEMO Trinkvogel"
-      ],
-      [
-       "SELBSTSTUDIUM",
-       "Buch lesen"
-      ],
-      [
-       "BESPRECHEN",
-       "Prof. HOLZER erklärt"
-      ],
-      [
-       "GRUPPENARBEIT",
-       "Aufgabe 4"
-      ],
-      [
-       "BESPRECHEN",
-       "Sicherung"
-      ],
-      [
-       "PARTNERCHECK",
-       "Partnercheck"
-      ]
-     ],
+     "lesen": "Buch S. 72–73 · Energie geht nicht verloren",
      "buch": "Buch S. 72–73",
      "aufgaben": "4",
      "theorie": "Teil 4 Energieerhaltung",
@@ -601,38 +508,7 @@
     {
      "wann": "Stunde 4",
      "titel": "Wer ist das stärkste Kraftwerk der Klasse?",
-     "marke": "VERSUCH",
      "lesen": "Buch S. 73–75 · Leistung: Wie schnell? · Wirkungsgrad: Wie viel wird nützlich?",
-     "folge": [
-      [
-       "BESPRECHEN",
-       "Weißt du noch?"
-      ],
-      [
-       "SELBSTSTUDIUM",
-       "Buch lesen"
-      ],
-      [
-       "BESPRECHEN",
-       "Prof. HOLZER erklärt"
-      ],
-      [
-       "VERSUCH",
-       "VERSUCH · Aufgabe 5"
-      ],
-      [
-       "",
-       "Aufgabe 6"
-      ],
-      [
-       "BESPRECHEN",
-       "Sicherung"
-      ],
-      [
-       "",
-       "Auflösung"
-      ]
-     ],
      "buch": "Buch S. 73–75",
      "aufgaben": "5, 6",
      "theorie": "Teil 5 Leistung, Teil 6 Wirkungsgrad",
