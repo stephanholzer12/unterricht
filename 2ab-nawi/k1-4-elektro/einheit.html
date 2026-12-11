@@ -1512,7 +1512,7 @@ function renderBlatt() {
   ZUSATZ.forEach(t => zr.appendChild(aufgabe(t, true)));
   zr.appendChild(el("button", { type: "button", class: "btn leise", onclick: () => go("theorie", "schnelle") }, "Noch mehr wissen: Zusatztheorie"));
   zs.appendChild(zr); v.appendChild(zs); stdZu("z", stdIstZu("z"), true);
-  const ze = zieleErreicht(); if (ze) v.appendChild(ze);
+  const ze = zieleErreicht(); if (ze) { v.appendChild(ze); stdZu("ze", stdIstZu("ze"), true); }
   v.appendChild(abgabe());
 }
 function balken([m, txt]) {
@@ -1565,15 +1565,22 @@ function meineZiele() {
 }
 function zieleErreicht() {
   if (!Array.isArray(E.ziele) || !E.ziele.length) return null;
-  const sec = el("section", { class: "karte ze", id: "ziele" }, el("h2", { class: "h-klein" }, "Ziele erreicht?"), el("p", {}, "Schätz dich ehrlich ein – das gibt keine Punkte. Es steht in deinem PDF."));
+  const zeZahl = () => { const z = document.getElementById("szze"); if (z) { const f = E.ziele.filter(x => S.chk["ziel_" + x.nr]).length; z.textContent = f + " von " + E.ziele.length + " eingeschätzt"; z.classList.toggle("alle", f === E.ziele.length); } };
+  const sec = el("div", { class: "std-rumpf karte ze", id: "srze" }, el("p", { class: "ziel" }, "Schätz dich ehrlich ein – das gibt keine Punkte. Es steht in deinem PDF."));
   E.ziele.forEach(z => {
     const k = "ziel_" + z.nr, w = S.chk[k];
     const hin = el("p", { class: "ze-hin", hidden: w !== "noch nicht" }, "Lies noch einmal: ", z.theorie ? el("a", { href: "#theorie/" + z.theorie, onclick: e => { e.preventDefault(); go("theorie", z.theorie); } }, "Theorie") : null, z.buch ? " · " + z.buch : "");
     const seg = el("div", { class: "seg ze-seg", role: "group", "aria-label": "Ziel " + z.nr }, ZSTUFEN.map(st => el("button", { type: "button", "aria-pressed": String(w === st), onclick: e => {
-      S.chk[k] = st; save(); $$("button", seg).forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); hin.hidden = st !== "noch nicht"; } }, st)));
+      S.chk[k] = st; save(); zeZahl(); $$("button", seg).forEach(b => b.setAttribute("aria-pressed", String(b === e.currentTarget))); hin.hidden = st !== "noch nicht"; } }, st)));
     sec.appendChild(el("div", { class: "ze-z" }, el("p", {}, el("span", { class: "kchip", "data-hd": z.hd }, z.hd), el("span", { html: md("Ich kann " + z.text.replace(/^Ich kann /, "")) })), seg, hin));
   });
-  return sec;
+  // einklappbar wie Stunden und Zusatz (Stephan 11.12.2026); Zustand nur im Browser (STDZU), nie in S.a
+  const f0 = E.ziele.filter(x => S.chk["ziel_" + x.nr]).length;
+  return el("section", { class: "std-block ze-blk", id: "ziele", "data-std": "ze" },
+    el("header", { class: "std-kopf", role: "button", tabindex: "0", "aria-controls": "srze", onclick: () => stdUm("ze"), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stdUm("ze"); } } },
+      el("div", { class: "std-kz" }, el("div", { class: "eyebrow" }, "Selbsteinschätzung · keine Punkte"), el("h2", {}, "Ziele erreicht?"), el("p", { class: "std-zahl" + (f0 === E.ziele.length ? " alle" : ""), id: "szze" }, f0 + " von " + E.ziele.length + " eingeschätzt")),
+      el("span", { class: "a-pfeil", "aria-hidden": "true", html: "<svg viewBox='0 0 24 24' width='24' height='24'><path d='M6 9l6 6 6-6' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>" })),
+    sec);
 }
 function zieleFuerPdf() { return Array.isArray(E.ziele) ? E.ziele.map(z => z.hd + " · Ich kann " + z.text.replace(/^Ich kann /, "").replace(/\*\*/g, "") + ": " + (S.chk["ziel_" + z.nr] || "nicht eingeschätzt")) : []; }
 // »Was heißt Selbststudium?« – überall, wo die Marke SELBSTSTUDIUM steht (Skill bhak-freie-quellen-und-selbststudium 5)
