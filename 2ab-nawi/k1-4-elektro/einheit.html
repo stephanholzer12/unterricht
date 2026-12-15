@@ -704,7 +704,86 @@ html[data-fach="iwk"][data-theme="dark"]{--brand-100:#3A2029;--brand-050:#26161C
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(a:not([class]),.lnk,.hand-tipp summary,.hand-art,.ss-erkl summary,.btn.hell,.btn.leise,.sim .btn.ghost){color:var(--brand-hell)!important}}
 :root[data-theme="dark"] :is(a:not([class]),.lnk,.hand-tipp summary,.hand-art,.ss-erkl summary,.btn.hell,.btn.leise,.sim .btn.ghost){color:var(--brand-hell)!important}
 </style>
-</head>
+<style id='bk-formel-css'>
+.bruch{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;font-size:.92em;line-height:1.1}
+.bruch>.z{padding:0 .2em .06em;border-bottom:.07em solid currentColor}
+.bruch>.n{padding:.06em .2em 0}
+sub{font-size:.68em;vertical-align:-.25em;line-height:0}
+</style><style id='bk-heute-css'>/* ---- Heute als zentrale Übersicht, klare Stunden und Aufgaben (Stephan 14.12.2026) ---- */
+/* Stunden-Marke: »STUNDE« klein über der Zahl – nie mit einer Aufgabennummer zu verwechseln */
+.std-marke{flex:none;display:inline-grid;place-items:center;align-content:center;width:58px;min-height:54px;padding:4px 0;border-radius:14px;background:var(--brand-100);color:var(--brand-900);font-weight:800;font-size:24px;line-height:1;box-shadow:inset 0 0 0 2px var(--brand)}
+.std-marke small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.std-marke.hell{background:#fff;color:var(--brand-900);box-shadow:none}
+.std-z.aktiv .std-marke{background:var(--brand);color:#fff;box-shadow:none}
+:root[data-theme="dark"] .std-marke:not(.hell){color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .std-marke:not(.hell){color:var(--ink)}}
+/* Aufgabennummer: »AUFGABE« klein über der Zahl, eckig und voll gefärbt */
+.a-nr{display:grid!important;place-items:center;align-content:center;line-height:1;width:52px!important;height:50px!important}
+.a-nr small{font-size:8.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px;opacity:.9}
+/* Stundenleiste auf »Heute«: bleibt oben, gleitet beim Runterwischen mit dem Kopf weg */
+.stdleiste{position:sticky;top:60px;z-index:20;display:flex;align-items:center;gap:10px;margin:12px -6px 4px;padding:8px 6px;background:var(--bg);border-radius:0 0 14px 14px;box-shadow:0 6px 10px -8px rgba(0,0,0,.25);transition:transform .25s ease}
+.stdleiste h2{margin:0;font-size:var(--fs-s);font-weight:800;line-height:1.15;color:var(--muted);flex:none;width:52px}
+.stdleiste .seg{flex:1;margin:0;gap:6px;grid-template-columns:repeat(var(--n,4),1fr)}
+.stdleiste .seg button{min-height:54px;display:grid;place-items:center;align-content:center;line-height:1;font-size:22px;padding:2px 0}
+.stdleiste .seg button small{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;opacity:.85}
+html.leisten-weg .stdleiste{transform:translateY(calc(-100% - var(--kopf-h,60px) - 12px))}
+@media (prefers-reduced-motion:reduce){.stdleiste{transition:none}}
+.sw-hinw{margin:2px 2px 0}
+/* Karte »Diese Stunde« */
+.ds-kopf{flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:flex-start!important;gap:12px!important}
+.ds-kt{min-width:0}.ds-kt h2{margin:4px 0 0!important}
+.diese .darum{color:var(--ink);margin:16px 0 4px;border-left-color:var(--brand-hell,#7fc4b0)}
+.diese .darum-l{color:var(--brand)}
+.ds-ziel{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.09);font-size:var(--fs-s);line-height:1.4}
+.diese .anl{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 12px 10px}
+.diese .btn.gross{margin-top:16px}
+.anl-zus{opacity:.8;font-size:.92em}
+/* Aufgaben-Knöpfe einer Stunde */
+.auf-chips{display:grid;gap:8px;margin:8px 0 2px}
+.auf-chip{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px 6px 6px;border-radius:12px;text-decoration:none;color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.auf-chip .ac-nr{flex:none;display:grid;place-items:center;align-content:center;width:52px;height:42px;border-radius:9px;background:var(--brand);color:#fff;font-weight:800;font-size:19px;line-height:1}
+.auf-chip .ac-nr small{font-size:8.5px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.auf-chip .ac-t{flex:1;min-width:0;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.auf-chip .ac-s{flex:none;width:26px;height:26px;color:var(--ok)}
+.auf-chip .ac-s svg{width:26px;height:26px}
+.auf-chip.fertig{box-shadow:inset 0 0 0 2px var(--ok)}
+.auf-chip.begonnen .ac-s::after{content:"";display:block;width:12px;height:12px;margin:7px;border-radius:50%;background:var(--warn)}
+.diese .auf-chip{background:rgba(255,255,255,.96);color:#14231e;box-shadow:none}
+.diese .auf-chip.fertig{box-shadow:inset 0 0 0 3px #7fd08a}
+.diese .auf-chip .ac-s{color:#2d6a2e}
+.auf-chips.klein .auf-chip{min-height:48px}
+/* Alle Stunden */
+.std-z summary,.std-z.std-jetzt{display:flex;align-items:center;gap:12px}
+.std-tt{flex:1;min-width:0;display:grid;gap:2px}
+.std-info{font-size:var(--fs-s);color:var(--muted);font-weight:600}
+.std-z .std-marke{width:52px;min-height:48px;font-size:21px}
+/* Arbeitsblatt: Sprungleiste mit Aufgaben-Zeile */
+.sprung{flex-direction:column;align-items:stretch!important;gap:6px!important}
+.sp-r1,.sp-r2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sp-l{font-weight:800;color:var(--muted);font-size:var(--fs-s);margin-right:2px}
+.sprung a.sicht{box-shadow:inset 0 0 0 3px var(--brand)}
+.sprung a.an.sicht{box-shadow:inset 0 0 0 3px var(--brand-900),0 0 0 2px var(--brand)}
+.sp-r2{border-top:1px solid var(--line);padding-top:6px}
+.sp-r2:empty{display:none}
+.sprung a.sp-a{background:var(--brand-050,var(--surface));gap:4px;padding:6px 12px}
+.sprung a.sp-a.fertig{box-shadow:inset 0 0 0 2px var(--ok)}
+.sp-ok{display:inline-flex;width:18px;height:18px;color:var(--ok)}.sp-ok svg{width:18px;height:18px}
+.std-block{scroll-margin-top:170px!important}
+/* Stundenkopf: deutlich anders als eine Aufgabe */
+.std-block .std-kopf{align-items:center!important;background:color-mix(in srgb,var(--brand) 10%,var(--surface))!important;box-shadow:inset 5px 0 0 var(--brand),var(--sh)!important}
+.sprung,.stdleiste{top:var(--kopf-h,60px)!important}
+.kapleiste{top:calc(var(--kopf-h,60px) + 4px)}
+html.leisten-weg .sprung{top:4px!important}
+html.leisten-weg .kapleiste{top:10px}
+.sp-r2 .sp-l{display:inline!important}
+.sprung .sp-r1 a.sp-n{min-width:46px;padding:4px 0;display:inline-grid;place-items:center;align-content:center;line-height:1}
+.sprung .sp-r1 a.sp-n small{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:1px;opacity:.8}
+.sprung .sp-r1 a:not(.sp-n){padding:6px 11px}
+.std-hier{flex:none;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.stdleiste h2{width:46px}
+@media (max-width:420px){.diese .darum-b{max-width:170px;justify-self:center}}
+@media (max-width:379px){.sprung .sp-r1{gap:5px}.sprung .sp-r1 a.sp-n{min-width:40px}.sprung .sp-r1 a:not(.sp-n){padding:6px 8px}}
+</style></head>
 <body>
 <header class="kopf">
   <img class="logo" src="data:image/png;base64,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" alt="BHAK" width="34" height="40">
@@ -1261,6 +1340,7 @@ const BILD = JSON.parse(document.getElementById("bilder").textContent);
 const KEY = SEITE.KEY;
 const T = SEITE.T, KARTEN = SEITE.KARTEN, ANL = SEITE.ANL, BALKEN = SEITE.BALKEN, GESICHERT = SEITE.GESICHERT, ABLAUF = SEITE.ABLAUF, IMGMASS = SEITE.IMGMASS;
 const STUNDEN = Object.keys(E.stunden).map(Number).sort((a, b) => a - b);
+const STD_MAX = STUNDEN.length ? Math.max(...STUNDEN) : 0;
 const PFLICHT = T.filter(t => t.h > 0), ZUSATZ = T.filter(t => !t.h);
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const filled = v => v != null && String(v).trim() !== "";
@@ -1269,6 +1349,16 @@ const filled = v => v != null && String(v).trim() !== "";
 let S = { name: "", klasse: "", a: {}, pdfDone: false, solSeen: false, snap: {} }, storageOk = true;
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) { storageOk = false; }
 S.chk = S.chk || {}; S.tries = S.tries || {}; S.solTask = S.solTask || {};
+/* Neue Wortlaute (ChatGPT-Inhaltsvorschläge v1, Nr. 1 und 4 · Claude 04.12.2026): gespeicherte Antworten mit dem alten Text bleiben gültig und werden auf den neuen Text umgeschrieben – gleiche Bedeutung, gleiche Wertung. */
+const UMBENANNT = (SEITE.umbenannt || []);
+(function () {
+  if (!UMBENANNT.length) return; let alt = null; try { alt = sig(); } catch (e) {}
+  const ers = x => { UMBENANNT.forEach(([a, b]) => { x = x.split(a).join(b); }); return x; };
+  let geaendert = false;
+  UMBENANNT.forEach(([alt_, neu, id, fid]) => { const a = S.a[id]; if (a && a[fid] === alt_) { a[fid] = neu; geaendert = true; } });
+  ["snap", "snapSeen"].forEach(k => { if (S[k]) Object.keys(S[k]).forEach(id => { if (typeof S[k][id] === "string") { const n = ers(S[k][id]); if (n !== S[k][id]) { S[k][id] = n; geaendert = true; } } }); });
+  if (geaendert) { try { if (S.pdfSig && S.pdfSig === alt) S.pdfSig = sig(); } catch (e) {} try { const c = JSON.parse(JSON.stringify(S)); localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} }
+})();
 /* Fotos: Platz 1 = KEY-foto-<id> (wie auf GitHub), Platz 2 und 3 = KEY-foto-<id>-2 / -3. Fotos stehen nie in S selbst. */
 const FOTOS = ["foto", "foto2", "foto3"];
 const fotoKey = (id, i) => KEY + "-foto-" + id + (i ? "-" + (i + 1) : "");
@@ -1296,6 +1386,16 @@ function parseNum(str) {
 var checkField = function (t, key, c) {
   const a = S.a[t.id] || {};
   if (c.sel !== undefined) return { ok: a[key] === c.sel, kind: "sel", filled: filled(a[key]) };
+  if (c.calc !== undefined) {   // ChatGPT-Prüfung 06.12.2026 Nr. 23: Rechnung mit den eigenen Messwerten automatisch prüfen
+    const r = parseNum(a[key]); if (!r || isNaN(r.v)) return { ok: false, kind: "num", msg: "Keine Zahl gefunden.", filled: filled(a[key]) };
+    const v = {}; let fehlt = false;
+    (c.vars || []).forEach(k => { const q = parseNum(a[k]); if (!q || isNaN(q.v) || q.v <= 0) fehlt = true; else v[k] = q.v; });
+    if (fehlt) return { ok: false, kind: "num", msg: "Trag zuerst deine Messwerte (c) ein – alle größer als 0.", filled: true };
+    const soll = Function(...Object.keys(v), '"use strict";return (' + c.calc + ");")(...Object.values(v));
+    if (!(Math.abs(r.v - soll) <= Math.abs(soll) * (c.tol || 0.03))) return { ok: false, kind: "num", msg: "Das Ergebnis passt nicht zu deinen Messwerten.", filled: true };
+    if (c.unit && r.u && normU(r.u) !== normU(c.unit)) return { ok: false, kind: "num", msg: "Zahl stimmt – Einheit prüfen.", filled: true };
+    return { ok: true, kind: "num", filled: true };
+  }
   if (c.num !== undefined) {
     const r = parseNum(a[key]);
     if (!r || isNaN(r.v)) return { ok: false, kind: "num", msg: "Keine Zahl gefunden.", filled: filled(a[key]) };
@@ -1312,8 +1412,9 @@ var showCheck = function () {};
 function evalTask(t) {
   if (!t.chk || !Object.keys(t.chk).length) return null;
   const parts = Object.entries(t.chk).map(([k, c]) => Object.assign({ key: k, label: (t.fields.find(f => f[0] === k) || [k, k])[1] }, checkField(t, k, c)));
-  parts.forEach(p => { if ((t.chk[p.key] || {}).man) p.man = true; });
-  const auto = parts.filter(p => !p.man), man = parts.filter(p => p.man);
+  parts.forEach(p => { if ((t.chk[p.key] || {}).man) p.man = true; if ((t.opt || []).includes(p.key)) p.opt = true; });
+  for (let i = parts.length - 1; i >= 0; i--) if (parts[i].opt && !parts[i].filled) parts.splice(i, 1);   // ChatGPT-Prüfung 06.12.2026 Nr. 3: leere freiwillige Felder neutral
+  const auto = parts.filter(p => !p.man && !p.opt), man = parts.filter(p => p.man);
   if (!auto.length && man.length) return { ok: man.every(p => p.filled), parts, man: true, manOnly: true };
   return { ok: auto.every(p => p.ok), parts, man: man.length > 0 };
 }
@@ -1326,7 +1427,82 @@ function mixed(opts) { const k = JSON.stringify(opts); if (!MIX[k]) { const a = 
 
 /* ---------- Hilfen ---------- */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+/* ---------- Formeln wie im Schulbuch (Stephan 13.12.2026): Bruch statt »:« bzw. »/«, Indizes tiefgestellt ----------
+   Gleiche Regeln wie formel.py (Folien, Lehrerzentrale). Ohne Lookbehind (ältere iPhones). */
+const F_W = "A-Za-z0-9_ÄÖÜäöüß", F_ZH = "²³⁰¹⁴⁵⁶⁷⁸⁹⁺⁻";
+const F_TOKEN = new RegExp("^[()\\[\\]−\\-+·:/÷=≈→×\\d.,%€_*" + F_ZH + "A-Za-zÄÖÜäöüΔΩα-ωη]+$");
+const F_STOPP = new Set(["in", "im", "wie", "und", "oder", "mit", "pro", "also", "bei", "ist", "das", "der", "die", "dem", "den", "ein", "eine", "nur", "aus", "auf", "für", "zum", "vom", "laut", "etwa", "ca"]);
+const F_EINH = new Set(["kg", "km", "cm", "mm", "dpt", "kJ", "kWh", "MJ", "N/kg", "m/s", "km/h", "m/s²", "km/s", "PS", "Std", "min", "kW", "MW", "Pa", "hPa", "mol"]);
+const F_OP = new Set([":", "/", "÷", "·", "+", "−", "-", "=", "≈", "→", "×"]);
+const F_GRENZE = ["**", ": ", ") ", "; ", ", ", "– ", "gilt ", "also "];
+function fBruch(z, n) {
+  z = z.trim(); n = n.trim();
+  if (n[0] === "(" && n.slice(-1) === ")" && n.split("(").length === 2) n = n.slice(1, -1);
+  if (z[0] === "(" && z.slice(-1) === ")" && z.split("(").length === 2) z = z.slice(1, -1);
+  return "<span class='bruch'><span class='z'>" + z + "</span><span class='n'>" + n + "</span></span>";
+}
+function fFaktor(f) {
+  const m = / (?::|\/|÷) /.exec(f);
+  if (m) return fBruch(f.slice(0, m.index), f.slice(m.index + m[0].length));
+  return f.replace(new RegExp("(\\d+|[A-Za-z][²³])/(\\d+|[A-Za-z])(?![" + F_W + "/²])", "g"), (x, a, b, off, str) => {
+    const p = off ? str[off - 1] : ""; return p && new RegExp("[" + F_W + "/.,]").test(p) ? x : fBruch(a, b); });
+}
+function fIndex(s) {
+  return s.replace(new RegExp("([A-Za-zΔΩηα-ω])_([A-Za-z0-9äöü]{1,6}|\\{[^}]+\\})(?![" + F_W + "])", "g"), (x, a, b, off, str) => {
+    const p = off ? str[off - 1] : ""; return p && new RegExp("[" + F_W + "/.:=-]").test(p) ? x : a + "<sub>" + b.replace(/[{}]/g, "") + "</sub>"; });
+}
+function formelHtml(s) {   // ganze Zeichenkette (schon HTML-sicher) als Formel
+  const seiten = s.split(" = ").map(sd => sd.split(/( [+−-] )/).map(t => /^ [+−-] $/.test(t) ? t : t.split(" · ").map(fFaktor).join(" · ")).join(""));
+  return "<span class='formel-i'>" + fIndex(seiten.join(" = ")) + "</span>";
+}
+function fOk(tok) {
+  const t = tok.replace(/^\*+|\*+$/g, "");
+  if (F_OP.has(t)) return true;
+  if (!t || !F_TOKEN.test(t)) return false;
+  if (F_STOPP.has(t.replace(/^\(+|\)+$/g, "").toLowerCase())) return false;
+  const buch = t.replace(/[^A-Za-zÄÖÜäöüΔΩα-ωη]/g, "");
+  return buch.length <= 3 || F_EINH.has(t) || F_EINH.has(t.replace(/[.,;]+$/, "")) || /[\d=·:/÷+−]/.test(t) || t.indexOf("_") >= 0;
+}
+function formelText(s) {   // in HTML-sicherem Text alle Formeln umwandeln (vor **fett**)
+  if (s.indexOf(" = ") < 0) return fIndex(s);
+  const re = /(1 ?\/ ?[a-z]|[A-Z] \/ [A-Z]|[A-Za-zΔΩηα-ω](?:_[A-Za-z0-9äöü]{1,6})?) = /g;
+  const out = []; let pos = 0, m;
+  while ((m = re.exec(s))) {
+    const a = m.index, vor = s.slice(0, a);
+    const ok = a === 0 || F_GRENZE.some(g => vor.endsWith(g)) || (vor.endsWith(" ") && /^(1 ?\/ ?[a-z]|[A-Z] \/ [A-Z]|[A-ZΔΩη](_[A-Za-z0-9äöü]{1,6})?)$/.test(m[1]));
+    if (!ok || a < pos) { re.lastIndex = a + 1; continue; }
+    const toks = s.slice(a).split(" "), k0 = m[1].split(" ").length + 1;   // Teile bis einschließlich »=«
+    let n = 0;
+    for (let i = 0; i < toks.length; i++) {
+      const tok = toks[i];
+      if (i < k0) { n = i + 1; continue; }
+      let kern = F_OP.has(tok) ? tok : tok.replace(/[.,;:]+$/, "");
+      if (tok.endsWith("**") && !tok.startsWith("**") && tok.split("**").length === 2 && toks.slice(2, i).join(" ").indexOf("**") < 0) {
+        if (kern.endsWith("**")) kern = kern.slice(0, -2);
+        if (fOk(kern)) n = i + 1;
+        break;
+      }
+      if (!fOk(kern)) break;
+      if (tok[0] === "(") {
+        const inn = []; for (let j = i; j < toks.length; j++) { inn.push(toks[j].replace(/[()*.,;]/g, "")); if (toks[j].indexOf(")") >= 0) break; }
+        if (inn.some(w => w && !fOk(w))) break;
+      }
+      n = i + 1;
+      if (tok !== kern) break;
+    }
+    while (n > k0 && F_OP.has(toks[n - 1].replace(/^\*+|\*+$/g, ""))) n--;   // kein Rechenzeichen am Ende
+    if (n <= k0) { re.lastIndex = a + 1; continue; }
+    let lauf = toks.slice(0, n).join(" "), nach = "";
+    const zahl = (x, c) => x.split(c).length - 1;
+    while (lauf && (".,;:".indexOf(lauf.slice(-1)) >= 0 || (lauf.slice(-1) === ")" && zahl(lauf, ")") > zahl(lauf, "(")))) { nach = lauf.slice(-1) + nach; lauf = lauf.slice(0, -1); }
+    if (lauf.endsWith("**") && (lauf.split("**").length - 1) % 2) { lauf = lauf.slice(0, -2); nach = "**" + nach; }
+    out.push(s.slice(pos, a), formelHtml(lauf) + nach);
+    pos = a + toks.slice(0, n).join(" ").length; re.lastIndex = pos;
+  }
+  out.push(s.slice(pos));
+  return fIndex(out.join(""));
+}
+const md = s => formelText(esc(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k === "html") e.innerHTML = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v); }
@@ -1363,7 +1539,7 @@ function bild(p, alt, cls) {
 const SKEY = "fahrplan-stunde|" + location.pathname;
 let stunde = parseInt(lsGet(SKEY) || "0", 10) || 0;
 let bestaetigt = false;
-function setStunde(n) { stunde = n; bestaetigt = true; lsSet(SKEY, String(n)); STDZU = {}; lsSet(STDZU_KEY, "{}"); STUNDEN.forEach(m => stdZu(m, m !== n, true)); renderHeute(); fpKnopf(); $$(".sprung a.sp-n").forEach((a, i) => a.classList.toggle("an", i === n - 1)); }
+function setStunde(n) { stunde = n; bestaetigt = true; lsSet(SKEY, String(n)); STDZU = {}; lsSet(STDZU_KEY, "{}"); STUNDEN.forEach(m => stdZu(m, m !== n, true)); renderHeute(); fpKnopf(); $$(".sprung a.sp-n").forEach((a, i) => a.classList.toggle("an", i === n - 1)); pdfErinnerung(); }
 const aufgabenDer = n => T.filter(t => t.h === n);
 function naechsteAufgabe(n) {
   const ls = aufgabenDer(n); const offen = ls.find(t => !isDone(t)); if (offen) return offen;
@@ -1381,13 +1557,25 @@ function go(route, ziel) {
   $$(".unten button").forEach(b => b.setAttribute("aria-current", b.dataset.r === route ? "page" : "false"));
   const h = "#" + route + (ziel ? "/" + ziel : ""); if (location.hash !== h) try { history.replaceState(null, "", h); } catch (e) {}
   if (route === "theorie") baueTheorie();
+  if (route === "heute" && vorher !== "heute") renderHeute();   // Stand der Aufgaben-Knöpfe aktuell halten
   document.body.dataset.ansicht = route;
-  if (ziel) requestAnimationFrame(() => { const z = document.getElementById(ziel) || document.getElementById("card_" + ziel); if (z) { const blk = z.closest && z.closest(".std-block"); if (blk && blk.classList.contains("zu")) stdZu(blk.dataset.std, false); if (z.classList && z.classList.contains("aufg")) zuAuf(z, false); z.scrollIntoView({ block: "start" }); if (z.tagName === "DETAILS") z.open = true; z.classList.add("blink"); try { if (!z.hasAttribute("tabindex")) z.setAttribute("tabindex", "-1"); z.focus({ preventScroll: true }); } catch (e) {} setTimeout(() => z.classList.remove("blink"), 1600); } });
+  if (ziel) requestAnimationFrame(() => { const z = document.getElementById(ziel) || document.getElementById("card_" + ziel); if (z) { const blk = z.closest && z.closest(".std-block"); if (blk && blk.classList.contains("zu")) stdZu(blk.dataset.std, false); if (z.classList && z.classList.contains("aufg")) zuAuf(z, false); unterLeiste(z); setTimeout(() => { if (Date.now() < ruhigBis + 400) unterLeiste(z); }, 350); if (z.tagName === "DETAILS") z.open = true; z.classList.add("blink"); try { if (!z.hasAttribute("tabindex")) z.setAttribute("tabindex", "-1"); z.focus({ preventScroll: true }); } catch (e) {} setTimeout(() => z.classList.remove("blink"), 1600); } });
   else window.scrollTo(0, vorher !== route && SCROLL[route] ? SCROLL[route] : 0);   // wie in Apps: jeder Reiter merkt sich, wo du warst
   ruhigBis = Date.now() + 500; letzteY = window.scrollY;
   $("#kopf-sub").textContent = { heute: "Heute", blatt: "Arbeitsblatt", theorie: "Theorie · Nachschlagen", mehr: "Werkzeuge und Hilfe", check: "Mitarbeits-Check" }[route];
   if (route === "check") baueCheck();
   tippZu(); fpKnopf(); fortschritt();
+}
+function kopfHoehe() {   // feste Leisten sitzen genau unter dem Kopf (der Kopf ist je nach Titel ein- oder zweizeilig)
+  const k = document.querySelector(".kopf"); if (k) document.documentElement.style.setProperty("--kopf-h", Math.round(k.offsetHeight) + "px");
+}
+window.addEventListener("resize", kopfHoehe); window.addEventListener("load", kopfHoehe); setTimeout(kopfHoehe, 0);
+function unterLeiste(z) {   // Sprungziel knapp unter die feste Leiste setzen – Höhe gemessen, nicht geraten (Stephan 14.12.2026: Leiste jetzt zweizeilig)
+  z.scrollIntoView({ block: "start" });
+  const l = views[ansicht] && views[ansicht].querySelector(".sprung,.kapleiste,.stdleiste");
+  let unten = 70; if (l) { const cs = getComputedStyle(l); unten = (cs.position === "sticky" ? (parseFloat(cs.top) || 0) : 60) + l.offsetHeight; }
+  const d = z.getBoundingClientRect().top - (unten + 10); if (Math.abs(d) > 2) window.scrollBy(0, d);
+  ruhigBis = Date.now() + 500; letzteY = window.scrollY;
 }
 function intern(href) {   // Links aus den Quellen auf die App umbiegen
   const m = /^(aufgaben|theorie)\.html(?:#(.*))?$/.exec(href || ""); if (!m) return null;
@@ -1395,58 +1583,86 @@ function intern(href) {   // Links aus den Quellen auf die App umbiegen
 }
 
 /* ---------- HEUTE ---------- */
-/* Kurze Anleitung je Stunde statt Ablauf-Kette (Stephan 11.12.2026): Reihenfolge und Demos sagt Prof. HOLZER an, sie stehen nur in der Lehrerzentrale */
+/* Kurze Anleitung je Stunde statt Ablauf-Kette (Stephan 11.12.2026): Reihenfolge und Demos sagt Prof. HOLZER an, sie stehen nur in der Lehrerzentrale.
+   Neu 14.12.2026 (Stephan): »Heute« ist die zentrale Übersicht – Darum geht's heute und Ziel stehen hier (nicht mehr im Arbeitsblatt),
+   jede Aufgabe der Stunde ist direkt anklickbar, Lesen nur noch in der Theorie (dort steht, welche Buchseiten dazugehören),
+   PDF nur am Ende der Einheit (kein Zwischenstand). */
+function theorieTeile(n) {   // »Teil 5 Leistung, Teil 6 Wirkungsgrad« → [[Text, Anker], …]
+  const st = E.stunden[n] || {}, parts = ((E.theorie || {}).parts || []);
+  const txt = String(st.theorie || "").split(/\s*,\s*/).filter(Boolean);
+  if (!txt.length) return [["Theorie", teilVon(n)]];
+  return txt.map(x => { const m = /^Teil\s+(\d+)/.exec(x); const p = m && parts.find(q => new RegExp("^Teil\\s+" + m[1] + "\\b").test(q[1] || "")); return [x, p ? p[0] : teilVon(n)]; });
+}
+function aufChips(n, klein) {   // Aufgaben einer Stunde als Knöpfe mit Stand
+  return el("div", { class: "auf-chips" + (klein ? " klein" : "") }, aufgabenDer(n).map(t => {
+    const d = isDone(t), b = !d && angefangen(t);
+    return el("a", { class: "auf-chip" + (d ? " fertig" : b ? " begonnen" : ""), href: "#blatt/" + t.id, onclick: e => { e.preventDefault(); if (typeof fpZu === "function") fpZu(false); go("blatt", t.id); },
+      "aria-label": "Aufgabe " + t.nr + ": " + t.title + (d ? " – erledigt" : b ? " – begonnen" : "") },
+      el("span", { class: "ac-nr" }, el("small", {}, "Aufgabe"), String(t.nr)),
+      el("span", { class: "ac-t" }, t.title.replace(/^VERSUCH K[\d.]+-V\d+: /, "Versuch: ")),
+      el("span", { class: "ac-s", "aria-hidden": "true", html: d ? ICON.haken : "" }));
+  }));
+}
+function stdEnde(n) {   // nur am Ende der Einheit eine PDF; andere Abgaben (z. B. Messwerte eintragen) bleiben
+  if (n === STD_MAX) return "Arbeitsblatt-PDF erstellen und in LMS abgeben.";
+  const a = String((E.stunden[n] || {}).abgabe || "").trim();
+  return !a || a === "–" || /zwischenstand|pdf/i.test(a) ? "" : a;
+}
 function stdAnleitung(n, kurz) {
-  const st = E.stunden[n], A = st.aufgaben || [];
-  const aTxt = A.length ? "Aufgabe " + (A.length > 1 ? A[0] + "–" + A[A.length - 1] : A[0]) : "Arbeitsblatt";
   const lk = (txt, fn) => el("button", { type: "button", class: "an-link", onclick: fn }, txt);
+  const teile = theorieTeile(n), ende = stdEnde(n), out = [];
+  teile.forEach(([t, a], i) => { if (i) out.push(i === teile.length - 1 ? " und " : ", "); out.push(lk(t, () => go("theorie", a))); });
   return el("div", { class: "anl" + (kurz ? " kurz" : "") },
     kurz ? null : el("span", { class: "ds-l" }, "So arbeitest du heute"),
     el("ol", { class: "anl-l" },
-      el("li", {}, el("b", {}, "Lesen: "), (st.buch ? st.buch + " und in der Theorie " : "in der Theorie "), lk(st.theorie || "Theorie", () => go("theorie", teilVon(n)))),
-      el("li", {}, el("b", {}, "Besprechen: "), "Prof. HOLZER geht das Wichtigste mit euch durch – dann Handy weg."),
-      el("li", {}, el("b", {}, "Arbeitsblatt: "), lk(aTxt, () => go("blatt", "std" + n))),
-      el("li", {}, el("b", {}, "Am Ende: "), !st.abgabe || st.abgabe === "–" ? "PDF als Zwischenstand" : st.abgabe)),
+      el("li", {}, el("b", {}, "Lesen: "), "in der Theorie ", ...out, el("span", { class: "anl-zus" }, " – dort steht auch, was du im Buch anschaust.")),
+      el("li", {}, el("b", {}, "Besprechen: "), "Prof. HOLZER geht das Wichtigste mit euch durch – ohne Handy."),
+      el("li", {}, el("b", {}, "Arbeitsblatt: "), aufgabenDer(n).length > 1 ? "diese Aufgaben – antippen:" : "diese Aufgabe – antippen:", aufChips(n, kurz)),
+      ende ? el("li", {}, el("b", {}, "Am Ende: "), ende) : null),
     kurz ? null : el("p", { class: "anl-hinw" }, "Was gerade dran ist, sagt Prof. HOLZER an."));
 }
+function darumBox(n) {
+  const st = E.stunden[n] || {}; if (!st.start) return null;
+  return el("div", { class: "darum" }, el("div", { class: "darum-t" }, el("span", { class: "darum-l" }, "Darum geht's heute"), el("h3", {}, st.start.frage), el("p", {}, st.start.text)),
+    st.start.bild ? el("button", { type: "button", class: "darum-b", "aria-label": "Bild groß", onclick: () => lupe(bildSrc(st.start.bild), st.start.frage) }, el("img", { src: bildSrc(st.start.bild), alt: "" })) : null);
+}
+function stdMarke(n, cls) { return el("span", { class: "std-marke" + (cls ? " " + cls : ""), "aria-hidden": "true" }, el("small", {}, "Stunde"), String(n)); }
 function renderHeute() {
   const v = views.heute; v.innerHTML = "";
   v.appendChild(el("section", { class: "held" },
     el("div", { class: "eyebrow hell" }, "K" + E.meta.kapitel + " · " + E.meta.stunden + " Stunden"),
     el("h1", {}, E.meta.untertitel || E.meta.kurztitel)));
-  // Stundenwahl
-  const wahl = el("section", { class: "karte stdwahl", "aria-labelledby": "sw-t" },
-    el("h2", { id: "sw-t" }, "Heute ist Stunde"),
-    el("div", { class: "seg", role: "group", "aria-label": "Stunde wählen" }, STUNDEN.map(n => el("button", { type: "button", "aria-pressed": String(n === stunde), onclick: () => setStunde(n) }, String(n)))),
-    el("p", { class: "leise-t" }, "Prof. HOLZER sagt die Stunde an. Dein Handy merkt sie sich."));
-  if (stunde && !bestaetigt) wahl.appendChild(el("div", { class: "rm info frage" }, el("span", {}, "Zuletzt hattest du ", el("b", {}, "Stunde " + stunde), ". Stimmt das heute noch?"),
+  // Stundenwahl: bleibt oben stehen, gleitet nur beim Runterwischen weg (wie der Kopf) – Stephan 14.12.2026
+  v.appendChild(el("section", { class: "stdwahl stdleiste", "aria-labelledby": "sw-t" },
+    el("h2", { id: "sw-t" }, "Heute ist"),
+    el("div", { class: "seg", role: "group", "aria-label": "Stunde wählen", style: "--n:" + Math.min(STUNDEN.length, 6) }, STUNDEN.map(n => el("button", { type: "button", "aria-pressed": String(n === stunde), "aria-label": "Stunde " + n, onclick: () => setStunde(n) }, el("small", {}, "Stunde"), String(n))))));
+  if (stunde && !bestaetigt) v.appendChild(el("div", { class: "rm info frage" }, el("span", {}, "Zuletzt hattest du ", el("b", {}, "Stunde " + stunde), ". Stimmt das heute noch?"),
     el("button", { type: "button", class: "btn klein", onclick: () => setStunde(stunde) }, "Ja, Stunde " + stunde)));
-  v.appendChild(wahl);
+  else v.appendChild(el("p", { class: "leise-t sw-hinw" }, "Prof. HOLZER sagt die Stunde an. Dein Handy merkt sie sich."));
   const n = stunde || 1, st = E.stunden[n];
   const nxt = naechsteAufgabe(n);
-  const dieser = el("section", { class: "diese", "aria-labelledby": "ds-t" },
-    el("div", { class: "ds-kopf" }, el("span", { class: "ds-std" }, "Diese Stunde · Stunde " + n)),
-    el("h2", { id: "ds-t" }, st.titel),
+  const dieser = el("section", { class: "diese", id: "diese", "aria-labelledby": "ds-t" },
+    el("div", { class: "ds-kopf" }, stdMarke(n, "hell"), el("div", { class: "ds-kt" }, el("span", { class: "ds-std" }, "Diese Stunde · Stunde " + n + " von " + E.meta.stunden), el("h2", { id: "ds-t" }, st.titel))),
+    darumBox(n),
+    st.ziel ? el("p", { class: "ds-ziel" }, el("b", {}, "Ziel: "), st.ziel) : null,
+    stdAnleitung(n),
     el("button", { type: "button", class: "btn gross weiss pfeil", onclick: () => go("blatt", nxt ? nxt.id : "abgabe") },
-      nxt && angefangen(nxt) ? "Weiter bei Aufgabe " + nxt.nr : nxt ? "Arbeitsblatt öffnen" : "Arbeitsblatt: zur Abgabe"),
-    stdAnleitung(n));
+      nxt && angefangen(nxt) ? "Weiter bei Aufgabe " + nxt.nr : nxt ? "Arbeitsblatt öffnen" : "Arbeitsblatt: zur Abgabe"));
   v.appendChild(dieser);
   // Fortschritt steht oben im Kopf (Balken + »n von m Pflicht erledigt«) – nicht noch einmal hier
-  // andere Stunden
   const alle = el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "Alle Stunden"));
   STUNDEN.forEach(m => {
-    const s = E.stunden[m];
-    if (m === n) { alle.appendChild(el("button", { type: "button", class: "std-z aktiv std-jetzt", onclick: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
-      el("span", { class: "std-nr" }, String(m)), el("span", { class: "std-t" }, s.titel), el("span", { class: "std-hier" }, "jetzt · oben"))); return; }
-    const d = el("details", { class: "auf std-z" },
-      el("summary", {}, el("span", { class: "std-nr" }, String(m)), el("span", { class: "std-t" }, s.titel)),
+    const s = E.stunden[m], A = aufgabenDer(m), f = A.filter(isDone).length;
+    const info = el("span", { class: "std-info" }, A.length ? "Aufgabe " + (A.length > 1 ? A[0].nr + "–" + A[A.length - 1].nr : A[0].nr) + " · " + f + " von " + A.length + " erledigt" : "");
+    if (m === n) { alle.appendChild(el("button", { type: "button", class: "std-z aktiv std-jetzt", onclick: () => { const d = $("#diese"); if (d) d.scrollIntoView({ behavior: "smooth", block: "start" }); } },
+      stdMarke(m), el("span", { class: "std-tt" }, el("span", { class: "std-t" }, s.titel), info), el("span", { class: "std-hier" }, "heute"))); return; }
+    alle.appendChild(el("details", { class: "auf std-z" },
+      el("summary", {}, stdMarke(m), el("span", { class: "std-tt" }, el("span", { class: "std-t" }, s.titel), info)),
       el("div", { class: "inh" }, stdAnleitung(m, true),
-        el("button", { type: "button", class: "btn klein leise", onclick: () => go("blatt", "std" + m) }, "Stunde " + m + " im Arbeitsblatt öffnen")));
-    alle.appendChild(d);
+        el("button", { type: "button", class: "btn klein leise", onclick: () => go("blatt", "std" + m) }, "Stunde " + m + " im Arbeitsblatt öffnen"))));
   });
-  const z = E.fahrplan.find(r => r.wann === "Für Schnelle"), da = E.fahrplan.find(r => r.wann === "Danach");
   alle.appendChild(zusatzKarte());
-  if (SEITE.CHECK && SEITE.CHECK.pool.length) alle.appendChild(el("div", { class: "std-extra" }, el("span", { class: "mk zart", style: "--mc:var(--brand)" }, "Check"), el("span", {}, el("b", {}, "Am Ende der Einheit: "), el("a", { href: "#check", onclick: e => { e.preventDefault(); go("check"); } }, "Mitarbeits-Check"), " – nur mit Startcode von Prof. HOLZER (ca. 10 min).")));
+  alle.appendChild(el("div", { class: "std-extra" }, el("span", { class: "mk zart", style: "--mc:var(--brand)" }, "Check"), el("span", {}, el("b", {}, "Am Ende der Einheit: "), el("a", { href: "#check", onclick: e => { e.preventDefault(); go("check"); } }, "Mitarbeits-Check"), " – nur mit Startcode von Prof. HOLZER (ca. 10 min: 8 min Fragen, dann PDF).")));
   v.appendChild(alle);
   zeigeStand();
 }
@@ -1482,26 +1698,30 @@ function teilVon(n) {   // aus den Daten (ChatGPT Nr. 26): stunden[n].teil oder 
 
 /* ---------- ARBEITSBLATT ---------- */
 function renderBlatt() {
+  setTimeout(alleZuText, 0);
   const v = views.blatt; v.innerHTML = "";
+  // Sprungleiste (Stephan 14.12.2026): oben die Stunden, darunter die Aufgaben der Stunde, die du gerade ansiehst – jede antippbar
   const sprung = el("nav", { class: "sprung", "aria-label": "Springen zu" },
-    el("span", { class: "sp-l" }, "Stunde"),
-    STUNDEN.map(n => el("a", { href: "#blatt/std" + n, class: "sp-n" + (n === stunde ? " an" : ""), "aria-label": "Stunde " + n, onclick: e => { e.preventDefault(); go("blatt", "std" + n); } }, String(n))),
-    el("a", { href: "#blatt/zusatz", onclick: e => { e.preventDefault(); go("blatt", "zusatz"); } }, "Zusatz"),
-    el("a", { href: "#blatt/abgabe", class: "abg", onclick: e => { e.preventDefault(); go("blatt", "abgabe"); } }, "PDF"));
+    el("div", { class: "sp-r1" },
+      el("span", { class: "sp-l" }, "Stunde"),
+      STUNDEN.map(n => el("a", { href: "#blatt/std" + n, class: "sp-n" + (n === stunde ? " an" : ""), "data-std": String(n), "aria-label": "Stunde " + n, onclick: e => { e.preventDefault(); spSetze(n); go("blatt", "std" + n); } }, el("small", {}, "Std."), String(n))),
+      el("a", { href: "#blatt/zusatz", "data-std": "z", onclick: e => { e.preventDefault(); spSetze("z"); go("blatt", "zusatz"); } }, "Zusatz"),
+      el("a", { href: "#blatt/abgabe", class: "abg", onclick: e => { e.preventDefault(); go("blatt", "abgabe"); } }, "PDF")),
+    el("div", { class: "sp-r2", id: "sp-auf", "aria-label": "Aufgaben dieser Stunde" }));
   v.appendChild(sprung);
-  v.appendChild(el("div", { class: "alle-zu" }, el("span", {}, "Aufgaben:"), el("button", { type: "button", class: "btn klein leise", onclick: () => alleZu(true) }, "Alle einklappen"), el("button", { type: "button", class: "btn klein leise", onclick: () => alleZu(false) }, "Alle ausklappen")));
+  // ChatGPT-Designbericht Nr. 10: EIN Sammelknopf; die Beschriftung sagt, was der nächste Tipp macht
+  v.appendChild(el("div", { class: "alle-zu" }, el("span", {}, "Aufgaben:"), el("button", { type: "button", class: "btn klein leise", id: "alle-zu-b", onclick: () => { alleZu(!!$$("article.aufg:not(.zu)").length); alleZuText(); } }, "Alle einklappen")));
   // Erklärung, wie das Arbeitsblatt funktioniert: nur einmal, in »Mehr › So funktioniert's« (Stephan 28.11.)
   STUNDEN.forEach(n => {
     const st = E.stunden[n];
     const sec = el("section", { class: "std-block", id: "std" + n, "data-std": String(n), "aria-labelledby": "h-std" + n },
       el("header", { class: "std-kopf", role: "button", tabindex: "0", "aria-controls": "sr" + n, onclick: () => stdUm(n), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stdUm(n); } } },
-        el("div", { class: "std-kz" }, el("div", { class: "eyebrow" }, "Stunde " + n + " · " + st.buch), el("h2", { id: "h-std" + n }, st.titel),
+        stdMarke(n),
+        el("div", { class: "std-kz" }, el("div", { class: "eyebrow" }, "Stunde " + n + (st.buch ? " · " + st.buch : "")), el("h2", { id: "h-std" + n }, st.titel),
           el("p", { class: "std-zahl", id: "sz" + n })),
         el("span", { class: "a-pfeil", "aria-hidden": "true", html: "<svg viewBox='0 0 24 24' width='24' height='24'><path d='M6 9l6 6 6-6' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>" })));
     const rumpf = el("div", { class: "std-rumpf", id: "sr" + n });
-    if (st.start) rumpf.appendChild(el("div", { class: "darum" }, el("div", { class: "darum-t" }, el("span", { class: "darum-l" }, "Darum geht's heute"), el("h3", {}, st.start.frage), el("p", {}, st.start.text)),
-      el("button", { type: "button", class: "darum-b", "aria-label": "Bild groß", onclick: () => lupe(bildSrc(st.start.bild), st.start.frage) }, el("img", { src: bildSrc(st.start.bild), alt: "" }))));
-    rumpf.appendChild(el("p", { class: "ziel" }, st.ziel));
+    // »Darum geht's heute« und Ziel stehen auf »Heute« (Stephan 14.12.2026: im Arbeitsblatt nur die Aufgaben)
     sec.appendChild(rumpf);
     const so = el("details", { class: "auf solaeuft" }, el("summary", {}, "So läuft die Stunde"),
       el("div", { class: "inh" }, el("ol", { class: "ablauf" }, (ABLAUF[n] || []).map(([m, txt, tid]) => {
@@ -1526,12 +1746,34 @@ function renderBlatt() {
   zs.appendChild(zr); v.appendChild(zs); stdZu("z", stdIstZu("z"), true);
   const ze = zieleErreicht(); if (ze) { v.appendChild(ze); stdZu("ze", stdIstZu("ze"), true); }
   v.appendChild(abgabe());
+  spSetze(spAktiv || stunde || 1);
 }
+/* Aufgaben-Zeile der Sprungleiste: folgt der Stunde, die gerade im Bild ist */
+let spAktiv = 0;
+function spSetze(n) {
+  const box = document.getElementById("sp-auf"); if (!box) return;
+  spAktiv = n; const k = String(n);
+  $$(".sprung .sp-r1 a[data-std]").forEach(a => a.classList.toggle("sicht", a.dataset.std === k));
+  const liste = k === "z" ? ZUSATZ : aufgabenDer(+n);
+  box.innerHTML = "";
+  box.appendChild(el("span", { class: "sp-l" }, k === "z" ? "Zusatz:" : "Stunde " + n + ":"));
+  liste.forEach(t => { const d = isDone(t);
+    box.appendChild(el("a", { href: "#blatt/" + t.id, class: "sp-a" + (d ? " fertig" : ""), "aria-label": "Aufgabe " + t.nr + (d ? " – erledigt" : ""), onclick: e => { e.preventDefault(); go("blatt", t.id); } },
+      "Aufgabe " + t.nr, d ? el("span", { class: "sp-ok", html: ICON.haken }) : null)); });
+}
+function spFolgen() {   // beim Scrollen: welche Stunde ist gerade oben?
+  if (ansicht !== "blatt") return; const sp = $(".sprung"); if (!sp) return;
+  const grenze = sp.getBoundingClientRect().bottom + 30; let akt = null;
+  $$("#v-blatt .std-block[data-std]").forEach(b => { if (b.dataset.std === "ze") return; if (b.getBoundingClientRect().top <= grenze) akt = b.dataset.std; });
+  if (akt === null) akt = String(stunde || 1);
+  if (akt !== String(spAktiv)) spSetze(akt === "z" ? "z" : +akt);
+}
+window.addEventListener("scroll", () => { clearTimeout(spFolgen.t); spFolgen.t = setTimeout(spFolgen, 80); }, { passive: true });
 function balken([m, txt]) {
   const hw = /Ohne Handy/.test(txt);
   const text = txt.replace(/\s*Ohne Handy zuhören\./, "");
   const box = el("div", { class: "balken", "data-m": m || null, role: "note" }, el("span", { class: "bi", html: iconFor(m, txt) }),
-    el("div", {}, el("p", { html: md(text).replace(/^Jetzt (DEMO|SICHERUNG|SELBSTSTUDIUM|PARTNERCHECK)/, "Jetzt <b>$1</b>") }),
+    el("div", {}, el("p", { html: md(text).replace(/^Jetzt (DEMO|SICHERUNG|SELBSTSTUDIUM|PARTNERCHECK|PODCAST)/, "Jetzt <b>$1</b>") }),
       hw || /DEMO|SICHERUNG|Pingpong|PARTNERCHECK/.test(txt) ? el("span", { class: "handyweg", html: ICON.handyweg + "<span>Ohne Handy</span>" }) : null,
       /ABCD-Karte/.test(txt) ? el("button", { type: "button", class: "btn klein leise", onclick: abcdAuf }, "ABCD-Karte öffnen") : null,
       /Auflösung zeigen/.test(txt) ? el("button", { type: "button", class: "btn klein leise", onclick: () => go("blatt", "v0") }, "Zu Aufgabe 1") : null));
@@ -1541,7 +1783,7 @@ function balken([m, txt]) {
 const ZU_KEY = "k14k-zu";
 let ZU = {}; try { ZU = JSON.parse(lsGet(ZU_KEY) || "{}") || {}; } catch (e) { ZU = {}; }
 function zuAuf(card, zu, still) {
-  const id = card.id.replace(/^card_/, ""); card.classList.toggle("zu", zu);
+  const id = card.id.replace(/^card_/, ""); card.classList.toggle("zu", zu); if (!still) setTimeout(alleZuText, 0);
   const kopf = card.querySelector(".a-kopf"); if (kopf) kopf.setAttribute("aria-expanded", String(!zu));
   if (zu) ZU[id] = 1; else delete ZU[id];
   if (!still) lsSet(ZU_KEY, JSON.stringify(ZU));
@@ -1604,18 +1846,20 @@ function ssErkl(src) {
       el("li", {}, "Schreib dir Notizen ins Buch oder in die Mappe: Stichworte, kleine Skizze, offene Fragen."), el("li", {}, "Erst dann löst du die Aufgaben dazu. Fragen stellst du in der nächsten Stunde Prof. HOLZER.")));
 }
 function alleZu(zu) { $$("article.aufg").forEach(c => zuAuf(c, zu, true)); lsSet(ZU_KEY, JSON.stringify(ZU)); }
+function alleZuText() { const b = document.getElementById("alle-zu-b"); if (b) b.textContent = $$("article.aufg:not(.zu)").length ? "Alle einklappen" : "Alle ausklappen"; }
+document.addEventListener("click", e => { if (e.target.closest && e.target.closest("article.aufg")) setTimeout(alleZuText, 0); });
 function aufgabeBau(t, zusatz) {
   const a = S.a[t.id] || {}, r = S.chk[t.id] ? evalTask(t) : null;
   const card = el("article", { class: "aufg" + (zusatz ? " zus" : "") + (isDone(t) ? " fertig" : ""), id: "card_" + t.id, "aria-labelledby": "ti_" + t.id });
   const marke = t.marke || (t.frei ? null : "SELBSTSTUDIUM");
   card.appendChild(el("header", { class: "a-kopf" },
-    el("span", { class: "a-nr", "aria-hidden": "true" }, String(t.nr)),
+    el("span", { class: "a-nr", "aria-hidden": "true" }, el("small", {}, "Aufgabe"), String(t.nr)),
     el("div", { class: "a-tt" }, el("div", { class: "a-meta" }, kchip(t), mk(marke, true), t.zeit ? el("span", { class: "zeit" }, "ca. " + t.zeit + " min") : null, t.src ? el("span", { class: "quelle" }, t.src) : null),
       el("h3", { id: "ti_" + t.id }, el("span", { class: "sr" }, "Aufgabe " + t.nr + ": "), t.title.replace(/^VERSUCH K[\d.]+-V\d+: /, ""))),
     el("span", { class: "a-ok", "aria-label": isDone(t) ? "erledigt" : "offen", html: isDone(t) ? ICON.haken : "" })));
   card.appendChild(el("p", { class: "auftrag", html: md(t.q) }));
   if (marke === "SELBSTSTUDIUM" && t.id === ERSTE_SS) card.appendChild(ssErkl(t.src));
-  if (GESICHERT[t.nr]) card.appendChild(el("p", { class: "gesichert" }, el("span", { class: "mk zart", "data-m": "BESPRECHEN" }, "Sicherung"), el("span", {}, "Am Ende der Stunde sichern wir aus Aufgabe " + t.nr + " gemeinsam: ", el("b", {}, GESICHERT[t.nr]))));
+  if (GESICHERT[t.nr]) card.appendChild(el("p", { class: "gesichert" }, el("span", { class: "mk zart", "data-m": "BESPRECHEN" }, "Sicherung"), el("span", {}, "Am Ende der Stunde sichern wir gemeinsam: ", el("b", {}, GESICHERT[t.nr]))));
   if (t.bild) card.appendChild(el("figure", { class: "abb-f" }, bild(t.bild[0], t.bild[1]), t.bild[2] ? el("figcaption", {}, t.bild[2]) : null));
   if (t.link) card.appendChild(el("a", { class: "extern", href: t.link[1], target: "_blank", rel: "noopener" }, el("b", {}, t.link[0]), el("span", {}, lizenz(t.link[2]))));
   if (t.mehr && t.mehr.length) card.appendChild(el("details", { class: "mehr" }, el("summary", {}, "Zum Nachlesen (" + t.mehr.length + ")"),
@@ -1624,6 +1868,7 @@ function aufgabeBau(t, zusatz) {
   if (t.anleitung) card.appendChild(anleitung());
   if (t.hilfe) card.appendChild(hilfeBox(t.hilfe));
   (t.sim || []).forEach(s => card.appendChild(simBox(s, true)));
+  if (t.uebung) card.appendChild(uebungBox(t.uebung));
   const felder = el("div", { class: "felder" });
   t.fields.forEach(f => felder.appendChild(feld(t, f)));
   card.appendChild(felder);
@@ -1631,16 +1876,12 @@ function aufgabeBau(t, zusatz) {
   // Was glaubst du?
   if (t.frei) {
     card.appendChild(el("p", { class: "rm info" }, "Ohne Punkte. Deine Vermutung bleibt gespeichert. In Stunde " + (E.meta.stunde_aufloesung || E.meta.stunden) + " vergleichst du."));
-    const _sa = E.meta.stunde_aufloesung || E.meta.stunden;   // Auflösung erst ab dieser Stunde; danach ist die Vorhersage gesperrt (Prüfung 28.11.)
-    if (stunde < _sa && !S.chk["aufl_" + t.id]) { card.appendChild(el("p", { class: "leise-t" }, "Die Auflösung gibt es in Stunde " + _sa + ".")); return card; }
-    const auf = el("details", { class: "auf" }, el("summary", {}, "Auflösung zeigen (Stunde " + _sa + ")"), el("div", { class: "inh" }, (t.aufloesung || []).map(([fid, richtig, warum]) => {
+    const auf = el("details", { class: "auf" }, el("summary", {}, "Auflösung zeigen (Stunde " + (E.meta.stunde_aufloesung || E.meta.stunden) + ")"), el("div", { class: "inh" }, (t.aufloesung || []).map(([fid, richtig, warum]) => {
       const meins = a[fid]; const f = t.fields.find(x => x[0] === fid);
       return el("div", { class: "aufl" }, el("p", { class: "a-fl" }, f[1]),
         el("p", {}, "Du hast gedacht: ", el("b", {}, meins || "– noch nichts gewählt –"), meins ? (meins === richtig ? el("span", { class: "gut" }, " · stimmt") : el("span", { class: "schl" }, " · stimmt nicht ganz")) : null),
         el("p", {}, el("b", {}, "Richtig: " + richtig + ". "), warum));
     })));
-    auf.addEventListener("toggle", () => { if (auf.open && !S.chk["aufl_" + t.id]) { S.chk["aufl_" + t.id] = Date.now(); save(); $$("input", card).forEach(i => i.disabled = true); } });
-    if (S.chk["aufl_" + t.id]) card.appendChild(el("p", { class: "leise-t" }, "Deine Vorhersage ist jetzt gesperrt."));
     card.appendChild(auf);
     return card;
   }
@@ -1666,17 +1907,17 @@ function feld(t, f) {
     w.appendChild(el("div", { class: "flab", id: "l_" + t.id + "_" + fid, html: md(lab) + (opt ? ' <span class="frw">freiwillig</span>' : "") }));
     const g = el("div", { class: "wahl", role: "radiogroup", "aria-labelledby": "l_" + t.id + "_" + fid });
     liste.forEach((o, i) => {
-      const inp = el("input", { type: "radio", name: t.id + "_" + fid, value: o, checked: a[fid] === o, disabled: !!(t.frei && S.chk["aufl_" + t.id]) });
+      const inp = el("input", { type: "radio", name: t.id + "_" + fid, value: o, checked: a[fid] === o });
       inp.addEventListener("change", () => { A(t.id)[fid] = o; w.classList.remove("ok", "falsch"); const rm = $(".rm", w); if (rm) rm.remove(); save(); fertigMarke(t); });
       g.appendChild(el("label", {}, inp, el("span", {}, o)));
     });
     w.appendChild(g);
   } else {
     const c = (t.chk || {})[fid] || {};
-    const kurz = c.kurz || c.num !== undefined || fid === "grp";
+    const kurz = c.kurz || c.num !== undefined || c.calc !== undefined || fid === "grp";
     const id = "i_" + t.id + "_" + fid;
     w.appendChild(el("label", { for: id, html: md(lab) + (opt ? ' <span class="frw">freiwillig</span>' : "") }));
-    const inp = kurz ? el("input", { type: "text", id, autocomplete: "off", inputmode: c.num !== undefined || /^m\d|^m_/.test(fid) ? "decimal" : null, value: a[fid] || "" })
+    const inp = kurz ? el("input", { type: "text", id, autocomplete: "off", inputmode: "text", value: a[fid] || "" })
       : el("textarea", { id, rows: 3 }, a[fid] || "");
     if (c.man) inp.setAttribute("placeholder", kurz ? "" : "In ganzen Sätzen …");
     inp.addEventListener("input", () => { A(t.id)[fid] = inp.value; w.classList.remove("ok", "falsch"); save(); fertigMarke(t); });
@@ -1685,7 +1926,8 @@ function feld(t, f) {
   }
   return w;
 }
-function fertigMarke(t) { if (isDone(t) && !S.chk["fertig_" + t.id]) { S.chk["fertig_" + t.id] = Date.now(); save(); } const c = document.getElementById("card_" + t.id); if (!c) return; const d = isDone(t); c.classList.toggle("fertig", d); const o = $(".a-ok", c); o.innerHTML = d ? ICON.haken : ""; o.setAttribute("aria-label", d ? "erledigt" : "offen"); }
+function fertigMarke(t) { if (isDone(t) && !S.chk["fertig_" + t.id]) { S.chk["fertig_" + t.id] = Date.now(); save(); } const c = document.getElementById("card_" + t.id); if (!c) return; const d = isDone(t); c.classList.toggle("fertig", d); const o = $(".a-ok", c); o.innerHTML = d ? ICON.haken : ""; o.setAttribute("aria-label", d ? "erledigt" : "offen");
+  const sa = document.querySelector('.sp-a[href="#blatt/' + t.id + '"]'); if (sa && sa.classList.contains("fertig") !== d) spSetze(spAktiv); }
 /* ---------- Handschrift: Blatt per Hand, Foto machen (Stephan 18.11.2026) ---------- */
 ICON.stift = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg>';
 ICON.kamera = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
@@ -1793,7 +2035,7 @@ function theorieKarte(k, kid, ohneKopf, inTheorie) {
     el("div", { class: "tk-kopf" }, ohneKopf ? null : el("span", { class: "eyebrow" }, "Theorie-Karte"), el("b", {}, kk.titel)),
     kk.bild ? bild(kk.bild, kk.alt, "abb tk-bild") : null,
     el("ul", {}, (kk.satz || []).map(s => el("li", { html: md(s) }))),
-    kk.formeln && kk.formeln.length ? el("dl", { class: "formeln" }, kk.formeln.map(([f, b]) => el("div", {}, el("dt", {}, f), el("dd", {}, b)))) : null,
+    kk.formeln && kk.formeln.length ? el("dl", { class: "formeln" }, kk.formeln.map(([f, b]) => el("div", {}, el("dt", { html: f.indexOf(" = ") >= 0 || / [:/÷] /.test(f) ? formelHtml(esc(f)) : fIndex(esc(f)) }), el("dd", { html: md(b) })))) : null,
     el("p", { class: "tk-fuss" }, kk.buch ? el("span", {}, kk.buch) : null, kk.link && !inTheorie ? el("button", { type: "button", class: "lnk", onclick: () => { const r = intern(kk.link); if (r) go(r[0], r[1]); } }, "Mehr in der Theorie") : null));
 }
 function pruefen(t, card) {
@@ -1818,7 +2060,7 @@ function zeigeErgebnis(t, card, r, frisch) {
     } else if (p.note) w.appendChild(el("div", { class: "rm ok" }, p.note));
   });
   const st = document.getElementById("st_" + t.id); if (!st) return;
-  const auto = r.parts.filter(p => !p.man), ok = auto.filter(p => p.ok).length, leer = r.parts.filter(p => !p.filled && !(t.opt || []).includes(p.key)).length;
+  const auto = r.parts.filter(p => !p.man && !p.opt), ok = auto.filter(p => p.ok).length, leer = r.parts.filter(p => !p.filled && !(t.opt || []).includes(p.key)).length;
   const fails = S.tries[t.id] || 0;
   st.innerHTML = "";
   if (r.manOnly) st.appendChild(el("span", { class: "s-info" }, "Gespeichert. Prof. HOLZER bewertet."));
@@ -1867,6 +2109,46 @@ function anleitung() {
       el("p", {}, el("b", {}, "Aufräumen: "), (L.kurz && L.kurz.entsorgung) || L.entsorgung), el("p", { class: "rm info" }, L.abgabe)));
 }
 
+/* ---------- Übungsvariante »Neue Zahlen« (Skill bhak-inhalte-aufgaben 5, Claude 06.12.2026) ----------
+   Daten: t.uebung = {titel?, vars: {name: [von, bis, schritt]}, abl?: {name: "Formel"}, text: "… {name} …", felder: [[Beschriftung, "Formel", Einheit]]}.
+   Nichts wird gespeichert (nicht in S), zählt nicht für die Abgabe. */
+function uebungBox(u) {
+  const d = el("details", { class: "auf simauf uebung" }, el("summary", {}, el("span", { class: "aus-l" }, "Neue Zahlen"), u.titel || "Rechnen üben"));
+  const inh = el("div", { class: "inh" }); d.appendChild(inh);
+  const rechne = (form, v) => Function(...Object.keys(v), '"use strict";return (' + form + ");")(...Object.values(v));
+  const zahl = x => (Math.round(x * 100) / 100).toLocaleString("de-AT");
+  function neu() {
+    inh.textContent = ""; const v = {};
+    Object.entries(u.vars).forEach(([k, [a, b, st]]) => { const n = Math.round((b - a) / st); v[k] = +(a + st * Math.floor(Math.random() * (n + 1))).toFixed(6); });
+    Object.entries(u.abl || {}).forEach(([k, f]) => { v[k] = +rechne(f, v).toFixed(6); });
+    inh.appendChild(el("p", { html: md(u.text.replace(/\{(\w+)\}/g, (m, k) => zahl(v[k]))) }));
+    const zeilen = u.felder.map(([lab, form, einh]) => {
+      const soll = rechne(form, v), inp = el("input", { type: "text", inputmode: "text", autocomplete: "off", "aria-label": lab }), msg = el("span", { class: "ue-m", "aria-live": "polite" });
+      let fehl = 0;
+      const z = el("label", { class: "ue-z" }, el("span", {}, lab + (einh ? " in " + einh : "")), inp, msg);
+      z._pruef = () => {
+        // ChatGPT-Prüfung 06.12.2026 Nr. 11: ganze Eingabe prüfen – nur Zahl, oder Zahl mit der verlangten Einheit
+        const roh = String(inp.value).replace(/[\s\u00a0]/g, ""), mm = roh.match(/^(-?[\d.,]+)([^\d.,-]*)$/);
+        let zs = mm ? mm[1] : "", eu = mm ? mm[2] : "";
+        zs = /^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(zs) ? zs.replace(/\./g, "").replace(",", ".") : zs.replace(",", ".");
+        const x = /^-?\d+(\.\d+)?$/.test(zs) ? Number(zs) : NaN;
+        const einhOk = !eu || (einh && normU(eu) === normU(einh));
+        const ok = isFinite(x) && einhOk && Math.abs(x - soll) <= Math.max(Math.abs(soll) * 0.02, 0.01);
+        if (!ok) fehl++;
+        msg.textContent = ok ? "✓ richtig" : (!isFinite(x) ? "✗ Bitte nur eine Zahl eintippen" : !einhOk ? "✗ Einheit passt nicht – gefragt ist " + einh : (fehl >= 2 ? "✗ Lösung: " + zahl(soll) + (einh ? " " + einh : "") : "✗ noch nicht – rechne noch einmal"));
+        msg.className = "ue-m " + (ok ? "ue-ok" : "ue-f");
+      };
+      return z;
+    });
+    zeilen.forEach(z => inh.appendChild(z));
+    inh.appendChild(el("div", { class: "ue-kn" }, el("button", { type: "button", class: "btn klein", onclick: () => zeilen.forEach(z => z._pruef()) }, "Prüfen"),
+      el("button", { type: "button", class: "btn klein leise", onclick: neu }, "Andere Zahlen")));
+    inh.appendChild(el("p", { class: "leise-t" }, "Nur zum Üben: wird nicht gespeichert und zählt nicht für die Abgabe."));
+  }
+  d.addEventListener("toggle", () => { if (d.open && !inh._ok) { inh._ok = true; neu(); } });
+  return d;
+}
+
 /* ---------- Simulationen (Quelle sims.py, unverändert) ---------- */
 function simBox(name, inAufgabe) {
   const d = el("details", { class: "auf simauf" }, el("summary", {}, el("span", { class: "aus-l" }, "Ausprobieren"), (E.sims.titel || {})[name] || name));
@@ -1878,7 +2160,7 @@ function simBox(name, inAufgabe) {
 
 /* ---------- ABGABE ---------- */
 function abgabe() {
-  const sec = el("section", { class: "std-block", id: "abgabe" }, el("header", { class: "std-kopf" }, el("div", { class: "eyebrow" }, "Am Ende jeder Stunde"), el("h2", {}, "PDF erstellen und abgeben")));
+  const sec = el("section", { class: "std-block", id: "abgabe" }, el("header", { class: "std-kopf" }, el("div", { class: "eyebrow" }, E.meta.stunden > 1 ? "Am Ende der Einheit · Stunde " + E.meta.stunden : "Am Ende der Stunde"), el("h2", {}, "PDF erstellen und abgeben")));
   const k = el("div", { class: "karte" });
   const n = el("input", { type: "text", id: "name", autocomplete: "name", value: S.name || "" }); n.addEventListener("input", () => { S.name = n.value; save(); });
   const kl = el("div", { class: "seg seg-kl", role: "group", "aria-label": "Klasse" }, E.meta.klassen.map(c => el("button", { type: "button", "aria-pressed": String(S.klasse === c), onclick: e => { S.klasse = c; save(); $$("button", kl).forEach(b => b.setAttribute("aria-pressed", String(b.textContent === c))); } }, c)));
@@ -1889,19 +2171,22 @@ function abgabe() {
   k.appendChild(el("button", { type: "button", class: "btn gross", id: "pdf-b", onclick: pdfErstellen, html: ICON.pdf + "<span>PDF erstellen</span>" }));
   k.appendChild(el("p", { id: "pdf-st", class: "rm info", "aria-live": "polite" }));
   const nach = el("div", { id: "pdf-nach", class: "pdf-nach", hidden: true },
-    el("button", { type: "button", class: "btn", id: "pdf-teilen", hidden: true, onclick: pdfTeilen }, "Teilen / Speichern"),
-    el("button", { type: "button", class: "btn leise", onclick: pdfOeffnen }, "PDF öffnen"));
+    el("button", { type: "button", class: "btn", id: "pdf-teilen", hidden: true, onclick: () => pdfTeilen("abgabe") }, "Abgabe-PDF teilen / speichern"),
+    el("button", { type: "button", class: "btn leise", id: "pdf-oeffnen", onclick: () => pdfOeffnen("abgabe") }, "Abgabe-PDF öffnen"));
   k.appendChild(nach);
   // 5a Meine Zusammenfassung: eigenes Lern-PDF (ohne Punkte), getrennt vom Abgabe-PDF
   k.appendChild(el("div", { class: "zf-box" },
-    el("button", { type: "button", class: "btn leise zf-b", id: "zf-b", onclick: zusammenfassungPdf, html: ICON.theorie + "<span><b>Meine Zusammenfassung</b><small>PDF zum Lernen – für Test, Mappe und Matura</small></span>" })));
+    el("button", { type: "button", class: "btn leise zf-b", id: "zf-b", onclick: zusammenfassungPdf, html: ICON.theorie + "<span><b>Meine Zusammenfassung</b><small>PDF zum Lernen – für Test, Mappe und Matura</small></span>" }),
+    el("div", { id: "zf-nach", class: "pdf-nach", hidden: true },
+      el("button", { type: "button", class: "btn klein", id: "zf-teilen", hidden: true, onclick: () => pdfTeilen("zf") }, "Zusammenfassung teilen"),
+      el("button", { type: "button", class: "btn klein leise", id: "zf-oeffnen", onclick: () => pdfOeffnen("zf") }, "Zusammenfassung öffnen"))));
   k.appendChild(el("div", { class: "pdf-ersatz" },
     el("button", { type: "button", class: "btn klein leise", onclick: antwortenKopieren }, "Antworten kopieren"),
     el("span", { class: "leise-t" }, " Geht LMS nicht? PDF per E-Mail an Prof. HOLZER schicken.")));
   k.appendChild(el("textarea", { id: "kopie-feld", class: "kopie-feld", hidden: true, rows: "6", readonly: true }));
   const lb = el("div", { class: "loes-alle-box" }); lb.appendChild(el("button", { type: "button", class: "btn klein", id: "loes-alle", hidden: !S.pdfDone, onclick: () => loesungenAlle(lb) }, "Musterlösungen ansehen (nach der PDF)"));
   k.appendChild(lb);
-  k.appendChild(el("p", { class: "leise-t" }, (E.meta.stunden > 1 ? "Stunde 1–" + (E.meta.stunden - 1) + ": Die PDF ist dein Zwischenstand und deine Sicherheitskopie. " : "") + "Stunde " + E.meta.stunden + ": Arbeitsblatt-PDF in LMS abgeben."));
+  k.appendChild(el("p", { class: "leise-t" }, "Abgeben musst du nur einmal: " + (E.meta.stunden > 1 ? "in Stunde " + E.meta.stunden + ", wenn alles fertig ist" : "am Ende der Stunde") + " – Arbeitsblatt-PDF in LMS."));
   sec.appendChild(k); return sec;
 }
 
@@ -1940,7 +2225,8 @@ function baueTheorie() {
   });
   const kurz = el("section", { class: "teil", id: "kurz", "data-kap": "Kurz & knapp" }, el("div", { class: "eyebrow" }, "Zum Lernen"), el("h2", {}, "Kurz & knapp"),
     el("h3", {}, "Das Wichtigste"), el("ol", { class: "wichtig" }, (TH.wichtigste || []).map(s => el("li", { html: md(s) }))),
-    el("h3", {}, "Das kannst du nachher"), el("ul", {}, (TH.lernziele || []).map(s => el("li", { html: md(s) }))),
+    // mit Kompetenzmodell stehen die Ziele schon in »Meine Ziele« (oben) – hier nicht noch einmal (Claude 05.12.2026, t55)
+    Array.isArray(E.ziele) && E.ziele.length ? null : el("h3", {}, "Das kannst du nachher"), Array.isArray(E.ziele) && E.ziele.length ? null : el("ul", {}, (TH.lernziele || []).map(s => el("li", { html: md(s) }))),
     el("h3", {}, "Fachbegriffe"), tabelle(TH.begriffe || []));
   v.appendChild(kurz);
   // aktuelles Kapitel beim Scrollen
@@ -1980,7 +2266,7 @@ function renderMehr() {
   v.appendChild(el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "ABCD-Karte"),
     el("p", {}, "Für »Weißt du noch?« und Vermutungen bei einer DEMO. Antippen – der Buchstabe füllt den ganzen Bildschirm. Nichts wird gespeichert."),
     el("button", { type: "button", class: "btn gross", onclick: abcdAuf }, "ABCD-Karte öffnen")));
-  if (SEITE.CHECK && SEITE.CHECK.pool.length) v.appendChild(el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "Mitarbeits-Check"),
+  v.appendChild(el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "Mitarbeits-Check"),
     el("p", {}, "Nur wenn Prof. HOLZER den Startcode ansagt. 10 kurze Fragen, danach PDF in LMS."),
     el("button", { type: "button", class: "btn leise", onclick: () => go("check") }, "Mitarbeits-Check öffnen")));
   const gross = document.documentElement.dataset.gross === "1";
@@ -1990,13 +2276,13 @@ function renderMehr() {
   v.appendChild(el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "Deine Antworten"), el("p", { id: "stand-mehr", class: "leise-t" }),
     el("div", { id: "resetwrap" })));
   v.appendChild(el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "So funktioniert's"),
-    el("ol", { class: "fl" }, ["Oben auf »Heute« tippst du die Stunde an, die Prof. HOLZER ansagt.", "Unter »Heute« steht kurz, was du liest und welche Aufgaben dran sind. Was gerade dran ist, sagt Prof. HOLZER an – wenn wir gemeinsam besprechen: Handy weg.",
-      "Bei jeder Aufgabe gibt es drei Tipps. Tipps kosten nichts.", "Am Ende jeder Stunde: PDF erstellen. Die PDF ist auch deine Sicherheitskopie.", "Die Theorie ist zum Nachschlagen. Über »Kapitel« springst du direkt hin."].map(s => el("li", {}, s)))));
+    el("ol", { class: "fl" }, ["Oben auf »Heute« tippst du die Stunde an, die Prof. HOLZER ansagt.", "Unter »Heute« steht kurz, was du liest und welche Aufgaben dran sind. Was gerade dran ist, sagt Prof. HOLZER an – wenn wir gemeinsam besprechen: Ohne Handy.",
+      "Bei jeder Aufgabe gibt es drei Tipps. Tipps kosten nichts.", "Am Ende der Einheit: PDF erstellen und in LMS abgeben – nur einmal.", "Die Theorie ist zum Nachschlagen. Über »Kapitel« springst du direkt hin."].map(s => el("li", {}, s)))));
   zeigeStand();
 }
 function zeigeStand() {
-  const txt = !storageOk ? "Achtung: Dieser Browser speichert nicht. Erstelle am Ende jeder Stunde die PDF." :
-    "Gespeichert" + (gespeichertUm ? " um " + gespeichertUm.toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" }) : "") + " auf diesem Handy · " + (S.pdfDone ? "PDF ist aktuell." : "noch keine aktuelle PDF.");
+  const txt = !storageOk ? "Achtung: Dieser Browser speichert nicht. Nimm Chrome. Sonst vor dem Schließen die PDF erstellen – als Sicherung, nicht abgeben." :
+    "Gespeichert" + (gespeichertUm ? " um " + gespeichertUm.toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" }) : "") + " auf diesem Handy · " + pdfZustand()[1];
   ["#stand-heute", "#stand-mehr"].forEach(s => { const e = $(s); if (e) e.textContent = txt; });
   if (document.getElementById("fp-knopf")) fpKnopf();
   stdZahlen();
@@ -2034,7 +2320,8 @@ function lupeZu() { $("#lupe").hidden = true; }
 
 /* ---------- PDF ---------- */
 /* ---------- Abgabe-PDF nach den PDF-Regeln (Neuordnung 27.11.2026) ---------- */
-let letztePdf = null, letzteDatei = "";
+// ChatGPT-Designbericht Nr. 2: Abgabe-PDF und Zusammenfassung getrennt merken, damit »PDF öffnen« und »Teilen« im Abgabebereich immer die Abgabe nehmen
+const PDFS = { abgabe: null, zf: null };
 // Gruppennummer aus dem Versuchsprotokoll (»Gruppe Nr. · mit …«), nur die erste Zahl 1–12
 function gruppeNr() {
   for (const t of T) { const f = (t.fields || []).find(x => x[0] === "grp"); if (f) { const v = ((S.a[t.id] || {})[f[0]] || "") + ""; const m = v.match(/\b(1[0-2]|[1-9])\b/); if (m) return m[1]; } }
@@ -2044,6 +2331,7 @@ function richtigText(t, key) {
   const c = (t.chk || {})[key] || {}; if (c.man) return null;
   if (c.sel !== undefined) return c.sel;
   if (c.num !== undefined) return c.num + (c.unit ? " " + c.unit : "");
+  if (c.calc !== undefined) return "mit deinen Werten: " + c.calc.replace(/\*/g, " · ").replace(/\//g, " : ") + (c.unit ? " (in " + c.unit + ")" : "");
   if (c.kw) return "enthält: " + c.kw.map(k => k[0]).join(", ");
   return null;
 }
@@ -2060,7 +2348,7 @@ function aufgabenStatus(t) {
 }
 function punkteVon(t) {   // [richtig, möglich] nur automatisch prüfbare Teile
   const r = evalTask(t); if (!r || t.frei) return [0, 0];
-  const au = r.parts.filter(p => !p.man); const null0 = S.solTask[t.id] || geaendertNachEinsicht(t);
+  const au = r.parts.filter(p => !p.man && !p.opt); const null0 = S.solTask[t.id] || geaendertNachEinsicht(t);
   return [null0 ? 0 : au.filter(p => p.ok).length, au.length];
 }
 function pdfErstellen() {
@@ -2068,6 +2356,7 @@ function pdfErstellen() {
   if (!S.name.trim()) { st.textContent = "Bitte zuerst deinen Namen eintragen."; $("#name").focus(); return; }
   if (!S.klasse && E.meta.klassen.length) { st.textContent = "Bitte zuerst deine Klasse antippen – sie steht in der PDF und im Dateinamen, damit Prof. HOLZER sie in LMS richtig zuordnet."; const kb = $(".seg-kl button"); if (kb) { kb.scrollIntoView({ block: "center" }); kb.focus(); } return; }
   if (!window.jspdf) { st.textContent = "PDF-Baustein fehlt."; return; }
+  // Stephan 14.12.2026: kein Zwischenstand mehr – es gibt nur EINE PDF, die am Ende der Einheit abgegeben wird
   const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: "mm", format: "a4" });
   try { doc.addFileToVFS("C-R.ttf", FONT_R); doc.addFont("C-R.ttf", "C", "normal"); doc.addFileToVFS("C-B.ttf", FONT_B); doc.addFont("C-B.ttf", "C", "bold"); doc.setFont("C", "normal"); } catch (e) {}
   const W = 210, L = 16, R = W - 16, B = 280; let y = 16;
@@ -2081,39 +2370,53 @@ function pdfErstellen() {
   const strich = (x, yy) => { doc.setDrawColor(...GRAU); doc.setLineWidth(.5); doc.line(x, yy - 1.5, x + 3, yy - 1.5); doc.setLineWidth(.2); };
   // Kopf
   doc.setFillColor(...fachRgb()); doc.rect(0, 0, W, 26, "F"); doc.setTextColor(255, 255, 255); doc.setFont("C", "bold"); doc.setFontSize(15);
-  const STD_MAX = STUNDEN.length ? Math.max(...STUNDEN) : 0, zwischen = stunde > 0 && stunde < STD_MAX;   // Stephan 28.11.: Zwischenstand ohne Note
+  const zwischen = false;   // Stephan 14.12.2026: Zwischenstand-PDF gestrichen (Kadetten glaubten, sie müssten sie abgeben)
   doc.text("Arbeitsblatt · " + E.meta.kurztitel + (zwischen ? " · Zwischenstand nach Stunde " + stunde : ""), L, 11); doc.setFont("C", "normal"); doc.setFontSize(10.5); doc.text(E.meta.eyebrow, L, 18);
   try { const lg = document.querySelector("img.logo"); if (lg && lg.src.indexOf("data:image/png") === 0) doc.addImage(lg.src, "PNG", R - 10.5, 4, 10.5, 12.4); } catch (e) {}
   const jetzt = new Date(); doc.text("Abgabe: " + jetzt.toLocaleDateString("de-AT") + " " + jetzt.toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" }), R - 13, 18, { align: "right" });
   y = 34; txt(S.name + (S.klasse ? " · Klasse " + S.klasse : "") + (gruppeNr() ? " · Gruppe " + gruppeNr() : ""), 14, "bold");
   // Zahlen
-  let pr = 0, pm = 0; PFLICHT.filter(t => !zwischen || !t.h || t.h <= stunde).forEach(t => { const [a, b] = punkteVon(t); pr += a; pm += b; });   // Zwischenstand: nur die Aufgaben bis zu dieser Stunde
+  // ChatGPT-Designbericht Nr. 1: beim Zwischenstand zählen Punkte, Listen und Tabelle nur die Pflichtaufgaben bis zur gewählten Stunde
+  const PF = zwischen ? PFLICHT.filter(t => !t.h || t.h <= stunde) : PFLICHT, VOR = zwischen ? PFLICHT.filter(t => t.h > stunde && angefangen(t)) : [];
+  let pr = 0, pm = 0; PF.forEach(t => { const [a, b] = punkteVon(t); pr += a; pm += b; });
   const q = pr / Math.max(1, pm), prozent = (Math.round(q * 1000) / 10).toLocaleString("de-AT", { minimumFractionDigits: 1 });
   const nr = ls => ls.map(t => t.nr).join(", ");
-  const erst = PFLICHT.filter(t => { const r = evalTask(t); return r && !r.manOnly && r.ok && S.chk[t.id] && !(S.tries[t.id] || 0) && !S.solTask[t.id]; });
-  const loesA = PFLICHT.filter(t => S.solTask[t.id]);
-  const nichtGep = PFLICHT.filter(t => { const r = evalTask(t); return r && !r.manOnly && angefangen(t) && !S.chk[t.id] && !t.frei; });
-  const nichtBearb = PFLICHT.filter(t => !angefangen(t) && !t.frei);
-  const offenMan = PFLICHT.filter(t => { const r = evalTask(t); return r && r.man && angefangen(t); });
-  const HT = PFLICHT.filter(t => t.hand && t.hand.pflicht), htOk = HT.filter(t => fotosVon(t.id).length).length;
-  const spt = PFLICHT.filter(spaeter), fertig = PFLICHT.filter(isDone).length;
-  // LMS-Kasten
-  y += 2; doc.setDrawColor(29, 90, 78); doc.setLineWidth(.6); doc.setFillColor(226, 238, 234);
-  const hinw = "Automatische Vorbewertung aus den geprüften Teilen" + (offenMan.length ? " · offene Antworten (Aufgabe " + nr(offenMan) + ") bewertet Prof. HOLZER, nicht in den Punkten" : "") + ".";
-  const hk = 15 + zeilen(hinw, 9.5, R - L - 8) * 4.3;
-  const boxOben = y; doc.roundedRect(L, y, R - L, hk, 2, 2, "FD"); doc.setLineWidth(.2); y += 7;
-  txt(zwischen ? "Zwischenstand nach Stunde " + stunde + ": " + pr + " von " + pm + " Punkten " + (stunde === 1 ? "aus Stunde 1" : "aus Stunde 1–" + stunde) + " · Note erst am Ende" : "Für LMS: " + pr + " von " + pm + " Punkten (" + prozent + " %) · Notenvorschlag " + note(q), 13, "bold", [18, 59, 51], L + 4);
-  txt(hinw, 9.5, "normal", GRAU, L + 4, R - L - 8); y = boxOben + hk + 7;
-  // Überblick
-  txt("Pflichtaufgaben erledigt: " + fertig + " von " + PFLICHT.length, 11, "bold");
-  if (erst.length) txt("Gleich beim 1. Versuch richtig: Aufgabe " + nr(erst), 10.5);
-  if (loesA.length) txt("Lösung angesehen bei: Aufgabe " + nr(loesA) + " (0 Punkte)", 10.5, "bold", ROT);
-  if (nichtGep.length) txt("Nicht geprüft: Aufgabe " + nr(nichtGep), 10.5, "bold", ROT);
-  if (nichtBearb.length) txt("Nicht bearbeitet: Aufgabe " + nr(nichtBearb), 10.5, "bold", ROT);
-  if (HT.length) txt("Handschrift (Fotos vom Blatt): " + htOk + " von " + HT.length + " angehängt · Prof. HOLZER bewertet", 10.5, htOk < HT.length ? "bold" : "normal", htOk < HT.length ? ORANGE : null);
-  if (spt.length) txt("Später erledigt (nicht am Tag der Stunde): Aufgabe " + nr(spt), 10.5, "bold", ORANGE);
-  if (S.solSeen) txt("PDF nach Lösungseinsicht erstellt (" + new Date(S.solSeen).toLocaleDateString("de-AT") + ") – geänderte Aufgaben zählen 0 Punkte.", 10.5, "bold", ROT);
-  const zp = zieleFuerPdf(); if (zp.length) { y += 2; txt("Ziele erreicht? (Selbsteinschätzung, keine Punkte)", 11, "bold"); zp.forEach(z => txt(z, 10)); }
+  const erst = PF.filter(t => { const r = evalTask(t); return r && !r.manOnly && r.ok && S.chk[t.id] && !(S.tries[t.id] || 0) && !S.solTask[t.id]; });
+  const loesA = PF.filter(t => S.solTask[t.id]);
+  const nichtGep = PF.filter(t => { const r = evalTask(t); return r && !r.manOnly && angefangen(t) && !S.chk[t.id] && !t.frei; });
+  const nichtBearb = PF.filter(t => !angefangen(t) && !t.frei);
+  const offenMan = PF.filter(t => { const r = evalTask(t); return r && r.man && angefangen(t); });
+  const HT = PF.filter(t => t.hand && t.hand.pflicht), htOk = HT.filter(t => fotosVon(t.id).length).length;
+  const spt = PF.filter(spaeter), fertig = PF.filter(isDone).length;
+  // Ampel-Kasten (Stephan 29.11.2026): auf einen Blick, ob jemand negativ oder knapp ist
+  const AMP = pdfAmpel(q, pm, zwischen);
+  const hinw = "Automatische Vorbewertung aus den geprüften Teilen" + (offenMan.length ? " · offene Antworten bewertet Prof. HOLZER, nicht in den Punkten" : "") + ".";
+  const zl2 = zwischen ? pr + " von " + pm + " Punkten " + (stunde === 1 ? "aus Stunde 1" : "aus Stunde 1–" + stunde) + " · Note erst am Ende" : "Für LMS: " + pr + " von " + pm + " Punkten (" + prozent + " %) · Notenvorschlag " + note(q);
+  y += 1; const boxOben = y, hk = Math.max(30, 7 + zeilen(AMP.wort, 14.5, R - L - 35) * 6.6 + zeilen(zl2, 12, R - L - 35) * 5.4 + zeilen(hinw, 8.5, R - L - 35) * 3.9 + 2);
+  doc.setFillColor(...AMP.hell); doc.setDrawColor(...AMP.c); doc.setLineWidth(1.2); doc.roundedRect(L, y, R - L, hk, 2.5, 2.5, "FD"); doc.setLineWidth(.2);
+  doc.setFillColor(...AMP.c); doc.roundedRect(L + 3, y + 3, 24, 24, 2, 2, "F"); doc.setTextColor(255, 255, 255); doc.setFont("C", "bold");
+  if (AMP.gross.length <= 2) { doc.setFontSize(40); doc.text(AMP.gross, L + 15, y + 22.5, { align: "center" }); } else { doc.setFontSize(18); doc.text(AMP.gross, L + 15, y + 18, { align: "center" }); }
+  doc.setFontSize(7.5); doc.text(AMP.klein, L + 15, y + 25.6, { align: "center" });
+  const X2 = L + 32; y = boxOben + 9;
+  txt(AMP.wort, 14.5, "bold", AMP.c, X2, R - X2 - 3);
+  txt(zl2, 12, "bold", TINTE, X2, R - X2 - 3);
+  txt(hinw, 8.5, "normal", GRAU, X2, R - X2 - 3); y = boxOben + hk + 6;
+  // Bitte ansehen: nur, was Prof. HOLZER selbst anschauen muss
+  const ans = [];
+  if (offenMan.length) ans.push(["Offene Antworten bewerten: Aufgabe " + nr(offenMan), TINTE]);
+  if (HT.length) ans.push(["Handschrift (Fotos vom Blatt): " + htOk + " von " + HT.length + " angehängt · Prof. HOLZER bewertet", htOk < HT.length ? ORANGE : TINTE]);
+  if (loesA.length) ans.push(["Lösung angesehen bei: Aufgabe " + nr(loesA) + " (0 Punkte)", ROT]);
+  if (nichtBearb.length) ans.push(["Nicht bearbeitet: Aufgabe " + nr(nichtBearb), ROT]);
+  if (nichtGep.length) ans.push(["Nicht geprüft: Aufgabe " + nr(nichtGep), ROT]);
+  if (S.solSeen) ans.push(["PDF nach Lösungseinsicht erstellt (" + new Date(S.solSeen).toLocaleDateString("de-AT") + ") – geänderte Aufgaben zählen 0 Punkte.", ROT]);
+  if (spt.length) ans.push(["Später erledigt (nicht am Tag der Stunde): Aufgabe " + nr(spt), ORANGE]);
+  txt((ans.length ? "Bitte ansehen" : "Bitte ansehen: nichts – alles automatisch ausgewertet") + (zwischen ? " (bis Stunde " + stunde + ")" : ""), 11.5, "bold");
+  ans.forEach(([t2, f2]) => { platz(5); doc.setFillColor(...f2); doc.circle(L + 2, y - 1.3, 1, "F"); txt(t2, 10.5, f2 === TINTE ? "normal" : "bold", f2, L + 5, R - L - 5); });
+  y += 1.5;
+  txt("Pflichtaufgaben erledigt: " + fertig + " von " + PF.length + (zwischen ? " (bis Stunde " + stunde + ")" : ""), 9.5, "normal", GRAU);
+  if (VOR.length) txt("Schon vorgearbeitet, noch nicht gewertet (»später«): Aufgabe " + nr(VOR), 9.5, "normal", GRAU);
+  if (erst.length) txt("Gleich beim 1. Versuch richtig: Aufgabe " + nr(erst), 9.5, "normal", GRAU);
+  const zp = zieleFuerPdf(); if (zp.length) { y += 2; txt("Ziele erreicht? (Selbsteinschätzung, keine Punkte)", 10, "bold", GRAU); zp.forEach(z => txt(z, 9.5, "normal", GRAU)); }
   y += 3;
   // Zusatz orange
   const zb = ZUSATZ.filter(angefangen);
@@ -2127,19 +2430,20 @@ function pdfErstellen() {
   y += 3;
   // Tabelle
   const SP = [["Nr.", 10], ["Aufgabe", 60], ["richtig", 18], ["1. Versuch", 18], ["Fehlv.", 14], ["Tipp", 14], ["Lösung", 20], ["bearbeitet", 24]];
-  const zeile = (werte, kopf) => {
+  const zeile = (werte, kopf, rot) => {
     platz(7); let x = L; doc.setFont("C", kopf ? "bold" : "normal"); doc.setFontSize(9); doc.setTextColor(...TINTE);
+    if (rot) { doc.setFillColor(253, 232, 230); doc.rect(L, y - 4.2, R - L, 6, "F"); }
     if (kopf) { doc.setFillColor(240, 246, 243); doc.rect(L, y - 4.2, R - L, 6, "F"); }
-    werte.forEach((w, i) => { let s = String(w); const br = SP[i][1] - 2; if (doc.getTextWidth(s) > br) { while (s.length > 1 && doc.getTextWidth(s + "…") > br) s = s.slice(0, -1); s += "…"; } doc.text(s, x + 1, y); x += SP[i][1]; });
+    werte.forEach((w, i) => { let s = String(w); doc.setTextColor(...(rot && i === 2 ? ROT : TINTE)); doc.setFont("C", kopf || (rot && i === 2) ? "bold" : "normal"); const br = SP[i][1] - 2; if (doc.getTextWidth(s) > br) { while (s.length > 1 && doc.getTextWidth(s + "…") > br) s = s.slice(0, -1); s += "…"; } doc.text(s, x + 1, y); x += SP[i][1]; });
     doc.setDrawColor(211, 219, 208); doc.line(L, y + 1.8, R, y + 1.8); y += 6;
   };
   txt("Übersicht je Aufgabe", 11, "bold"); y += 1;
   zeile(SP.map(s => s[0]), true);
-  const alle = PFLICHT.concat(zb);
+  const alle = PF.concat(VOR, zb);
   alle.forEach(t => {
     const r = evalTask(t), [a, b] = punkteVon(t), n = S.tries[t.id] || 0, tip = S.chk["tipp_" + t.id] || 0, zt = S.chk["zeit_" + t.id];
-    zeile([(t.h ? "" : "Z ") + t.nr, t.title, !r || r.manOnly || t.frei ? "offen" : a + " / " + b, !r || r.manOnly || t.frei || !S.chk[t.id] ? "–" : (n === 0 && r.ok && !S.solTask[t.id] ? "ja" : "nein"),
-      !r || r.manOnly ? "–" : n, tip ? "Tipp " + Array.from({ length: tip }, (_, i) => i + 1).join(",") : "–", S.solTask[t.id] ? "angesehen" : "nein", zt ? datKurz(zt[0]) + (tagVon(zt[0]) !== tagVon(zt[1]) ? "–" + datKurz(zt[1]) : "") : "–"]);
+    zeile([(t.h ? "" : "Z ") + t.nr, t.title, VOR.indexOf(t) >= 0 ? "später" : !r || r.manOnly || t.frei ? "offen" : a + " / " + b, !r || r.manOnly || t.frei || !S.chk[t.id] ? "–" : (n === 0 && r.ok && !S.solTask[t.id] ? "ja" : "nein"),
+      !r || r.manOnly ? "–" : n, tip ? "Tipp " + Array.from({ length: tip }, (_, i) => i + 1).join(",") : "–", S.solTask[t.id] ? "angesehen" : "nein", zt ? datKurz(zt[0]) + (tagVon(zt[0]) !== tagVon(zt[1]) ? "–" + datKurz(zt[1]) : "") : "–"], false, t.h && VOR.indexOf(t) < 0 && b > 0 && !t.frei && r && !r.manOnly && a / b < .5);
   });
   y += 4;
   // Block je Aufgabe
@@ -2178,10 +2482,12 @@ function pdfErstellen() {
   }));
   const np = doc.getNumberOfPages(); for (let i = 1; i <= np; i++) { doc.setPage(i); doc.setFont("C", "normal"); doc.setFontSize(8.5); doc.setTextColor(...GRAU); doc.text("Seite " + i + " von " + np + " · " + S.name + " · Datum laut Handy-Uhr, nur ein Hinweis", W / 2, 291, { align: "center" }); }
   // Klasse vorne (Stephan, 27.11.2026: zwei Parallelklassen, Abgaben in Teams/LMS sofort zuordenbar), Gruppe, wenn eingetragen
-  letzteDatei = (S.klasse ? S.klasse + "-" : "") + "K" + (E.meta.kapitel || "1.5") + "-" + (E.meta.thema || "Saeuren") + (gruppeNr() ? "-Gruppe" + gruppeNr() : "") + "-" + ((S.name.trim().split(/\s+/).pop() || "Name").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9-]/g, "")) + ".pdf";
-  try { letztePdf = doc.output("blob"); } catch (e) { letztePdf = null; }
-  S.pdfDone = true; S.pdfSig = sig(); save();
-  pdfSichern(doc, letzteDatei, st, "PDF wurde erstellt: " + letzteDatei + ". Schau in deinen Downloads nach und lade sie in LMS hoch.");
+  const datei = (S.klasse ? S.klasse + "-" : "") + "K" + (E.meta.kapitel || "1.5") + "-" + (E.meta.thema || "Saeuren") + (gruppeNr() ? "-Gruppe" + gruppeNr() : "") + "-" + ((S.name.trim().split(/\s+/).pop() || "Name").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9-]/g, "")) + ".pdf";
+  let blob = null; try { blob = doc.output("blob"); } catch (e) {}
+  PDFS.abgabe = blob ? { blob, name: datei } : null;
+  // ChatGPT-Designbericht Nr. 8: erst als erledigt merken, wenn das Speichern ausgelöst bzw. bestätigt ist
+  const fertigMerken = () => { S.pdfDone = true; S.pdfSig = sig(); S.pdfStd = zwischen ? stunde : 0; save(); zeigeStand(); pdfErinnerung(); };
+  pdfSichern(doc, datei, st, (zwischen ? "Zwischenstand nach Stunde " + stunde + " erstellt: " + datei + ". Schau in deinen Downloads nach und lade ihn in LMS hoch – er ist deine Sicherheitskopie und zählt noch nicht als Note." : "Endabgabe erstellt: " + datei + ". Schau in deinen Downloads nach und lade sie in LMS hoch."), fertigMerken, blob);
   nachPdf();
 }
 /* ---------- Meine Zusammenfassung (Skill bhak-kadettenseite 5a, gebaut 28.11.2026) ----------
@@ -2191,8 +2497,78 @@ function fachRgb() {
   const m = /^#?([0-9a-f]{6})$/i.exec(h); if (!m) return [18, 59, 51];
   const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255];
 }
-const ohneMd = s => String(s || "").replace(/\*\*/g, "").replace(/<[^>]+>/g, "");
-function zusammenfassungPdf() {
+const ohneMd = s => String(s || "").replace(/\*\*/g, "").replace(/<[^>]+>/g, "").replace(/\s*≈\s*/g, " = ca. ");   // ≈ fehlt in der PDF-Schrift
+/* Theorie kurz in der Zusammenfassung (Stephan 11.12.2026, Startpaket v10): je Stunde die Theorie-Karten –
+   Titel, Grafik, Kernsätze, Formeln, »Im Buch S. …« (nur Trauner). Die Grafiken (SVG, in der Seite eingebettet) werden
+   einmal in Bilder für das PDF umgewandelt; klappt das auf einem Gerät nicht, steht ein Hinweis statt der Grafik. */
+const ZF_BILD = {};
+function svgStandbild(src, t) {   // animierte SVG (»Geschichte« mit keyTimes) im Zustand kurz vor dem Neustart einfrieren
+  try {
+    const roh = decodeURIComponent(escape(atob(src.split(",")[1])));
+    if (!/<animate|<set\b/.test(roh)) return src;
+    const d = new DOMParser().parseFromString(roh, "image/svg+xml"), zahl = /-?\d*\.?\d+(?:e-?\d+)?/gi;
+    const wert = (a) => {
+      let v = (a.getAttribute("values") || "").split(";").map(x => x.trim()).filter(x => x !== "");
+      if (!v.length) v = [a.getAttribute("from"), a.getAttribute("to")].filter(x => x != null);
+      if (!v.length) return null; if (v.length === 1) return v[0];
+      const lin = (a.getAttribute("calcMode") || (a.localName === "animateMotion" ? "paced" : "linear")) !== "discrete";
+      let kt = (a.getAttribute("keyTimes") || "").split(";").map(Number).filter(x => !isNaN(x));
+      if (kt.length !== v.length) kt = v.map((_, i) => lin ? i / (v.length - 1) : i / v.length);
+      let i = 0; while (i < kt.length - 1 && kt[i + 1] <= t) i++;
+      if (!lin || i >= v.length - 1) return v[i];
+      const f = (t - kt[i]) / ((kt[i + 1] - kt[i]) || 1), A = v[i].match(zahl) || [], B = v[i + 1].match(zahl) || [];
+      if (A.length !== B.length || !A.length) return v[i];
+      let k = 0; return v[i].replace(zahl, () => { const x = +A[k] + (+B[k] - +A[k]) * f; k++; return String(Math.round(x * 1000) / 1000); });
+    };
+    [...d.querySelectorAll("animate,animateTransform,animateMotion,set")].forEach(a => {
+      const el = a.parentNode, at = a.getAttribute("attributeName"), w = a.localName === "set" ? a.getAttribute("to") : wert(a);
+      if (el && at && w != null && a.localName !== "animateMotion") {
+        if (a.localName === "animateTransform") { const tr = (a.getAttribute("type") || "translate") + "(" + w + ")"; el.setAttribute("transform", a.getAttribute("additive") === "sum" ? ((el.getAttribute("transform") || "") + " " + tr).trim() : tr); }
+        else { el.setAttribute(at, w); if (el.style) el.style.removeProperty(at); }
+      }
+      a.remove();
+    });
+    return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(d))));
+  } catch (e) { return src; }
+}
+function zfBild(pfad) {
+  if (pfad in ZF_BILD) return Promise.resolve(ZF_BILD[pfad]);
+  const src = /^data:image\/svg/.test(bildSrc(pfad)) ? svgStandbild(bildSrc(pfad), 0.94) : bildSrc(pfad);
+  if (!/^data:image\//.test(src)) return Promise.resolve(ZF_BILD[pfad] = null);
+  return new Promise(ok => {
+    const im = new Image(), fertig = v => { ZF_BILD[pfad] = v; ok(v); };
+    const t = setTimeout(() => fertig(null), 4000);
+    im.onload = () => {
+      clearTimeout(t);
+      try {
+        const w0 = im.naturalWidth || 800, h0 = im.naturalHeight || 500, f = 1000 / w0;
+        const c = document.createElement("canvas"); c.width = 1000; c.height = Math.max(1, Math.round(h0 * f));
+        const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        fertig({ src: c.toDataURL("image/jpeg", 0.88), w: c.width, h: c.height });
+      } catch (e) { fertig(null); }
+    };
+    im.onerror = () => { clearTimeout(t); fertig(null); };
+    im.src = src;
+  });
+}
+function zfKarten() {   // [[Stunde, Teil-Titel, [Karte …]], …] in der Reihenfolge der Theorie
+  const K = Object.values(E.theorie.karten || {}), out = [];
+  (E.theorie.parts || []).forEach(p => {
+    const ks = K.filter(k => k.teil === p[0]); if (!ks.length) return;
+    const m = /Stunde\s+(\d+)/.exec(p[1] || ""); out.push([m ? m[1] : "", p[2] || "", ks]);
+  });
+  return out;
+}
+const buchNur = b => String(b || "").replace(/\s*·\s*$/, "").trim();
+async function zusammenfassungPdf() {
+  const st = $("#pdf-st");
+  if (S.name.trim() && (S.klasse || !E.meta.klassen.length) && window.jspdf) {
+    st.textContent = "Zusammenfassung wird erstellt …";
+    for (const [, , ks] of zfKarten()) for (const k of ks) if (k.bild) await zfBild(k.bild);
+  }
+  zusammenfassungBauen();
+}
+function zusammenfassungBauen() {
   const st = $("#pdf-st");
   if (!S.name.trim()) { st.textContent = "Bitte zuerst deinen Namen eintragen."; $("#name").focus(); return; }
   if (!S.klasse && E.meta.klassen.length) { st.textContent = "Bitte zuerst deine Klasse antippen – sie steht in der PDF und im Dateinamen, damit Prof. HOLZER sie in LMS richtig zuordnet."; const kb = $(".seg-kl button"); if (kb) { kb.scrollIntoView({ block: "center" }); kb.focus(); } return; }
@@ -2215,6 +2591,50 @@ function zusammenfassungPdf() {
   else if ((E.theorie.lernziele || []).length) { ueber("Das kann ich nachher"); E.theorie.lernziele.forEach(z => { platz(6); doc.setDrawColor(...GRAU); doc.rect(L + 2, y - 3.2, 3.4, 3.4); txt(z, 10.5, "normal", null, L + 8, R - L - 8); y += .6; }); }
   // Das Wichtigste
   if ((E.theorie.wichtigste || []).length) { ueber("Das Wichtigste"); E.theorie.wichtigste.forEach((w, i) => { txt((i + 1) + ".", 10.5, "bold", FARBE, L + 2); y -= 4.7; txt(w, 10.5, "normal", null, L + 8, R - L - 8); y += .8; }); }
+  // Die Theorie kurz: je Stunde die Theorie-Karten mit Grafik und Buchseite
+  const zfMass = k => {
+    // Grafik groß (Stephan 11.12.2026): breite Grafiken unter dem Text über fast die ganze Breite, hohe rechts daneben
+    const b = k.bild ? ZF_BILD[k.bild] : null, r = b ? b.w / b.h : 1, unten = !!b && r >= 1.25;
+    const bh = !b ? 0 : unten ? Math.min(95, Math.min(R - L - 10, 160) / r) : Math.min(112, 84 / r), bwr = bh * r;
+    const tb = R - L - (b && !unten ? bwr + 7 : 0) - 2;
+    const saetze = (k.satz || []).map(ohneMd), fo = (k.formeln || []).filter(f => f && f[0]);
+    doc.setFont("C", "normal"); doc.setFontSize(10.5);
+    let th = saetze.reduce((a, x) => a + doc.splitTextToSize("• " + x, tb - 1).length * 4.75 + 1.2, 0);
+    fo.forEach(f => { doc.setFont("C", "bold"); doc.setFontSize(10.5); const fw = doc.getTextWidth(ohneMd(f[0])); doc.setFont("C", "normal"); doc.setFontSize(9.5);
+      th += Math.max(1, f[1] ? doc.splitTextToSize("– " + ohneMd(f[1]), Math.max(25, tb - fw - 8)).length : 1) * 4.4 + .8; });
+    return { b, r, unten, bh, bwr, tb, saetze, fo, th, hoehe: 10 + (unten ? th + bh + 5 : Math.max(th, bh)) + (k.bild && !b ? 5 : 0) };
+  };
+  const TK = zfKarten();
+  if (TK.length) {
+    platz(28 + zfMass(TK[0][2][0]).hoehe);   // Überschrift nie allein unten: mit der ersten Karte zusammen
+    ueber("Die Theorie kurz – mit Grafiken");
+    txt("Das Wichtigste aus jedem Theorie-Teil. Ausführlich steht alles im Schulbuch auf der angegebenen Seite.", 9.5, "normal", GRAU);
+    let altStd = null;
+    TK.forEach(([n, titel, ks]) => {
+      ks.forEach((k, ki) => {
+        const neuStd = ki === 0 && n && n !== altStd;
+        const { b, r, unten, bh, bwr, tb, saetze, fo, th } = zfMass(k);
+        const buch = buchNur(k.buch);
+        platz(10 + (unten ? th + bh + 5 : Math.max(th, bh)) + (k.bild && !b ? 5 : 0) + (neuStd ? 8 : 0));
+        if (neuStd) { y += 2; txt("Stunde " + n, 10, "bold", GRAU); altStd = n; }
+        y += 2.5; const yk = y;
+        doc.setDrawColor(...FARBE); doc.setLineWidth(.4); doc.line(L, yk - 4.6, R, yk - 4.6); doc.setLineWidth(.2);
+        txt(k.titel, 12, "bold", FARBE, L, R - L - 48);
+        if (buch) { doc.setFont("C", "bold"); doc.setFontSize(10); doc.setTextColor(...BLAU); doc.text("Im " + buch, R, yk, { align: "right" }); }
+        y += 1; const y0 = y;
+        if (b && !unten) { try { doc.addImage(b.src, "JPEG", R - bwr, y0 - 2.5, bwr, bh); } catch (e) {} }
+        saetze.forEach(x => { txt("• " + x, 10.5, "normal", null, L + 1, tb - 1); y += 1.2; });
+        fo.forEach(f => { const f0 = ohneMd(f[0]); doc.setFont("C", "bold"); doc.setFontSize(10.5); doc.setTextColor(...TINTE); doc.text(f0, L + 3, y);
+          const fw = doc.getTextWidth(f0);
+          if (f[1]) { doc.setFont("C", "normal"); doc.setFontSize(9.5); doc.setTextColor(...GRAU); doc.splitTextToSize("– " + ohneMd(f[1]), Math.max(25, tb - fw - 8)).forEach((z, zi) => { doc.text(z, L + 5 + fw + (zi ? 2.5 : 0), y); y += 4.4; }); y += .8; }
+          else y += 5.2; });
+        if (k.bild && !b) txt("(Grafik: siehe Theorie im Arbeitsblatt)", 9, "normal", GRAU, L + 1, tb);
+        if (b && unten) { y += 1.5; try { doc.addImage(b.src, "JPEG", L + (R - L - bwr) / 2, y - 2.5, bwr, bh); } catch (e) {} y += bh + 1; }
+        else y = Math.max(y, y0 + bh - 1);
+        y += 3;
+      });
+    });
+  }
   // Fachbegriffe
   const BG = (E.theorie.begriffe || []).slice(1);
   if (BG.length) { ueber("Fachbegriffe"); BG.forEach(([b, d]) => { platz(10); const y0 = y; txt(b, 10.5, "bold", null, L + 2, 40); const y1 = y; y = y0; txt(d, 10, "normal", null, L + 46, R - L - 46); y = Math.max(y, y1) + 1; doc.setDrawColor(220, 226, 222); doc.line(L, y - 2.2, R, y - 2.2); }); }
@@ -2250,32 +2670,37 @@ function zusammenfassungPdf() {
     y += bh * fk + 6;
   });
   const np = doc.getNumberOfPages(); for (let i = 1; i <= np; i++) { doc.setPage(i); doc.setFont("C", "normal"); doc.setFontSize(8.5); doc.setTextColor(...GRAU); doc.text("Seite " + i + " von " + np + " · " + S.name + " · Meine Zusammenfassung – keine Bewertung", W / 2, 291, { align: "center" }); }
-  letzteDatei = (S.klasse ? S.klasse + "-" : "") + "K" + E.meta.kapitel + "-" + (E.meta.thema || "Einheit") + "-Zusammenfassung-" + ((S.name.trim().split(/\s+/).pop() || "Name").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9-]/g, "")) + ".pdf";
-  try { letztePdf = doc.output("blob"); } catch (e) { letztePdf = null; }
+  const datei = (S.klasse ? S.klasse + "-" : "") + "K" + E.meta.kapitel + "-" + (E.meta.thema || "Einheit") + "-Zusammenfassung-" + ((S.name.trim().split(/\s+/).pop() || "Name").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9-]/g, "")) + ".pdf";
+  let blob = null; try { blob = doc.output("blob"); } catch (e) {}
+  PDFS.zf = blob ? { blob, name: datei } : null;
   S.chk.zfAm = Date.now(); save();
-  pdfSichern(doc, letzteDatei, st, "Zusammenfassung erstellt: " + letzteDatei + ". Schau in deinen Downloads nach – sie kommt in deine Mappe.");
-  nachPdf();
+  pdfSichern(doc, datei, st, "Zusammenfassung erstellt: " + datei + ". Schau in deinen Downloads nach – sie kommt in deine Mappe.", null, blob);
+  nachPdf("zf");
 }
 /* PDF speichern: im Claude-Link über die Freigabe »downloads« (Bestätigung am Handy), sonst (GitHub) normal (Claude, 28.11.2026) */
 let DL = null;
 if (window.claude && typeof window.claude.use === "function") window.claude.use("downloads").then(x => { DL = x || null; }, () => {});
-function pdfSichern(doc, name, st, ok) {
+function pdfSichern(doc, name, st, ok, fertig, blob) {
   if (DL) {
-    let blob; try { blob = doc.output("blob"); } catch (e) { blob = null; }
+    if (!blob) { try { blob = doc.output("blob"); } catch (e) { blob = null; } }
     st.textContent = "Bitte im Fenster bestätigen …";
-    DL.save({ filename: name, data: blob }).then(() => { st.textContent = ok; }, e => { const c = e && e.code; st.textContent = c === "declined" ? "Abgebrochen – noch einmal tippen." : "Speichern ging hier nicht (" + (c || "Fehler") + ") – nimm »Antworten kopieren«."; });
+    DL.save({ filename: name, data: blob }).then(() => { st.textContent = ok; if (fertig) fertig(); }, e => { const c = e && e.code; st.textContent = c === "declined" ? "Abgebrochen – noch einmal tippen." : "Speichern ging hier nicht (" + (c || "Fehler") + ") – nimm »Antworten kopieren«."; });
     return;
   }
-  try { doc.save(name); st.textContent = ok; } catch (e) { st.textContent = "Download hat nicht geklappt – nimm »PDF öffnen« oder »Teilen«."; }
+  try { doc.save(name); st.textContent = ok; if (fertig) fertig(); } catch (e) { st.textContent = "Download hat nicht geklappt – nimm »PDF öffnen« oder »Teilen«."; }
 }
-function nachPdf() {
-  const box = document.getElementById("pdf-nach"); if (!box) return; box.hidden = false;
-  const sh = document.getElementById("pdf-teilen");
-  if (sh) sh.hidden = !(letztePdf && navigator.canShare && (() => { try { return navigator.canShare({ files: [new File([letztePdf], letzteDatei, { type: "application/pdf" })] }); } catch (e) { return false; } })());
+function kannTeilen(p) { return !!(p && navigator.canShare && (() => { try { return navigator.canShare({ files: [new File([p.blob], p.name, { type: "application/pdf" })] }); } catch (e) { return false; } })()); }
+function nachPdf(art) {   // art: "abgabe" (Standard) oder "zf"
+  const box = document.getElementById(art === "zf" ? "zf-nach" : "pdf-nach"); if (!box) return; box.hidden = false;
+  const sh = document.getElementById(art === "zf" ? "zf-teilen" : "pdf-teilen"); if (sh) sh.hidden = !kannTeilen(PDFS[art === "zf" ? "zf" : "abgabe"]);
   const lb = document.getElementById("loes-alle"); if (lb) lb.hidden = !S.pdfDone;
 }
-async function pdfTeilen() { try { await navigator.share({ files: [new File([letztePdf], letzteDatei, { type: "application/pdf" })], title: letzteDatei }); } catch (e) {} }
-function pdfOeffnen() { if (!letztePdf) { $("#pdf-st").textContent = "Erst »PDF erstellen« tippen."; return; } try { const u = URL.createObjectURL(letztePdf); const w = window.open(u, "_blank"); if (!w) location.href = u; } catch (e) {} }
+async function pdfTeilen(art) { const p = PDFS[art === "zf" ? "zf" : "abgabe"]; if (!p) return; try { await navigator.share({ files: [new File([p.blob], p.name, { type: "application/pdf" })], title: p.name }); } catch (e) {} }
+function pdfOeffnen(art) {
+  const p = PDFS[art === "zf" ? "zf" : "abgabe"];
+  if (!p) { $("#pdf-st").textContent = art === "zf" ? "Erst »Meine Zusammenfassung« tippen." : "Erst »PDF erstellen« tippen."; return; }
+  try { const u = URL.createObjectURL(p.blob); const w = window.open(u, "_blank"); if (!w) location.href = u; } catch (e) {}
+}
 function antwortenText() {
   const z = ["Arbeitsblatt " + E.meta.kurztitel + " · " + (S.name || "") + (S.klasse ? " · " + S.klasse : ""), ""];
   PFLICHT.concat(ZUSATZ.filter(angefangen)).forEach(t => { z.push("Aufgabe " + t.nr + ": " + t.title); t.fields.forEach(f => { const w = (S.a[t.id] || {})[f[0]]; z.push("  " + String(f[1]).replace(/\*\*/g, "") + ": " + (filled(w) ? w : "(leer)")); }); if (t.hand) z.push("  Handschrift: " + fotosVon(t.id).length + " Foto(s) – nur in der PDF"); z.push(""); });
@@ -2295,10 +2720,15 @@ function loesungenAlle(box) {
   });
 }
 const APP_BROWSER = /Instagram|FBAN|FBAV|Snapchat|Teams\/|; wv\)|Line\/|TikTok|MicroMessenger/i.test(navigator.userAgent || "");
+// ChatGPT-Designbericht Nr. 7: ein Status für Heute, Mehr und Arbeitsblatt – mit Stunde und Inhalt (nur das Abgabe-PDF zählt, nicht die Zusammenfassung)
+function pdfZustand() {
+  if (!S.pdfDone) return ["gelb", "Noch keine Abgabe-PDF erstellt."];
+  if (S.pdfSig !== sig()) return ["gelb", "Seit der letzten Abgabe-PDF geändert – neue PDF erstellen."];
+  return ["gruen", "Abgabe-PDF passt zu deinen Antworten."];
+}
 function pdfErinnerung() {
   const p = document.getElementById("pdf-erinn"); if (!p) return;
-  const zustand = !S.pdfDone ? ["gelb", "Noch keine PDF erstellt."] : S.pdfSig !== sig() ? ["gelb", "Seit der letzten PDF geändert – neue PDF erstellen."] : ["gruen", "PDF passt zu deinen Antworten."];
-  p.className = "pdf-erinn " + zustand[0]; p.textContent = zustand[1];
+  const zustand = pdfZustand(); p.className = "pdf-erinn " + zustand[0]; p.textContent = zustand[1];
 }
 function bildMass(u) {   // [Breite, Höhe] aus JPEG/PNG-Daten lesen (jsPDF braucht das Seitenverhältnis)
   try {
@@ -2311,6 +2741,14 @@ function bildMass(u) {   // [Breite, Höhe] aus JPEG/PNG-Daten lesen (jsPDF brau
   return [4, 3];
 }
 function note(q) { return q >= .88 ? "1" : q >= .75 ? "2" : q >= .62 ? "3" : q >= .5 ? "4" : "5"; }
+// Ampel für die PDFs (Stephan 29.11.2026): grün = positiv · orange = Note 4, fast negativ · rot = negativ. Zwischenstand: gleiche Farben, aber keine Note.
+function pdfAmpel(q, pm, zwischen) {
+  const pc = Math.round(q * 100) + " %";
+  if (!pm) return { c: [85, 97, 90], hell: [240, 243, 241], gross: "–", klein: "", wort: "Noch keine automatisch geprüften Teile" };
+  const st = q >= .62 ? 0 : q >= .5 ? 1 : 2, C = [[45, 106, 46], [181, 71, 8], [180, 35, 24]][st], H = [[228, 242, 229], [255, 237, 213], [253, 226, 224]][st];
+  if (zwischen) return { c: C, hell: H, gross: pc, klein: "bisher", wort: ["Zwischenstand: auf Kurs", "Zwischenstand: KNAPP – bitte ansehen", "Zwischenstand: KRITISCH – unter 50 %"][st] };
+  return { c: C, hell: H, gross: note(q), klein: "Notenvorschlag", wort: ["Positiv – Notenvorschlag " + note(q), "KNAPP – fast negativ (Note 4)", "NEGATIV (Note 5)"][st] };
+}
 function sig() {   // ChatGPT-Prüfung 28.11., Nr. 3: Inhalt vergleichen (Antworten, Fotos, Name, Klasse), nicht nur die Länge
   const t = JSON.stringify([S.name, S.klasse, S.a]); let h1 = 0x811c9dc5, h2 = 0;
   for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = (h2 * 31 + c) >>> 0; }
@@ -2324,7 +2762,7 @@ function fpKnopf() {
   let b = document.getElementById("fp-knopf");
   if (!b) { b = el("button", { type: "button", id: "fp-knopf", class: "fp-knopf", "aria-haspopup": "dialog", "aria-controls": "fp-blatt", onclick: fpAuf }); document.body.appendChild(b); }
   const n = stunde || 1, nx = naechsteAufgabe(n);
-  b.innerHTML = ICON.fahrplan + "<span class='fp-kt'><b>Aufgaben</b><small>" + (nx ? "Als Nächstes: Aufgabe " + nx.nr : "Alles erledigt: PDF") + "</small></span>";
+  b.innerHTML = ICON.fahrplan + "<span class='fp-kt'><b>Aufgaben</b><small>" + (nx ? "Als Nächstes: Aufgabe " + nx.nr : "Alles erledigt: PDF") + "</small></span><span class='fp-badge' aria-hidden='true'>" + (nx ? nx.nr : "PDF") + "</span>";
   b.setAttribute("aria-label", "Aufgaben dieser Stunde öffnen. " + (nx ? "Als Nächstes: Aufgabe " + nx.nr : "Alles erledigt, jetzt PDF"));
   b.hidden = ansicht === "heute";
 }
@@ -2396,8 +2834,19 @@ function ckLies() { try { return JSON.parse(localStorage.getItem(CK.key) || "nul
 let C = null;
 function ckSichern() { try { localStorage.setItem(CK.key, JSON.stringify(C)); } catch (e) {} }
 function ckFaktor(f) { const d = 2 + Math.floor(Math.random() * 2), a = 2 + Math.floor(Math.random() * (8 - d)), b = a + d, ok = String(Math.pow(10, d)) + "-mal";
-  return { id: f.id, f: "pH " + a + " und pH " + b + ": Wievielmal so viele H₃O⁺-Ionen hat die Lösung mit pH " + a + "?", o: [ok, d + "-mal", (10 * d) + "-mal", String(Math.pow(10, d + 1)) + "-mal"], h: ckFnv(CK.salz + f.id + "|" + ok), buch: f.buch }; }
-function ckZiehen() { const fr = []; CK.pool.forEach(g => ckMisch(g.fragen).slice(0, g.n).forEach(f => { const q = f.typ === "faktor" ? ckFaktor(f) : { id: f.id, f: f.f, o: f.o.slice(), h: f.h, buch: f.buch }; q.o = ckMisch(q.o); fr.push(q); })); return ckMisch(fr); }
+  return { id: f.id, f: "Zwei gleich große Proben: pH " + a + " und pH " + b + ". Wievielmal so hoch ist die H₃O⁺-Konzentration in der Probe mit pH " + a + "?", o: [ok, d + "-mal", (10 * d) + "-mal", String(Math.pow(10, d + 1)) + "-mal"], h: ckFnv(CK.salz + f.id + "|" + ok), buch: f.buch, auf: f.auf || "" }; }
+// ChatGPT-Designbericht Nr. 4: genau EINE Rechenfrage je Check (fester Platz), die übrigen Plätze je Aufgabe wie bisher aus den Pflichtaufgaben
+// Rechenfrage Dioptrie (Claude 05.12.2026, K2.5 Optik): f = 1 / D, neue Zahlen bei jedem Start
+function ckDioptrie(f) { const P = [[2, 50], [4, 25], [5, 20], [2.5, 40], [8, 12.5], [10, 10]][Math.floor(Math.random() * 6)], s = Math.random() < 0.5 ? -1 : 1, D = s * P[0], cm = s * P[1];
+  const z = x => String(x).replace(".", ",").replace(/^-/, "−"), ok = z(cm) + " cm";
+  return { id: f.id, f: "Eine Brille hat " + (s > 0 ? "+" : "") + z(D) + " dpt. Wie groß ist die Brennweite der Gläser?", o: [ok, z(-cm) + " cm", z(cm * 10) + " cm", z(cm / 100) + " cm"], h: ckFnv(CK.salz + f.id + "|" + ok), buch: f.buch, auf: f.auf || "" }; }
+// Rechenfrage Lageenergie (Claude 05.12.2026, K2.2 Energie): E = m · 10 · h, neue Zahlen bei jedem Start
+function ckLage(f) { const m = 50 + 5 * Math.floor(Math.random() * 7), st = 1 + Math.floor(Math.random() * 3), h = 3 * st, e = m * 10 * h;
+  const z = x => x.toLocaleString("de-AT").replace(/\u00a0|\./g, " "), ok = z(e) + " J";
+  return { id: f.id, f: "Du (" + m + " kg) steigst " + st + (st > 1 ? " Stockwerke" : " Stockwerk") + " hinauf (je 3 m). Um wie viel nimmt deine Lageenergie zu? (g ≈ 10 m/s²)", o: [ok, z(m * h) + " J", z(e * 10) + " J", z(m * 10 * st) + " J"], h: ckFnv(CK.salz + f.id + "|" + ok), buch: f.buch, auf: f.auf || "" }; }
+const CK_RECH = { faktor: f => ckFaktor(f), dioptrie: f => ckDioptrie(f), lage: f => ckLage(f) };
+function ckZiehen() { const fr = [], rech = ckMisch(CK.pool.flatMap(g => g.fragen.filter(f => CK_RECH[f.typ])))[0];
+  CK.pool.forEach(g => (g.fragen.indexOf(rech) >= 0 ? [rech] : []).concat(ckMisch(g.fragen.filter(f => !CK_RECH[f.typ]))).slice(0, g.n).forEach(f => { const q = CK_RECH[f.typ] ? CK_RECH[f.typ](f) : { id: f.id, f: f.f, o: f.o.slice(), h: f.h, buch: f.buch, auf: f.auf || "" }; q.o = ckMisch(q.o); fr.push(q); })); return ckMisch(fr); }
 const ckZeit = ms => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 const ckUhr = t => new Date(t).toLocaleDateString("de-AT") + " " + new Date(t).toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" });
 let ckTimer = null;
@@ -2407,7 +2856,7 @@ function baueCheck() {
   v.appendChild(el("section", { class: "held" }, el("div", { class: "eyebrow hell" }, "Mitarbeit · kein Test"), el("h1", {}, "Mitarbeits-Check")));
   if (!C.fr) {
     const k = el("section", { class: "karte" });
-    k.append(el("ul", { class: "ck-regeln" }, el("li", {}, "10 Fragen aus dem Pflichtstoff, ca. 10 min."), el("li", {}, el("b", {}, "Nur ein Versuch zählt."), " Nach »Abgeben« kannst du nichts mehr ändern."), el("li", {}, "Keine Tipps, kein Prüfen. Danach PDF erstellen und in LMS abgeben.")));
+    k.append(el("ul", { class: "ck-regeln" }, el("li", {}, "10 Fragen aus deinen Pflichtaufgaben – manche mit neuen Zahlen. Ca. 10 min."), el("li", {}, el("b", {}, "Nur ein Versuch zählt."), " Nach »Abgeben« kannst du nichts mehr ändern."), el("li", {}, "Keine Tipps, kein Prüfen. Danach PDF erstellen und in LMS abgeben.")));
     const n = el("input", { type: "text", id: "ck-name", value: C.name, autocomplete: "name" });
     const kl = el("div", { class: "seg seg-kl", role: "group", "aria-label": "Klasse" }, E.meta.klassen.map(c => el("button", { type: "button", "aria-pressed": String(C.klasse === c), onclick: e => { C.klasse = c; $$("button", kl).forEach(b => b.setAttribute("aria-pressed", String(b.textContent === c))); } }, c)));
     const code = el("input", { type: "text", id: "ck-code", inputmode: "numeric", autocomplete: "off", maxlength: "6", placeholder: "4 Ziffern" });
@@ -2443,26 +2892,30 @@ function baueCheck() {
 }
 function ckBeantw() { return C.fr ? C.fr.filter(q => C.a[q.id] != null).length : 0; }
 function ckStand() { const n = ckBeantw(), off = C.fr.length - n; const s = $("#ck-stand"); if (s) s.textContent = n + " von " + C.fr.length + " beantwortet"; const o = $("#ck-offen"); if (o) o.textContent = off ? "Noch " + off + (off === 1 ? " Frage" : " Fragen") + " offen. Offene Fragen zählen 0 Punkte." : "Alle Fragen beantwortet. Kurz kontrollieren – dann abgeben."; }
-function ckAusw() { let p = 0; const z = C.fr.map((q, i) => { const j = C.a[q.id], t = j == null ? null : q.o[j], ok = t != null && ckFnv(CK.salz + q.id + "|" + t) === q.h; if (ok) p++; return { nr: i + 1, f: q.f, t, ok, buch: q.buch }; });
+function ckAusw() { let p = 0; const z = C.fr.map((q, i) => { const j = C.a[q.id], t = j == null ? null : q.o[j], ok = t != null && ckFnv(CK.salz + q.id + "|" + t) === q.h; if (ok) p++; return { nr: i + 1, f: q.f, t, ok, buch: q.buch, auf: q.auf || "" }; });
   const pr = 100 * p / C.fr.length; return { p, n: C.fr.length, pr, note: note(pr / 100), z }; }
+// ChatGPT-Designbericht Nr. 15 (04.12.2026): Kopf des Check-PDF in derselben Fachfarbe wie das Arbeitsblatt-PDF
 function ckPdf() {
   const st = $("#ck-st"); if (!window.jspdf) { st.textContent = "PDF-Baustein fehlt."; return; }
   const A = ckAusw(), { jsPDF } = window.jspdf, d = new jsPDF({ unit: "mm", format: "a4" });
   try { d.addFileToVFS("C-R.ttf", FONT_R); d.addFont("C-R.ttf", "C", "normal"); d.addFileToVFS("C-B.ttf", FONT_B); d.addFont("C-B.ttf", "C", "bold"); d.setFont("C", "normal"); } catch (e) {}
   const M = 16, W = 210 - 2 * M; let y = 16;
-  d.setFillColor(18, 59, 51); d.rect(0, 0, 210, 26, "F"); d.setTextColor(255, 255, 255); d.setFont("C", "bold"); d.setFontSize(15); d.text("Mitarbeits-Check · " + E.meta.kurztitel, M, 11);
+  d.setFillColor(...fachRgb()); d.rect(0, 0, 210, 26, "F"); d.setTextColor(255, 255, 255); d.setFont("C", "bold"); d.setFontSize(15); d.text("Mitarbeits-Check · " + E.meta.kurztitel, M, 11);
   d.setFont("C", "normal"); d.setFontSize(10.5); d.text(E.meta.eyebrow, M, 18); y = 34; d.setTextColor(23, 32, 28);
   d.setFont("C", "bold"); d.setFontSize(13); d.text(C.name + " · " + C.klasse, M, y); y += 6; d.setFont("C", "normal"); d.setFontSize(10);
   d.text("Start " + ckUhr(C.start) + " · Abgabe " + ckUhr(C.ende) + " · Dauer " + ckZeit(C.ende - C.start) + " min", M, y); y += 5;
-  d.setFillColor(226, 238, 234); d.setDrawColor(29, 90, 78); d.setLineWidth(.5); d.roundedRect(M, y, W, 15, 2, 2, "FD"); d.setLineWidth(.2);
-  d.setFont("C", "bold"); d.setFontSize(12.5); d.text("Für LMS: " + A.p + " von " + A.n + " Punkten · Notenvorschlag " + A.note + " (Mitarbeit)", M + 4, y + 6.5);
-  d.setFont("C", "normal"); d.setFontSize(9.5); d.text(A.pr.toFixed(1).replace(".", ",") + " % · ab 88 % 1, ab 75 % 2, ab 62 % 3, ab 50 % 4 · automatisch ausgewertet, kein Test", M + 4, y + 11.8); y += 21;
+  const AMP = pdfAmpel(A.p / A.n, A.n, false);   // Ampel wie im Arbeitsblatt-PDF (Stephan 29.11.2026)
+  d.setFillColor(...AMP.hell); d.setDrawColor(...AMP.c); d.setLineWidth(1.2); d.roundedRect(M, y, W, 26, 2.5, 2.5, "FD"); d.setLineWidth(.2);
+  d.setFillColor(...AMP.c); d.roundedRect(M + 3, y + 3, 20, 20, 2, 2, "F"); d.setTextColor(255, 255, 255); d.setFont("C", "bold"); d.setFontSize(34); d.text(AMP.gross, M + 13, y + 19, { align: "center" });
+  d.setFontSize(14); d.setTextColor(...AMP.c); d.text(AMP.wort, M + 28, y + 8.5); d.setTextColor(23, 32, 28);
+  d.setFontSize(12); d.text("Für LMS: " + A.p + " von " + A.n + " Punkten · Notenvorschlag " + A.note + " (Mitarbeit)", M + 28, y + 15);
+  d.setFont("C", "normal"); d.setFontSize(9); d.setTextColor(85, 97, 90); d.text(A.pr.toFixed(1).replace(".", ",") + " % · ab 88 % 1, ab 75 % 2, ab 62 % 3, ab 50 % 4 · automatisch ausgewertet, kein Test", M + 28, y + 20.5); d.setTextColor(23, 32, 28); y += 32;
   if ((C.versuche || 1) > 1) { d.setTextColor(180, 35, 24); d.setFont("C", "bold"); d.text("Achtung: Der Check wurde auf diesem Gerät " + C.versuche + "-mal gestartet.", M, y); d.setTextColor(23, 32, 28); y += 6; }
   A.z.forEach(z => { d.setFont("C", "bold"); d.setFontSize(10.5); const fl = d.splitTextToSize(z.nr + ". " + z.f, W - 10), al = d.splitTextToSize("Deine Antwort: " + (z.t == null ? "– (nicht beantwortet)" : z.t), W - 10);
     const h = fl.length * 4.6 + al.length * 4.4 + 6; if (y + h > 282) { d.addPage(); y = 18; } y += 5;
     d.setLineWidth(.7); if (z.ok) { d.setDrawColor(45, 106, 46); d.line(M, y - 1.6, M + 1.4, y); d.line(M + 1.4, y, M + 4, y - 3.8); } else { d.setDrawColor(180, 35, 24); d.line(M, y - 3.6, M + 3.4, y); d.line(M + 3.4, y - 3.6, M, y); } d.setLineWidth(.2);
     d.text(fl, M + 8, y); y += fl.length * 4.6; d.setFont("C", "normal"); d.setTextColor(...(z.ok ? [45, 106, 46] : [180, 35, 24])); d.text(al, M + 8, y); y += al.length * 4.4;
-    d.setFontSize(8.5); d.setTextColor(85, 97, 90); d.text((z.ok ? "richtig" : "falsch") + " · Nachlesen: Buch " + z.buch, M + 8, y); d.setTextColor(23, 32, 28); y += 1; });
+    d.setFontSize(8.5); d.setTextColor(85, 97, 90); d.text((z.ok ? "richtig" : "falsch") + (z.auf ? " · aus " + z.auf : "") + " · Nachlesen: " + z.buch, M + 8, y); d.setTextColor(23, 32, 28); y += 1; });
   d.setFontSize(8.5); d.setTextColor(85, 97, 90); d.text("Die richtigen Antworten bespricht Prof. HOLZER mit der Klasse. Datum laut Handy-Uhr.", M, 290);
   const fn = (C.klasse ? C.klasse + "-" : "") + "K" + (E.meta.kapitel || "") + "-Check-" + ((C.name.split(/\s+/).pop() || "Kadett").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9-]/g, "")) + ".pdf";
   pdfSichern(d, fn, st, "PDF wurde erstellt: " + fn + " – schau in deinen Downloads nach und lade sie in LMS hoch.");
@@ -2494,9 +2947,8 @@ function designWahl() {
     el("div", { class: "dw-w" }, el("span", {}, "Design"),
       el("div", { class: "dw", role: "group", "aria-label": "Design wählen" },
         ...[["light", "Hell"], ["dark", "Dunkel"], ["", "Wie Handy"]].map(([w, t]) => el("button", { type: "button", "data-w": w, "aria-pressed": String(w === jetzt), onclick: () => setThema(w) }, t)))),
-    el("div", { class: "dw-w" }, el("span", {}, "Farbe"),
-      el("div", { class: "dw fw", role: "group", "aria-label": "Farbe wählen" },
-        ...[["", "Fach (" + NAME[FACH0] + ")"], ...Object.keys(NAME).filter(k => k !== FACH0).map(k => [k, NAME[k]])].map(([w, t]) => el("button", { type: "button", "data-w": w, "data-f": w || FACH0, "aria-pressed": String(w === fj), onclick: () => setFach(w) }, el("i", { class: "fw-p", "aria-hidden": "true" }), t)))));
+    // Stephan 11.12.2026: keine Farbwahl mehr für Kadetten – jede Einheit hat fest ihre Fachfarbe
+    null);
 }
 let letzteY = 0, weg = false, tick = false, ruhigBis = 0;   // ruhig: Springen per Programm blendet nichts aus
 function leistenZeigen() { if (weg) { weg = false; document.documentElement.classList.remove("leisten-weg"); } }
@@ -2529,7 +2981,7 @@ function render() { renderHeute(); renderBlatt(); renderMehr(); stdZahlen(); pdf
 (function start() {
   const g = lsGet("bhak-gross"); if (g) document.documentElement.dataset.gross = g;
   const th = lsGet("bhak-theme"); if (th) document.documentElement.dataset.theme = th;
-  const fa = lsGet("bhak-fach"); if (fa) document.documentElement.dataset.fach = fa;
+  try { localStorage.removeItem("bhak-fach"); } catch (e) {}   // früher gewählte Farbe nicht mehr anwenden (Stephan 11.12.2026)
   themaKnopf(); DUNKEL_SYS.addEventListener && DUNKEL_SYS.addEventListener("change", themaKnopf);
   $("#thema-k").addEventListener("click", () => setThema(istDunkel() ? "light" : "dark"));
   (() => {   // QR-Code zur Seite (für die Tafel)

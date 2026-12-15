@@ -721,7 +721,86 @@ html[data-fach="iwk"][data-theme="dark"]{--brand-100:#3A2029;--brand-050:#26161C
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(a:not([class]),.lnk,.hand-tipp summary,.hand-art,.ss-erkl summary,.btn.hell,.btn.leise,.sim .btn.ghost){color:var(--brand-hell)!important}}
 :root[data-theme="dark"] :is(a:not([class]),.lnk,.hand-tipp summary,.hand-art,.ss-erkl summary,.btn.hell,.btn.leise,.sim .btn.ghost){color:var(--brand-hell)!important}
 </style>
-</head>
+<style id='bk-formel-css'>
+.bruch{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;font-size:.92em;line-height:1.1}
+.bruch>.z{padding:0 .2em .06em;border-bottom:.07em solid currentColor}
+.bruch>.n{padding:.06em .2em 0}
+sub{font-size:.68em;vertical-align:-.25em;line-height:0}
+</style><style id='bk-heute-css'>/* ---- Heute als zentrale Übersicht, klare Stunden und Aufgaben (Stephan 14.12.2026) ---- */
+/* Stunden-Marke: »STUNDE« klein über der Zahl – nie mit einer Aufgabennummer zu verwechseln */
+.std-marke{flex:none;display:inline-grid;place-items:center;align-content:center;width:58px;min-height:54px;padding:4px 0;border-radius:14px;background:var(--brand-100);color:var(--brand-900);font-weight:800;font-size:24px;line-height:1;box-shadow:inset 0 0 0 2px var(--brand)}
+.std-marke small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3px}
+.std-marke.hell{background:#fff;color:var(--brand-900);box-shadow:none}
+.std-z.aktiv .std-marke{background:var(--brand);color:#fff;box-shadow:none}
+:root[data-theme="dark"] .std-marke:not(.hell){color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .std-marke:not(.hell){color:var(--ink)}}
+/* Aufgabennummer: »AUFGABE« klein über der Zahl, eckig und voll gefärbt */
+.a-nr{display:grid!important;place-items:center;align-content:center;line-height:1;width:52px!important;height:50px!important}
+.a-nr small{font-size:8.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px;opacity:.9}
+/* Stundenleiste auf »Heute«: bleibt oben, gleitet beim Runterwischen mit dem Kopf weg */
+.stdleiste{position:sticky;top:60px;z-index:20;display:flex;align-items:center;gap:10px;margin:12px -6px 4px;padding:8px 6px;background:var(--bg);border-radius:0 0 14px 14px;box-shadow:0 6px 10px -8px rgba(0,0,0,.25);transition:transform .25s ease}
+.stdleiste h2{margin:0;font-size:var(--fs-s);font-weight:800;line-height:1.15;color:var(--muted);flex:none;width:52px}
+.stdleiste .seg{flex:1;margin:0;gap:6px;grid-template-columns:repeat(var(--n,4),1fr)}
+.stdleiste .seg button{min-height:54px;display:grid;place-items:center;align-content:center;line-height:1;font-size:22px;padding:2px 0}
+.stdleiste .seg button small{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;opacity:.85}
+html.leisten-weg .stdleiste{transform:translateY(calc(-100% - var(--kopf-h,60px) - 12px))}
+@media (prefers-reduced-motion:reduce){.stdleiste{transition:none}}
+.sw-hinw{margin:2px 2px 0}
+/* Karte »Diese Stunde« */
+.ds-kopf{flex-wrap:nowrap!important;align-items:flex-start!important;justify-content:flex-start!important;gap:12px!important}
+.ds-kt{min-width:0}.ds-kt h2{margin:4px 0 0!important}
+.diese .darum{color:var(--ink);margin:16px 0 4px;border-left-color:var(--brand-hell,#7fc4b0)}
+.diese .darum-l{color:var(--brand)}
+.ds-ziel{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.09);font-size:var(--fs-s);line-height:1.4}
+.diese .anl{background:rgba(255,255,255,.07);border-radius:14px;padding:12px 12px 10px}
+.diese .btn.gross{margin-top:16px}
+.anl-zus{opacity:.8;font-size:.92em}
+/* Aufgaben-Knöpfe einer Stunde */
+.auf-chips{display:grid;gap:8px;margin:8px 0 2px}
+.auf-chip{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px 6px 6px;border-radius:12px;text-decoration:none;color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.auf-chip .ac-nr{flex:none;display:grid;place-items:center;align-content:center;width:52px;height:42px;border-radius:9px;background:var(--brand);color:#fff;font-weight:800;font-size:19px;line-height:1}
+.auf-chip .ac-nr small{font-size:8.5px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.auf-chip .ac-t{flex:1;min-width:0;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.auf-chip .ac-s{flex:none;width:26px;height:26px;color:var(--ok)}
+.auf-chip .ac-s svg{width:26px;height:26px}
+.auf-chip.fertig{box-shadow:inset 0 0 0 2px var(--ok)}
+.auf-chip.begonnen .ac-s::after{content:"";display:block;width:12px;height:12px;margin:7px;border-radius:50%;background:var(--warn)}
+.diese .auf-chip{background:rgba(255,255,255,.96);color:#14231e;box-shadow:none}
+.diese .auf-chip.fertig{box-shadow:inset 0 0 0 3px #7fd08a}
+.diese .auf-chip .ac-s{color:#2d6a2e}
+.auf-chips.klein .auf-chip{min-height:48px}
+/* Alle Stunden */
+.std-z summary,.std-z.std-jetzt{display:flex;align-items:center;gap:12px}
+.std-tt{flex:1;min-width:0;display:grid;gap:2px}
+.std-info{font-size:var(--fs-s);color:var(--muted);font-weight:600}
+.std-z .std-marke{width:52px;min-height:48px;font-size:21px}
+/* Arbeitsblatt: Sprungleiste mit Aufgaben-Zeile */
+.sprung{flex-direction:column;align-items:stretch!important;gap:6px!important}
+.sp-r1,.sp-r2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sp-l{font-weight:800;color:var(--muted);font-size:var(--fs-s);margin-right:2px}
+.sprung a.sicht{box-shadow:inset 0 0 0 3px var(--brand)}
+.sprung a.an.sicht{box-shadow:inset 0 0 0 3px var(--brand-900),0 0 0 2px var(--brand)}
+.sp-r2{border-top:1px solid var(--line);padding-top:6px}
+.sp-r2:empty{display:none}
+.sprung a.sp-a{background:var(--brand-050,var(--surface));gap:4px;padding:6px 12px}
+.sprung a.sp-a.fertig{box-shadow:inset 0 0 0 2px var(--ok)}
+.sp-ok{display:inline-flex;width:18px;height:18px;color:var(--ok)}.sp-ok svg{width:18px;height:18px}
+.std-block{scroll-margin-top:170px!important}
+/* Stundenkopf: deutlich anders als eine Aufgabe */
+.std-block .std-kopf{align-items:center!important;background:color-mix(in srgb,var(--brand) 10%,var(--surface))!important;box-shadow:inset 5px 0 0 var(--brand),var(--sh)!important}
+.sprung,.stdleiste{top:var(--kopf-h,60px)!important}
+.kapleiste{top:calc(var(--kopf-h,60px) + 4px)}
+html.leisten-weg .sprung{top:4px!important}
+html.leisten-weg .kapleiste{top:10px}
+.sp-r2 .sp-l{display:inline!important}
+.sprung .sp-r1 a.sp-n{min-width:46px;padding:4px 0;display:inline-grid;place-items:center;align-content:center;line-height:1}
+.sprung .sp-r1 a.sp-n small{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:1px;opacity:.8}
+.sprung .sp-r1 a:not(.sp-n){padding:6px 11px}
+.std-hier{flex:none;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.stdleiste h2{width:46px}
+@media (max-width:420px){.diese .darum-b{max-width:170px;justify-self:center}}
+@media (max-width:379px){.sprung .sp-r1{gap:5px}.sprung .sp-r1 a.sp-n{min-width:40px}.sprung .sp-r1 a:not(.sp-n){padding:6px 8px}}
+</style></head>
 <body>
 <header class="kopf">
   <img class="logo" src="data:image/png;base64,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" alt="BHAK" width="34" height="40">
@@ -1298,7 +1377,82 @@ function mixed(opts) { const k = JSON.stringify(opts); if (!MIX[k]) { const a = 
 
 /* ---------- Hilfen ---------- */
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+/* ---------- Formeln wie im Schulbuch (Stephan 13.12.2026): Bruch statt »:« bzw. »/«, Indizes tiefgestellt ----------
+   Gleiche Regeln wie formel.py (Folien, Lehrerzentrale). Ohne Lookbehind (ältere iPhones). */
+const F_W = "A-Za-z0-9_ÄÖÜäöüß", F_ZH = "²³⁰¹⁴⁵⁶⁷⁸⁹⁺⁻";
+const F_TOKEN = new RegExp("^[()\\[\\]−\\-+·:/÷=≈→×\\d.,%€_*" + F_ZH + "A-Za-zÄÖÜäöüΔΩα-ωη]+$");
+const F_STOPP = new Set(["in", "im", "wie", "und", "oder", "mit", "pro", "also", "bei", "ist", "das", "der", "die", "dem", "den", "ein", "eine", "nur", "aus", "auf", "für", "zum", "vom", "laut", "etwa", "ca"]);
+const F_EINH = new Set(["kg", "km", "cm", "mm", "dpt", "kJ", "kWh", "MJ", "N/kg", "m/s", "km/h", "m/s²", "km/s", "PS", "Std", "min", "kW", "MW", "Pa", "hPa", "mol"]);
+const F_OP = new Set([":", "/", "÷", "·", "+", "−", "-", "=", "≈", "→", "×"]);
+const F_GRENZE = ["**", ": ", ") ", "; ", ", ", "– ", "gilt ", "also "];
+function fBruch(z, n) {
+  z = z.trim(); n = n.trim();
+  if (n[0] === "(" && n.slice(-1) === ")" && n.split("(").length === 2) n = n.slice(1, -1);
+  if (z[0] === "(" && z.slice(-1) === ")" && z.split("(").length === 2) z = z.slice(1, -1);
+  return "<span class='bruch'><span class='z'>" + z + "</span><span class='n'>" + n + "</span></span>";
+}
+function fFaktor(f) {
+  const m = / (?::|\/|÷) /.exec(f);
+  if (m) return fBruch(f.slice(0, m.index), f.slice(m.index + m[0].length));
+  return f.replace(new RegExp("(\\d+|[A-Za-z][²³])/(\\d+|[A-Za-z])(?![" + F_W + "/²])", "g"), (x, a, b, off, str) => {
+    const p = off ? str[off - 1] : ""; return p && new RegExp("[" + F_W + "/.,]").test(p) ? x : fBruch(a, b); });
+}
+function fIndex(s) {
+  return s.replace(new RegExp("([A-Za-zΔΩηα-ω])_([A-Za-z0-9äöü]{1,6}|\\{[^}]+\\})(?![" + F_W + "])", "g"), (x, a, b, off, str) => {
+    const p = off ? str[off - 1] : ""; return p && new RegExp("[" + F_W + "/.:=-]").test(p) ? x : a + "<sub>" + b.replace(/[{}]/g, "") + "</sub>"; });
+}
+function formelHtml(s) {   // ganze Zeichenkette (schon HTML-sicher) als Formel
+  const seiten = s.split(" = ").map(sd => sd.split(/( [+−-] )/).map(t => /^ [+−-] $/.test(t) ? t : t.split(" · ").map(fFaktor).join(" · ")).join(""));
+  return "<span class='formel-i'>" + fIndex(seiten.join(" = ")) + "</span>";
+}
+function fOk(tok) {
+  const t = tok.replace(/^\*+|\*+$/g, "");
+  if (F_OP.has(t)) return true;
+  if (!t || !F_TOKEN.test(t)) return false;
+  if (F_STOPP.has(t.replace(/^\(+|\)+$/g, "").toLowerCase())) return false;
+  const buch = t.replace(/[^A-Za-zÄÖÜäöüΔΩα-ωη]/g, "");
+  return buch.length <= 3 || F_EINH.has(t) || F_EINH.has(t.replace(/[.,;]+$/, "")) || /[\d=·:/÷+−]/.test(t) || t.indexOf("_") >= 0;
+}
+function formelText(s) {   // in HTML-sicherem Text alle Formeln umwandeln (vor **fett**)
+  if (s.indexOf(" = ") < 0) return fIndex(s);
+  const re = /(1 ?\/ ?[a-z]|[A-Z] \/ [A-Z]|[A-Za-zΔΩηα-ω](?:_[A-Za-z0-9äöü]{1,6})?) = /g;
+  const out = []; let pos = 0, m;
+  while ((m = re.exec(s))) {
+    const a = m.index, vor = s.slice(0, a);
+    const ok = a === 0 || F_GRENZE.some(g => vor.endsWith(g)) || (vor.endsWith(" ") && /^(1 ?\/ ?[a-z]|[A-Z] \/ [A-Z]|[A-ZΔΩη](_[A-Za-z0-9äöü]{1,6})?)$/.test(m[1]));
+    if (!ok || a < pos) { re.lastIndex = a + 1; continue; }
+    const toks = s.slice(a).split(" "), k0 = m[1].split(" ").length + 1;   // Teile bis einschließlich »=«
+    let n = 0;
+    for (let i = 0; i < toks.length; i++) {
+      const tok = toks[i];
+      if (i < k0) { n = i + 1; continue; }
+      let kern = F_OP.has(tok) ? tok : tok.replace(/[.,;:]+$/, "");
+      if (tok.endsWith("**") && !tok.startsWith("**") && tok.split("**").length === 2 && toks.slice(2, i).join(" ").indexOf("**") < 0) {
+        if (kern.endsWith("**")) kern = kern.slice(0, -2);
+        if (fOk(kern)) n = i + 1;
+        break;
+      }
+      if (!fOk(kern)) break;
+      if (tok[0] === "(") {
+        const inn = []; for (let j = i; j < toks.length; j++) { inn.push(toks[j].replace(/[()*.,;]/g, "")); if (toks[j].indexOf(")") >= 0) break; }
+        if (inn.some(w => w && !fOk(w))) break;
+      }
+      n = i + 1;
+      if (tok !== kern) break;
+    }
+    while (n > k0 && F_OP.has(toks[n - 1].replace(/^\*+|\*+$/g, ""))) n--;   // kein Rechenzeichen am Ende
+    if (n <= k0) { re.lastIndex = a + 1; continue; }
+    let lauf = toks.slice(0, n).join(" "), nach = "";
+    const zahl = (x, c) => x.split(c).length - 1;
+    while (lauf && (".,;:".indexOf(lauf.slice(-1)) >= 0 || (lauf.slice(-1) === ")" && zahl(lauf, ")") > zahl(lauf, "(")))) { nach = lauf.slice(-1) + nach; lauf = lauf.slice(0, -1); }
+    if (lauf.endsWith("**") && (lauf.split("**").length - 1) % 2) { lauf = lauf.slice(0, -2); nach = "**" + nach; }
+    out.push(s.slice(pos, a), formelHtml(lauf) + nach);
+    pos = a + toks.slice(0, n).join(" ").length; re.lastIndex = pos;
+  }
+  out.push(s.slice(pos));
+  return fIndex(out.join(""));
+}
+const md = s => formelText(esc(s)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k === "html") e.innerHTML = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v); }
@@ -1353,13 +1507,25 @@ function go(route, ziel) {
   $$(".unten button").forEach(b => b.setAttribute("aria-current", b.dataset.r === route ? "page" : "false"));
   const h = "#" + route + (ziel ? "/" + ziel : ""); if (location.hash !== h) try { history.replaceState(null, "", h); } catch (e) {}
   if (route === "theorie") baueTheorie();
+  if (route === "heute" && vorher !== "heute") renderHeute();   // Stand der Aufgaben-Knöpfe aktuell halten
   document.body.dataset.ansicht = route;
-  if (ziel) requestAnimationFrame(() => { const z = document.getElementById(ziel) || document.getElementById("card_" + ziel); if (z) { const blk = z.closest && z.closest(".std-block"); if (blk && blk.classList.contains("zu")) stdZu(blk.dataset.std, false); if (z.classList && z.classList.contains("aufg")) zuAuf(z, false); z.scrollIntoView({ block: "start" }); if (z.tagName === "DETAILS") z.open = true; z.classList.add("blink"); try { if (!z.hasAttribute("tabindex")) z.setAttribute("tabindex", "-1"); z.focus({ preventScroll: true }); } catch (e) {} setTimeout(() => z.classList.remove("blink"), 1600); } });
+  if (ziel) requestAnimationFrame(() => { const z = document.getElementById(ziel) || document.getElementById("card_" + ziel); if (z) { const blk = z.closest && z.closest(".std-block"); if (blk && blk.classList.contains("zu")) stdZu(blk.dataset.std, false); if (z.classList && z.classList.contains("aufg")) zuAuf(z, false); unterLeiste(z); setTimeout(() => { if (Date.now() < ruhigBis + 400) unterLeiste(z); }, 350); if (z.tagName === "DETAILS") z.open = true; z.classList.add("blink"); try { if (!z.hasAttribute("tabindex")) z.setAttribute("tabindex", "-1"); z.focus({ preventScroll: true }); } catch (e) {} setTimeout(() => z.classList.remove("blink"), 1600); } });
   else window.scrollTo(0, vorher !== route && SCROLL[route] ? SCROLL[route] : 0);   // wie in Apps: jeder Reiter merkt sich, wo du warst
   ruhigBis = Date.now() + 500; letzteY = window.scrollY;
   $("#kopf-sub").textContent = { heute: "Heute", blatt: "Arbeitsblatt", theorie: "Theorie · Nachschlagen", mehr: "Werkzeuge und Hilfe", check: "Mitarbeits-Check" }[route];
   if (route === "check") baueCheck();
   tippZu(); fpKnopf(); fortschritt();
+}
+function kopfHoehe() {   // feste Leisten sitzen genau unter dem Kopf (der Kopf ist je nach Titel ein- oder zweizeilig)
+  const k = document.querySelector(".kopf"); if (k) document.documentElement.style.setProperty("--kopf-h", Math.round(k.offsetHeight) + "px");
+}
+window.addEventListener("resize", kopfHoehe); window.addEventListener("load", kopfHoehe); setTimeout(kopfHoehe, 0);
+function unterLeiste(z) {   // Sprungziel knapp unter die feste Leiste setzen – Höhe gemessen, nicht geraten (Stephan 14.12.2026: Leiste jetzt zweizeilig)
+  z.scrollIntoView({ block: "start" });
+  const l = views[ansicht] && views[ansicht].querySelector(".sprung,.kapleiste,.stdleiste");
+  let unten = 70; if (l) { const cs = getComputedStyle(l); unten = (cs.position === "sticky" ? (parseFloat(cs.top) || 0) : 60) + l.offsetHeight; }
+  const d = z.getBoundingClientRect().top - (unten + 10); if (Math.abs(d) > 2) window.scrollBy(0, d);
+  ruhigBis = Date.now() + 500; letzteY = window.scrollY;
 }
 function intern(href) {   // Links aus den Quellen auf die App umbiegen
   const m = /^(aufgaben|theorie)\.html(?:#(.*))?$/.exec(href || ""); if (!m) return null;
@@ -1367,56 +1533,84 @@ function intern(href) {   // Links aus den Quellen auf die App umbiegen
 }
 
 /* ---------- HEUTE ---------- */
-/* Kurze Anleitung je Stunde statt Ablauf-Kette (Stephan 11.12.2026): Reihenfolge und Demos sagt Prof. HOLZER an, sie stehen nur in der Lehrerzentrale */
+/* Kurze Anleitung je Stunde statt Ablauf-Kette (Stephan 11.12.2026): Reihenfolge und Demos sagt Prof. HOLZER an, sie stehen nur in der Lehrerzentrale.
+   Neu 14.12.2026 (Stephan): »Heute« ist die zentrale Übersicht – Darum geht's heute und Ziel stehen hier (nicht mehr im Arbeitsblatt),
+   jede Aufgabe der Stunde ist direkt anklickbar, Lesen nur noch in der Theorie (dort steht, welche Buchseiten dazugehören),
+   PDF nur am Ende der Einheit (kein Zwischenstand). */
+function theorieTeile(n) {   // »Teil 5 Leistung, Teil 6 Wirkungsgrad« → [[Text, Anker], …]
+  const st = E.stunden[n] || {}, parts = ((E.theorie || {}).parts || []);
+  const txt = String(st.theorie || "").split(/\s*,\s*/).filter(Boolean);
+  if (!txt.length) return [["Theorie", teilVon(n)]];
+  return txt.map(x => { const m = /^Teil\s+(\d+)/.exec(x); const p = m && parts.find(q => new RegExp("^Teil\\s+" + m[1] + "\\b").test(q[1] || "")); return [x, p ? p[0] : teilVon(n)]; });
+}
+function aufChips(n, klein) {   // Aufgaben einer Stunde als Knöpfe mit Stand
+  return el("div", { class: "auf-chips" + (klein ? " klein" : "") }, aufgabenDer(n).map(t => {
+    const d = isDone(t), b = !d && angefangen(t);
+    return el("a", { class: "auf-chip" + (d ? " fertig" : b ? " begonnen" : ""), href: "#blatt/" + t.id, onclick: e => { e.preventDefault(); if (typeof fpZu === "function") fpZu(false); go("blatt", t.id); },
+      "aria-label": "Aufgabe " + t.nr + ": " + t.title + (d ? " – erledigt" : b ? " – begonnen" : "") },
+      el("span", { class: "ac-nr" }, el("small", {}, "Aufgabe"), String(t.nr)),
+      el("span", { class: "ac-t" }, t.title.replace(/^VERSUCH K[\d.]+-V\d+: /, "Versuch: ")),
+      el("span", { class: "ac-s", "aria-hidden": "true", html: d ? ICON.haken : "" }));
+  }));
+}
+function stdEnde(n) {   // nur am Ende der Einheit eine PDF; andere Abgaben (z. B. Messwerte eintragen) bleiben
+  if (n === STD_MAX) return "Arbeitsblatt-PDF erstellen und in LMS abgeben.";
+  const a = String((E.stunden[n] || {}).abgabe || "").trim();
+  return !a || a === "–" || /zwischenstand|pdf/i.test(a) ? "" : a;
+}
 function stdAnleitung(n, kurz) {
-  const st = E.stunden[n], A = st.aufgaben || [];
-  const aTxt = A.length ? "Aufgabe " + (A.length > 1 ? A[0] + "–" + A[A.length - 1] : A[0]) : "Arbeitsblatt";
   const lk = (txt, fn) => el("button", { type: "button", class: "an-link", onclick: fn }, txt);
+  const teile = theorieTeile(n), ende = stdEnde(n), out = [];
+  teile.forEach(([t, a], i) => { if (i) out.push(i === teile.length - 1 ? " und " : ", "); out.push(lk(t, () => go("theorie", a))); });
   return el("div", { class: "anl" + (kurz ? " kurz" : "") },
     kurz ? null : el("span", { class: "ds-l" }, "So arbeitest du heute"),
     el("ol", { class: "anl-l" },
-      el("li", {}, el("b", {}, "Lesen: "), (st.buch ? st.buch + " und in der Theorie " : "in der Theorie "), lk(st.theorie || "Theorie", () => go("theorie", teilVon(n)))),
+      el("li", {}, el("b", {}, "Lesen: "), "in der Theorie ", ...out, el("span", { class: "anl-zus" }, " – dort steht auch, was du im Buch anschaust.")),
       el("li", {}, el("b", {}, "Besprechen: "), "Prof. HOLZER geht das Wichtigste mit euch durch – ohne Handy."),
-      el("li", {}, el("b", {}, "Arbeitsblatt: "), lk(aTxt, () => go("blatt", "std" + n))),
-      el("li", {}, el("b", {}, "Am Ende: "), !st.abgabe || st.abgabe === "–" ? "PDF als Zwischenstand" : st.abgabe)),
+      el("li", {}, el("b", {}, "Arbeitsblatt: "), aufgabenDer(n).length > 1 ? "diese Aufgaben – antippen:" : "diese Aufgabe – antippen:", aufChips(n, kurz)),
+      ende ? el("li", {}, el("b", {}, "Am Ende: "), ende) : null),
     kurz ? null : el("p", { class: "anl-hinw" }, "Was gerade dran ist, sagt Prof. HOLZER an."));
 }
+function darumBox(n) {
+  const st = E.stunden[n] || {}; if (!st.start) return null;
+  return el("div", { class: "darum" }, el("div", { class: "darum-t" }, el("span", { class: "darum-l" }, "Darum geht's heute"), el("h3", {}, st.start.frage), el("p", {}, st.start.text)),
+    st.start.bild ? el("button", { type: "button", class: "darum-b", "aria-label": "Bild groß", onclick: () => lupe(bildSrc(st.start.bild), st.start.frage) }, el("img", { src: bildSrc(st.start.bild), alt: "" })) : null);
+}
+function stdMarke(n, cls) { return el("span", { class: "std-marke" + (cls ? " " + cls : ""), "aria-hidden": "true" }, el("small", {}, "Stunde"), String(n)); }
 function renderHeute() {
   const v = views.heute; v.innerHTML = "";
   v.appendChild(el("section", { class: "held" },
     el("div", { class: "eyebrow hell" }, "K" + E.meta.kapitel + " · " + E.meta.stunden + " Stunden"),
     el("h1", {}, E.meta.untertitel || E.meta.kurztitel)));
-  // Stundenwahl
-  const wahl = el("section", { class: "karte stdwahl", "aria-labelledby": "sw-t" },
-    el("h2", { id: "sw-t" }, "Heute ist Stunde"),
-    el("div", { class: "seg", role: "group", "aria-label": "Stunde wählen" }, STUNDEN.map(n => el("button", { type: "button", "aria-pressed": String(n === stunde), onclick: () => setStunde(n) }, String(n)))),
-    el("p", { class: "leise-t" }, "Prof. HOLZER sagt die Stunde an. Dein Handy merkt sie sich."));
-  if (stunde && !bestaetigt) wahl.appendChild(el("div", { class: "rm info frage" }, el("span", {}, "Zuletzt hattest du ", el("b", {}, "Stunde " + stunde), ". Stimmt das heute noch?"),
+  // Stundenwahl: bleibt oben stehen, gleitet nur beim Runterwischen weg (wie der Kopf) – Stephan 14.12.2026
+  v.appendChild(el("section", { class: "stdwahl stdleiste", "aria-labelledby": "sw-t" },
+    el("h2", { id: "sw-t" }, "Heute ist"),
+    el("div", { class: "seg", role: "group", "aria-label": "Stunde wählen", style: "--n:" + Math.min(STUNDEN.length, 6) }, STUNDEN.map(n => el("button", { type: "button", "aria-pressed": String(n === stunde), "aria-label": "Stunde " + n, onclick: () => setStunde(n) }, el("small", {}, "Stunde"), String(n))))));
+  if (stunde && !bestaetigt) v.appendChild(el("div", { class: "rm info frage" }, el("span", {}, "Zuletzt hattest du ", el("b", {}, "Stunde " + stunde), ". Stimmt das heute noch?"),
     el("button", { type: "button", class: "btn klein", onclick: () => setStunde(stunde) }, "Ja, Stunde " + stunde)));
-  v.appendChild(wahl);
+  else v.appendChild(el("p", { class: "leise-t sw-hinw" }, "Prof. HOLZER sagt die Stunde an. Dein Handy merkt sie sich."));
   const n = stunde || 1, st = E.stunden[n];
   const nxt = naechsteAufgabe(n);
-  const dieser = el("section", { class: "diese", "aria-labelledby": "ds-t" },
-    el("div", { class: "ds-kopf" }, el("span", { class: "ds-std" }, "Diese Stunde · Stunde " + n)),
-    el("h2", { id: "ds-t" }, st.titel),
+  const dieser = el("section", { class: "diese", id: "diese", "aria-labelledby": "ds-t" },
+    el("div", { class: "ds-kopf" }, stdMarke(n, "hell"), el("div", { class: "ds-kt" }, el("span", { class: "ds-std" }, "Diese Stunde · Stunde " + n + " von " + E.meta.stunden), el("h2", { id: "ds-t" }, st.titel))),
+    darumBox(n),
+    st.ziel ? el("p", { class: "ds-ziel" }, el("b", {}, "Ziel: "), st.ziel) : null,
+    stdAnleitung(n),
     el("button", { type: "button", class: "btn gross weiss pfeil", onclick: () => go("blatt", nxt ? nxt.id : "abgabe") },
-      nxt && angefangen(nxt) ? "Weiter bei Aufgabe " + nxt.nr : nxt ? "Arbeitsblatt öffnen" : "Arbeitsblatt: zur Abgabe"),
-    stdAnleitung(n));
+      nxt && angefangen(nxt) ? "Weiter bei Aufgabe " + nxt.nr : nxt ? "Arbeitsblatt öffnen" : "Arbeitsblatt: zur Abgabe"));
   v.appendChild(dieser);
   // Fortschritt steht oben im Kopf (Balken + »n von m Pflicht erledigt«) – nicht noch einmal hier
-  // andere Stunden
   const alle = el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "Alle Stunden"));
   STUNDEN.forEach(m => {
-    const s = E.stunden[m];
-    if (m === n) { alle.appendChild(el("button", { type: "button", class: "std-z aktiv std-jetzt", onclick: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
-      el("span", { class: "std-nr" }, String(m)), el("span", { class: "std-t" }, s.titel), el("span", { class: "std-hier" }, "jetzt · oben"))); return; }
-    const d = el("details", { class: "auf std-z" },
-      el("summary", {}, el("span", { class: "std-nr" }, String(m)), el("span", { class: "std-t" }, s.titel)),
+    const s = E.stunden[m], A = aufgabenDer(m), f = A.filter(isDone).length;
+    const info = el("span", { class: "std-info" }, A.length ? "Aufgabe " + (A.length > 1 ? A[0].nr + "–" + A[A.length - 1].nr : A[0].nr) + " · " + f + " von " + A.length + " erledigt" : "");
+    if (m === n) { alle.appendChild(el("button", { type: "button", class: "std-z aktiv std-jetzt", onclick: () => { const d = $("#diese"); if (d) d.scrollIntoView({ behavior: "smooth", block: "start" }); } },
+      stdMarke(m), el("span", { class: "std-tt" }, el("span", { class: "std-t" }, s.titel), info), el("span", { class: "std-hier" }, "heute"))); return; }
+    alle.appendChild(el("details", { class: "auf std-z" },
+      el("summary", {}, stdMarke(m), el("span", { class: "std-tt" }, el("span", { class: "std-t" }, s.titel), info)),
       el("div", { class: "inh" }, stdAnleitung(m, true),
-        el("button", { type: "button", class: "btn klein leise", onclick: () => go("blatt", "std" + m) }, "Stunde " + m + " im Arbeitsblatt öffnen")));
-    alle.appendChild(d);
+        el("button", { type: "button", class: "btn klein leise", onclick: () => go("blatt", "std" + m) }, "Stunde " + m + " im Arbeitsblatt öffnen"))));
   });
-  const z = E.fahrplan.find(r => r.wann === "Für Schnelle"), da = E.fahrplan.find(r => r.wann === "Danach");
   alle.appendChild(zusatzKarte());
   alle.appendChild(el("div", { class: "std-extra" }, el("span", { class: "mk zart", style: "--mc:var(--brand)" }, "Check"), el("span", {}, el("b", {}, "Am Ende der Einheit: "), el("a", { href: "#check", onclick: e => { e.preventDefault(); go("check"); } }, "Mitarbeits-Check"), " – nur mit Startcode von Prof. HOLZER (ca. 10 min: 8 min Fragen, dann PDF).")));
   v.appendChild(alle);
@@ -1456,11 +1650,14 @@ function teilVon(n) {   // aus den Daten (ChatGPT Nr. 26): stunden[n].teil oder 
 function renderBlatt() {
   setTimeout(alleZuText, 0);
   const v = views.blatt; v.innerHTML = "";
+  // Sprungleiste (Stephan 14.12.2026): oben die Stunden, darunter die Aufgaben der Stunde, die du gerade ansiehst – jede antippbar
   const sprung = el("nav", { class: "sprung", "aria-label": "Springen zu" },
-    el("span", { class: "sp-l" }, "Stunde"),
-    STUNDEN.map(n => el("a", { href: "#blatt/std" + n, class: "sp-n" + (n === stunde ? " an" : ""), "aria-label": "Stunde " + n, onclick: e => { e.preventDefault(); go("blatt", "std" + n); } }, String(n))),
-    el("a", { href: "#blatt/zusatz", onclick: e => { e.preventDefault(); go("blatt", "zusatz"); } }, "Zusatz"),
-    el("a", { href: "#blatt/abgabe", class: "abg", onclick: e => { e.preventDefault(); go("blatt", "abgabe"); } }, "PDF"));
+    el("div", { class: "sp-r1" },
+      el("span", { class: "sp-l" }, "Stunde"),
+      STUNDEN.map(n => el("a", { href: "#blatt/std" + n, class: "sp-n" + (n === stunde ? " an" : ""), "data-std": String(n), "aria-label": "Stunde " + n, onclick: e => { e.preventDefault(); spSetze(n); go("blatt", "std" + n); } }, el("small", {}, "Std."), String(n))),
+      el("a", { href: "#blatt/zusatz", "data-std": "z", onclick: e => { e.preventDefault(); spSetze("z"); go("blatt", "zusatz"); } }, "Zusatz"),
+      el("a", { href: "#blatt/abgabe", class: "abg", onclick: e => { e.preventDefault(); go("blatt", "abgabe"); } }, "PDF")),
+    el("div", { class: "sp-r2", id: "sp-auf", "aria-label": "Aufgaben dieser Stunde" }));
   v.appendChild(sprung);
   // ChatGPT-Designbericht Nr. 10: EIN Sammelknopf; die Beschriftung sagt, was der nächste Tipp macht
   v.appendChild(el("div", { class: "alle-zu" }, el("span", {}, "Aufgaben:"), el("button", { type: "button", class: "btn klein leise", id: "alle-zu-b", onclick: () => { alleZu(!!$$("article.aufg:not(.zu)").length); alleZuText(); } }, "Alle einklappen")));
@@ -1469,13 +1666,12 @@ function renderBlatt() {
     const st = E.stunden[n];
     const sec = el("section", { class: "std-block", id: "std" + n, "data-std": String(n), "aria-labelledby": "h-std" + n },
       el("header", { class: "std-kopf", role: "button", tabindex: "0", "aria-controls": "sr" + n, onclick: () => stdUm(n), onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stdUm(n); } } },
-        el("div", { class: "std-kz" }, el("div", { class: "eyebrow" }, "Stunde " + n + " · " + st.buch), el("h2", { id: "h-std" + n }, st.titel),
+        stdMarke(n),
+        el("div", { class: "std-kz" }, el("div", { class: "eyebrow" }, "Stunde " + n + (st.buch ? " · " + st.buch : "")), el("h2", { id: "h-std" + n }, st.titel),
           el("p", { class: "std-zahl", id: "sz" + n })),
         el("span", { class: "a-pfeil", "aria-hidden": "true", html: "<svg viewBox='0 0 24 24' width='24' height='24'><path d='M6 9l6 6 6-6' fill='none' stroke='currentColor' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>" })));
     const rumpf = el("div", { class: "std-rumpf", id: "sr" + n });
-    if (st.start) rumpf.appendChild(el("div", { class: "darum" }, el("div", { class: "darum-t" }, el("span", { class: "darum-l" }, "Darum geht's heute"), el("h3", {}, st.start.frage), el("p", {}, st.start.text)),
-      el("button", { type: "button", class: "darum-b", "aria-label": "Bild groß", onclick: () => lupe(bildSrc(st.start.bild), st.start.frage) }, el("img", { src: bildSrc(st.start.bild), alt: "" }))));
-    rumpf.appendChild(el("p", { class: "ziel" }, st.ziel));
+    // »Darum geht's heute« und Ziel stehen auf »Heute« (Stephan 14.12.2026: im Arbeitsblatt nur die Aufgaben)
     sec.appendChild(rumpf);
     const so = el("details", { class: "auf solaeuft" }, el("summary", {}, "So läuft die Stunde"),
       el("div", { class: "inh" }, el("ol", { class: "ablauf" }, (ABLAUF[n] || []).map(([m, txt, tid]) => {
@@ -1500,7 +1696,29 @@ function renderBlatt() {
   zs.appendChild(zr); v.appendChild(zs); stdZu("z", stdIstZu("z"), true);
   const ze = zieleErreicht(); if (ze) { v.appendChild(ze); stdZu("ze", stdIstZu("ze"), true); }
   v.appendChild(abgabe());
+  spSetze(spAktiv || stunde || 1);
 }
+/* Aufgaben-Zeile der Sprungleiste: folgt der Stunde, die gerade im Bild ist */
+let spAktiv = 0;
+function spSetze(n) {
+  const box = document.getElementById("sp-auf"); if (!box) return;
+  spAktiv = n; const k = String(n);
+  $$(".sprung .sp-r1 a[data-std]").forEach(a => a.classList.toggle("sicht", a.dataset.std === k));
+  const liste = k === "z" ? ZUSATZ : aufgabenDer(+n);
+  box.innerHTML = "";
+  box.appendChild(el("span", { class: "sp-l" }, k === "z" ? "Zusatz:" : "Stunde " + n + ":"));
+  liste.forEach(t => { const d = isDone(t);
+    box.appendChild(el("a", { href: "#blatt/" + t.id, class: "sp-a" + (d ? " fertig" : ""), "aria-label": "Aufgabe " + t.nr + (d ? " – erledigt" : ""), onclick: e => { e.preventDefault(); go("blatt", t.id); } },
+      "Aufgabe " + t.nr, d ? el("span", { class: "sp-ok", html: ICON.haken }) : null)); });
+}
+function spFolgen() {   // beim Scrollen: welche Stunde ist gerade oben?
+  if (ansicht !== "blatt") return; const sp = $(".sprung"); if (!sp) return;
+  const grenze = sp.getBoundingClientRect().bottom + 30; let akt = null;
+  $$("#v-blatt .std-block[data-std]").forEach(b => { if (b.dataset.std === "ze") return; if (b.getBoundingClientRect().top <= grenze) akt = b.dataset.std; });
+  if (akt === null) akt = String(stunde || 1);
+  if (akt !== String(spAktiv)) spSetze(akt === "z" ? "z" : +akt);
+}
+window.addEventListener("scroll", () => { clearTimeout(spFolgen.t); spFolgen.t = setTimeout(spFolgen, 80); }, { passive: true });
 function balken([m, txt]) {
   const hw = /Ohne Handy/.test(txt);
   const text = txt.replace(/\s*Ohne Handy zuhören\./, "");
@@ -1585,7 +1803,7 @@ function aufgabeBau(t, zusatz) {
   const card = el("article", { class: "aufg" + (zusatz ? " zus" : "") + (isDone(t) ? " fertig" : ""), id: "card_" + t.id, "aria-labelledby": "ti_" + t.id });
   const marke = t.marke || (t.frei ? null : "SELBSTSTUDIUM");
   card.appendChild(el("header", { class: "a-kopf" },
-    el("span", { class: "a-nr", "aria-hidden": "true" }, String(t.nr)),
+    el("span", { class: "a-nr", "aria-hidden": "true" }, el("small", {}, "Aufgabe"), String(t.nr)),
     el("div", { class: "a-tt" }, el("div", { class: "a-meta" }, kchip(t), mk(marke, true), t.zeit ? el("span", { class: "zeit" }, "ca. " + t.zeit + " min") : null, t.src ? el("span", { class: "quelle" }, t.src) : null),
       el("h3", { id: "ti_" + t.id }, el("span", { class: "sr" }, "Aufgabe " + t.nr + ": "), t.title.replace(/^VERSUCH K[\d.]+-V\d+: /, ""))),
     el("span", { class: "a-ok", "aria-label": isDone(t) ? "erledigt" : "offen", html: isDone(t) ? ICON.haken : "" })));
@@ -1658,7 +1876,8 @@ function feld(t, f) {
   }
   return w;
 }
-function fertigMarke(t) { if (isDone(t) && !S.chk["fertig_" + t.id]) { S.chk["fertig_" + t.id] = Date.now(); save(); } const c = document.getElementById("card_" + t.id); if (!c) return; const d = isDone(t); c.classList.toggle("fertig", d); const o = $(".a-ok", c); o.innerHTML = d ? ICON.haken : ""; o.setAttribute("aria-label", d ? "erledigt" : "offen"); }
+function fertigMarke(t) { if (isDone(t) && !S.chk["fertig_" + t.id]) { S.chk["fertig_" + t.id] = Date.now(); save(); } const c = document.getElementById("card_" + t.id); if (!c) return; const d = isDone(t); c.classList.toggle("fertig", d); const o = $(".a-ok", c); o.innerHTML = d ? ICON.haken : ""; o.setAttribute("aria-label", d ? "erledigt" : "offen");
+  const sa = document.querySelector('.sp-a[href="#blatt/' + t.id + '"]'); if (sa && sa.classList.contains("fertig") !== d) spSetze(spAktiv); }
 /* ---------- Handschrift: Blatt per Hand, Foto machen (Stephan 18.11.2026) ---------- */
 ICON.stift = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg>';
 ICON.kamera = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
@@ -1766,7 +1985,7 @@ function theorieKarte(k, kid, ohneKopf, inTheorie) {
     el("div", { class: "tk-kopf" }, ohneKopf ? null : el("span", { class: "eyebrow" }, "Theorie-Karte"), el("b", {}, kk.titel)),
     kk.bild ? bild(kk.bild, kk.alt, "abb tk-bild") : null,
     el("ul", {}, (kk.satz || []).map(s => el("li", { html: md(s) }))),
-    kk.formeln && kk.formeln.length ? el("dl", { class: "formeln" }, kk.formeln.map(([f, b]) => el("div", {}, el("dt", {}, f), el("dd", {}, b)))) : null,
+    kk.formeln && kk.formeln.length ? el("dl", { class: "formeln" }, kk.formeln.map(([f, b]) => el("div", {}, el("dt", { html: f.indexOf(" = ") >= 0 || / [:/÷] /.test(f) ? formelHtml(esc(f)) : fIndex(esc(f)) }), el("dd", { html: md(b) })))) : null,
     el("p", { class: "tk-fuss" }, kk.buch ? el("span", {}, kk.buch) : null, kk.link && !inTheorie ? el("button", { type: "button", class: "lnk", onclick: () => { const r = intern(kk.link); if (r) go(r[0], r[1]); } }, "Mehr in der Theorie") : null));
 }
 function pruefen(t, card) {
@@ -1891,7 +2110,7 @@ function simBox(name, inAufgabe) {
 
 /* ---------- ABGABE ---------- */
 function abgabe() {
-  const sec = el("section", { class: "std-block", id: "abgabe" }, el("header", { class: "std-kopf" }, el("div", { class: "eyebrow" }, "Am Ende jeder Stunde"), el("h2", {}, "PDF erstellen und abgeben")));
+  const sec = el("section", { class: "std-block", id: "abgabe" }, el("header", { class: "std-kopf" }, el("div", { class: "eyebrow" }, E.meta.stunden > 1 ? "Am Ende der Einheit · Stunde " + E.meta.stunden : "Am Ende der Stunde"), el("h2", {}, "PDF erstellen und abgeben")));
   const k = el("div", { class: "karte" });
   const n = el("input", { type: "text", id: "name", autocomplete: "name", value: S.name || "" }); n.addEventListener("input", () => { S.name = n.value; save(); });
   const kl = el("div", { class: "seg seg-kl", role: "group", "aria-label": "Klasse" }, E.meta.klassen.map(c => el("button", { type: "button", "aria-pressed": String(S.klasse === c), onclick: e => { S.klasse = c; save(); $$("button", kl).forEach(b => b.setAttribute("aria-pressed", String(b.textContent === c))); } }, c)));
@@ -1917,7 +2136,7 @@ function abgabe() {
   k.appendChild(el("textarea", { id: "kopie-feld", class: "kopie-feld", hidden: true, rows: "6", readonly: true }));
   const lb = el("div", { class: "loes-alle-box" }); lb.appendChild(el("button", { type: "button", class: "btn klein", id: "loes-alle", hidden: !S.pdfDone, onclick: () => loesungenAlle(lb) }, "Musterlösungen ansehen (nach der PDF)"));
   k.appendChild(lb);
-  k.appendChild(el("p", { class: "leise-t" }, (E.meta.stunden > 1 ? "Stunde 1–" + (E.meta.stunden - 1) + ": Die PDF ist dein Zwischenstand und deine Sicherheitskopie. " : "") + "Stunde " + E.meta.stunden + ": Arbeitsblatt-PDF in LMS abgeben."));
+  k.appendChild(el("p", { class: "leise-t" }, "Abgeben musst du nur einmal: " + (E.meta.stunden > 1 ? "in Stunde " + E.meta.stunden + ", wenn alles fertig ist" : "am Ende der Stunde") + " – Arbeitsblatt-PDF in LMS."));
   sec.appendChild(k); return sec;
 }
 
@@ -2008,11 +2227,11 @@ function renderMehr() {
     el("div", { id: "resetwrap" })));
   v.appendChild(el("section", { class: "karte" }, el("h2", { class: "h-klein" }, "So funktioniert's"),
     el("ol", { class: "fl" }, ["Oben auf »Heute« tippst du die Stunde an, die Prof. HOLZER ansagt.", "Unter »Heute« steht kurz, was du liest und welche Aufgaben dran sind. Was gerade dran ist, sagt Prof. HOLZER an – wenn wir gemeinsam besprechen: Ohne Handy.",
-      "Bei jeder Aufgabe gibt es drei Tipps. Tipps kosten nichts.", "Am Ende jeder Stunde: PDF erstellen. Die PDF ist auch deine Sicherheitskopie.", "Die Theorie ist zum Nachschlagen. Über »Kapitel« springst du direkt hin."].map(s => el("li", {}, s)))));
+      "Bei jeder Aufgabe gibt es drei Tipps. Tipps kosten nichts.", "Am Ende der Einheit: PDF erstellen und in LMS abgeben – nur einmal.", "Die Theorie ist zum Nachschlagen. Über »Kapitel« springst du direkt hin."].map(s => el("li", {}, s)))));
   zeigeStand();
 }
 function zeigeStand() {
-  const txt = !storageOk ? "Achtung: Dieser Browser speichert nicht. Erstelle am Ende jeder Stunde die PDF." :
+  const txt = !storageOk ? "Achtung: Dieser Browser speichert nicht. Nimm Chrome. Sonst vor dem Schließen die PDF erstellen – als Sicherung, nicht abgeben." :
     "Gespeichert" + (gespeichertUm ? " um " + gespeichertUm.toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" }) : "") + " auf diesem Handy · " + pdfZustand()[1];
   ["#stand-heute", "#stand-mehr"].forEach(s => { const e = $(s); if (e) e.textContent = txt; });
   if (document.getElementById("fp-knopf")) fpKnopf();
@@ -2087,10 +2306,7 @@ function pdfErstellen() {
   if (!S.name.trim()) { st.textContent = "Bitte zuerst deinen Namen eintragen."; $("#name").focus(); return; }
   if (!S.klasse && E.meta.klassen.length) { st.textContent = "Bitte zuerst deine Klasse antippen – sie steht in der PDF und im Dateinamen, damit Prof. HOLZER sie in LMS richtig zuordnet."; const kb = $(".seg-kl button"); if (kb) { kb.scrollIntoView({ block: "center" }); kb.focus(); } return; }
   if (!window.jspdf) { st.textContent = "PDF-Baustein fehlt."; return; }
-  if (!stunde && STUNDEN.length > 1) {   // ChatGPT-Designbericht Nr. 6: ohne gewählte Stunde erst fragen (Zwischenstand oder Endabgabe)
-    st.textContent = ""; st.append(el("b", {}, "Für welche Stunde ist diese PDF?"), el("span", { class: "pdf-stwahl" }, STUNDEN.map(n => el("button", { type: "button", class: "btn klein", onclick: () => { setStunde(n); pdfErstellen(); } }, n === STD_MAX ? "Stunde " + n + " (Endabgabe)" : "Stunde " + n))));
-    return;
-  }
+  // Stephan 14.12.2026: kein Zwischenstand mehr – es gibt nur EINE PDF, die am Ende der Einheit abgegeben wird
   const { jsPDF } = window.jspdf, doc = new jsPDF({ unit: "mm", format: "a4" });
   try { doc.addFileToVFS("C-R.ttf", FONT_R); doc.addFont("C-R.ttf", "C", "normal"); doc.addFileToVFS("C-B.ttf", FONT_B); doc.addFont("C-B.ttf", "C", "bold"); doc.setFont("C", "normal"); } catch (e) {}
   const W = 210, L = 16, R = W - 16, B = 280; let y = 16;
@@ -2104,7 +2320,7 @@ function pdfErstellen() {
   const strich = (x, yy) => { doc.setDrawColor(...GRAU); doc.setLineWidth(.5); doc.line(x, yy - 1.5, x + 3, yy - 1.5); doc.setLineWidth(.2); };
   // Kopf
   doc.setFillColor(...fachRgb()); doc.rect(0, 0, W, 26, "F"); doc.setTextColor(255, 255, 255); doc.setFont("C", "bold"); doc.setFontSize(15);
-  const zwischen = stunde > 0 && stunde < STD_MAX;   // Stephan 28.11.: Zwischenstand ohne Note
+  const zwischen = false;   // Stephan 14.12.2026: Zwischenstand-PDF gestrichen (Kadetten glaubten, sie müssten sie abgeben)
   doc.text("Arbeitsblatt · " + E.meta.kurztitel + (zwischen ? " · Zwischenstand nach Stunde " + stunde : ""), L, 11); doc.setFont("C", "normal"); doc.setFontSize(10.5); doc.text(E.meta.eyebrow, L, 18);
   try { const lg = document.querySelector("img.logo"); if (lg && lg.src.indexOf("data:image/png") === 0) doc.addImage(lg.src, "PNG", R - 10.5, 4, 10.5, 12.4); } catch (e) {}
   const jetzt = new Date(); doc.text("Abgabe: " + jetzt.toLocaleDateString("de-AT") + " " + jetzt.toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" }), R - 13, 18, { align: "right" });
@@ -2458,9 +2674,7 @@ const APP_BROWSER = /Instagram|FBAN|FBAV|Snapchat|Teams\/|; wv\)|Line\/|TikTok|M
 function pdfZustand() {
   if (!S.pdfDone) return ["gelb", "Noch keine Abgabe-PDF erstellt."];
   if (S.pdfSig !== sig()) return ["gelb", "Seit der letzten Abgabe-PDF geändert – neue PDF erstellen."];
-  const jetzt = stunde && stunde < STD_MAX ? stunde : 0;
-  if (S.pdfStd != null && (S.pdfStd || 0) !== jetzt) return ["gelb", "Deine letzte Abgabe-PDF war " + (S.pdfStd ? "für Stunde " + S.pdfStd : "die Endabgabe") + " – für " + (jetzt ? "Stunde " + jetzt : "die Endabgabe") + " neu erstellen."];
-  return ["gruen", "Abgabe-PDF passt zu deinen Antworten" + (S.pdfStd ? " (Stunde " + S.pdfStd + ")" : "") + "."];
+  return ["gruen", "Abgabe-PDF passt zu deinen Antworten."];
 }
 function pdfErinnerung() {
   const p = document.getElementById("pdf-erinn"); if (!p) return;
