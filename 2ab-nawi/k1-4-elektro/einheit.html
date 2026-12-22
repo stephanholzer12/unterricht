@@ -2229,6 +2229,9 @@ function baueTheorie() {
     Array.isArray(E.ziele) && E.ziele.length ? null : el("h3", {}, "Das kannst du nachher"), Array.isArray(E.ziele) && E.ziele.length ? null : el("ul", {}, (TH.lernziele || []).map(s => el("li", { html: md(s) }))),
     el("h3", {}, "Fachbegriffe"), tabelle(TH.begriffe || []));
   v.appendChild(kurz);
+  // Zusatztheorie »Noch mehr wissen« – die Knöpfe »Zusatztheorie« springen hierher (nachgerüstet, Baukasten v19)
+  if ((TH.schnelle || []).length) v.appendChild(el("section", { class: "teil", id: "schnelle", "data-kap": "Zusatztheorie" }, el("div", { class: "eyebrow" }, "Freiwillig"), el("h2", {}, "Noch mehr wissen"),
+    TH.schnelle.map(it => el("div", { class: "abschn", id: it.id }, el("h3", {}, it.title, it.pill ? el("span", { class: "pill" }, it.pill) : null), (it.blocks || []).map(block).filter(Boolean)))));
   // aktuelles Kapitel beim Scrollen
   // oben: Stunde und Kapitel (Stephan 11.12.2026)
   const kapAkt = s => { const k = $("#kap-akt"); k.textContent = ""; if (s.dataset.std) k.appendChild(el("span", { class: "kap-std" }, "Stunde " + s.dataset.std)); k.appendChild(el("span", { class: "kap-t" }, s.dataset.kap)); };
