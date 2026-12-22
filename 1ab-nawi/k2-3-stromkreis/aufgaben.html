@@ -810,7 +810,7 @@ html.leisten-weg .kapleiste{top:10px}
 .std-rumpf{margin-left:14px;padding-left:12px;border-left:3px solid color-mix(in srgb,var(--brand) 30%,transparent)}
 .std-rumpf>article.aufg,.std-rumpf>.balken{position:relative}
 .std-rumpf>article.aufg::before{content:"";position:absolute;left:-15px;top:34px;width:13px;border-top:3px solid color-mix(in srgb,var(--brand) 30%,transparent)}
-@media (max-width:360px){.std-rumpf{margin-left:8px;padding-left:9px}.std-rumpf>article.aufg::before{left:-12px;width:10px}}
+@media (max-width:430px){.std-rumpf{margin-left:3px;padding-left:9px}.std-rumpf>article.aufg::before{left:-12px;width:10px}}
 
 /* Theorie: Stundenleiste wie im Arbeitsblatt (Stephan 20.12.2026) */
 .th-sprung{margin-bottom:12px}
@@ -819,6 +819,8 @@ html.leisten-weg .kapleiste{top:10px}
 .th-sprung .sp-r2 a.sp-a.an{background:var(--brand);color:#fff;box-shadow:none}
 .teil{scroll-margin-top:170px}
 /* ---- Ende v19 ---- */
+/* v19: Skizze in der Hilfe-Box trotz Baum-Einrückung mindestens so groß wie vorher (Test t26) */
+@media (max-width:430px){.std-rumpf details.klappt svg{width:calc(100% + 12px)!important;max-width:none!important;margin-inline:-6px}}
 </style>
 <style>/* Fachfarben (Claude, 27.11.2026) – wie im Vorab-Design v10: jedes Fach hat seine eigene Hauptfarbe.
    NAWI bleibt Feldgrün (Standard in design.css). Weiß auf jeder Fachfarbe mind. 7 : 1. */
