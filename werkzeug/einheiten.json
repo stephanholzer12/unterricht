@@ -540,6 +540,189 @@
   }
  },
  {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/k2-3-stromkreis",
+  "kapitel": "K2.3",
+  "titel": "Der elektrische Stromkreis",
+  "block": "E Physik",
+  "jahresplan": "E19",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "fahrplan": {
+   "ansicht": "kompakt",
+   "text": "Vier Stunden. Arbeitsblatt und Theorie stehen auf EINER Seite, du gibst EIN PDF ab. Keine Hausübung. Welche Stunde heute dran ist, tippst du oben auf der Seite an.",
+   "zeilen": [
+    {
+     "wann": "Stunde 1",
+     "titel": "Zwölf Stunden ohne Strom: Was fließt da?",
+     "marke": "SELBSTSTUDIUM",
+     "lesen": "Buch S. 81–84 · Strom fließt nur im geschlossenen Kreis",
+     "folge": [
+      [
+       "BESPRECHEN",
+       "Weißt du noch?"
+      ],
+      [
+       "SELBSTSTUDIUM",
+       "Buch lesen"
+      ],
+      [
+       "BESPRECHEN",
+       "Prof. HOLZER erklärt"
+      ],
+      [
+       "",
+       "Aufgabe 1"
+      ],
+      [
+       "BESPRECHEN",
+       "Sicherung"
+      ],
+      [
+       "PARTNERCHECK",
+       "Partnercheck"
+      ]
+     ],
+     "buch": "Buch S. 81–84",
+     "aufgaben": "1",
+     "theorie": "Teil 1 Stromkreis",
+     "abgabe": ""
+    },
+    {
+     "wann": "Stunde 2",
+     "titel": "Leitet es oder leitet es nicht?",
+     "marke": "VERSUCH",
+     "lesen": "Buch S. 85 · Leiter und Nichtleiter · Akku-Brand: ein Kurzschluss von innen",
+     "folge": [
+      [
+       "BESPRECHEN",
+       "Weißt du noch?"
+      ],
+      [
+       "VERSUCH",
+       "VERSUCH · Aufgabe 2"
+      ],
+      [
+       "PODCAST",
+       "Podcast"
+      ],
+      [
+       "PODCAST",
+       "Aufgabe 3"
+      ],
+      [
+       "BESPRECHEN",
+       "Prof. HOLZER erklärt"
+      ],
+      [
+       "BESPRECHEN",
+       "Sicherung"
+      ]
+     ],
+     "buch": "Buch S. 85",
+     "aufgaben": "2, 3",
+     "theorie": "Teil 2 Leiter, Teil 3 Akku",
+     "abgabe": ""
+    },
+    {
+     "wann": "Stunde 3",
+     "titel": "Ab wann wird Strom gefährlich?",
+     "marke": "DEMO",
+     "lesen": "Widerstand · Buch S. 86–90, 92 · Das Ohm'sche Gesetz · Ab wann Strom gefährlich ist",
+     "folge": [
+      [
+       "BESPRECHEN",
+       "Weißt du noch?"
+      ],
+      [
+       "DEMO",
+       "DEMO Widerstand"
+      ],
+      [
+       "SELBSTSTUDIUM",
+       "Buch lesen"
+      ],
+      [
+       "BESPRECHEN",
+       "Prof. HOLZER erklärt"
+      ],
+      [
+       "",
+       "Aufgabe 4"
+      ],
+      [
+       "BESPRECHEN",
+       "Sicherung"
+      ],
+      [
+       "BESPRECHEN",
+       "Aufstellen im Raum"
+      ]
+     ],
+     "buch": "Buch S. 86–90, 92",
+     "aufgaben": "4",
+     "theorie": "Teil 4 Ohm, Teil 5 Gefahr",
+     "abgabe": ""
+    },
+    {
+     "wann": "Stunde 4",
+     "titel": "Was kostet dich der Strom?",
+     "marke": "SELBSTSTUDIUM",
+     "lesen": "Buch S. 90, 93–96 · Leistung und Stromkosten",
+     "folge": [
+      [
+       "BESPRECHEN",
+       "Weißt du noch?"
+      ],
+      [
+       "",
+       "Aufgabe 5"
+      ],
+      [
+       "SELBSTSTUDIUM",
+       "Buch lesen"
+      ],
+      [
+       "BESPRECHEN",
+       "Prof. HOLZER erklärt"
+      ],
+      [
+       "",
+       "Aufgabe 6"
+      ],
+      [
+       "BESPRECHEN",
+       "Sicherung"
+      ],
+      [
+       "",
+       "Ziele erreicht?"
+      ]
+     ],
+     "buch": "Buch S. 90, 93–96",
+     "aufgaben": "5, 6",
+     "theorie": "Teil 6 Stromkosten",
+     "abgabe": "Arbeitsblatt-PDF in LMS"
+    },
+    {
+     "wann": "Für Schnelle",
+     "lesen": "Quellen-Check: Akku-Brand mit Wasser löschen?, Virtueller Versuch K2.3-VV1: Finde den Fehler, Lämpchen, LED und E-Auto, Zwölf Stunden Blackout: Reicht das Aggregat?, Mindmap: Alles über Strom",
+     "aufgaben": "Zusatz 7–11",
+     "zeit": "ca. 44 min",
+     "abgabe": "freiwillig"
+    },
+    {
+     "wann": "Danach",
+     "lesen": "Mitarbeits-Check: 10 Fragen aus deinen Pflichtaufgaben, ca. 10 min (8 min Fragen, dann PDF), zählt zur Mitarbeit – Start mit dem Code von Prof. HOLZER"
+    }
+   ]
+  },
+  "lehrerseite": "https://claude.ai/artifact/63DRxtLparT97oTFF5r9o1"
+ },
+ {
   "klasse": "2AB",
   "fach": "NAWI",
   "ordner": "2ab-nawi/test1-training",
