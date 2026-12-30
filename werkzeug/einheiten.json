@@ -3423,5 +3423,1548 @@
   },
   "lehrerseite": "https://claude.ai/artifact/RknDezX91aGrafrUFaqtJd",
   "aktuell": true
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e20-gefaehrliche-stoffe",
+  "kapitel": "E20",
+  "titel": "Umgang mit gefährlichen Stoffen",
+  "block": "F Chemie",
+  "jahresplan": "E20",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 33–42, 230"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e21-stoffe-reinstoffe-gemische",
+  "kapitel": "E21",
+  "titel": "Stoffe, Reinstoffe, Gemische",
+  "block": "F Chemie",
+  "jahresplan": "E21",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 100–111"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e22-trennverfahren",
+  "kapitel": "E22",
+  "titel": "Trennverfahren",
+  "block": "F Chemie",
+  "jahresplan": "E22",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 100–111"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e23-atommodelle-atomkern-huelle",
+  "kapitel": "E23",
+  "titel": "Atommodelle, Atomkern und Hülle",
+  "block": "F Chemie",
+  "jahresplan": "E23",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 112–115"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e24-periodensystem",
+  "kapitel": "E24",
+  "titel": "Das Periodensystem",
+  "block": "F Chemie",
+  "jahresplan": "E24",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 116–121"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e25-chemische-formeln",
+  "kapitel": "E25",
+  "titel": "Chemische Formeln",
+  "block": "F Chemie",
+  "jahresplan": "E25",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 128–134"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e26-warenlehre-produkte",
+  "kapitel": "E26",
+  "titel": "Warenlehre, Produkte vergleichen",
+  "block": "F Chemie",
+  "jahresplan": "E26",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e27-merkmale-des-lebens",
+  "kapitel": "E27",
+  "titel": "Merkmale des Lebens, Lebensvorgänge",
+  "block": "G Biologie",
+  "jahresplan": "E27",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 136–138"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e28-aufbau-aus-zellen",
+  "kapitel": "E28",
+  "titel": "Aufbau aus Zellen",
+  "block": "G Biologie",
+  "jahresplan": "E28",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 138–142"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e29-zelle",
+  "kapitel": "E29",
+  "titel": "Die Zelle",
+  "block": "G Biologie",
+  "jahresplan": "E29",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 139–149"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e30-mikroskopieren",
+  "kapitel": "E30",
+  "titel": "Mikroskopieren",
+  "block": "G Biologie",
+  "jahresplan": "E30",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 24–27"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e31-organe-pflanzen-tiere",
+  "kapitel": "E31",
+  "titel": "Organe von Pflanzen und Tieren",
+  "block": "G Biologie",
+  "jahresplan": "E31",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 150–171"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e32-pilze",
+  "kapitel": "E32",
+  "titel": "Pilze",
+  "block": "G Biologie",
+  "jahresplan": "E32",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 176–180"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e33-viren-gesundheitsinfo",
+  "kapitel": "E33",
+  "titel": "Viren, verlässliche Gesundheitsinformation",
+  "block": "G Biologie",
+  "jahresplan": "E33",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 181–186"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e34-organsysteme-mensch",
+  "kapitel": "E34",
+  "titel": "Organe und Organsysteme des Menschen",
+  "block": "G Biologie",
+  "jahresplan": "E34",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 172–175"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e35-interdisziplinaritaet",
+  "kapitel": "E35",
+  "titel": "Interdisziplinarität",
+  "block": "G Biologie",
+  "jahresplan": "E35",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 10–14"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e8-oekosystem",
+  "kapitel": "E8",
+  "titel": "Ökosystem",
+  "block": "C Ökologie",
+  "jahresplan": "E8",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 188–198"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e6-freilandtag",
+  "kapitel": "E6",
+  "titel": "Freilandtag",
+  "block": "C Ökologie",
+  "jahresplan": "E6",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 217–230"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e10-wasser",
+  "kapitel": "E10",
+  "titel": "Wasser",
+  "block": "C Ökologie",
+  "jahresplan": "E10",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 204–216"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e7-auswertung-freiland",
+  "kapitel": "E7",
+  "titel": "Auswertung der Freilandarbeit",
+  "block": "C Ökologie",
+  "jahresplan": "E7",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 233, 33"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e9-nahrungsbeziehungen",
+  "kapitel": "E9",
+  "titel": "Nahrungsbeziehungen",
+  "block": "C Ökologie",
+  "jahresplan": "E9",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 191–197"
+ },
+ {
+  "klasse": "1AB",
+  "fach": "NAWI",
+  "ordner": "1ab-nawi/e11-genutzte-oekosysteme",
+  "kapitel": "E11",
+  "titel": "Vom Menschen genutzte Ökosysteme",
+  "jahresplan": "E11",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 199–203"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e11-gesteine-minerale",
+  "kapitel": "E11",
+  "titel": "Gesteine und Minerale",
+  "block": "D Anorganische Rohstoffe",
+  "jahresplan": "E11",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 74–84"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e12-metalle-eisen-stahl",
+  "kapitel": "E12",
+  "titel": "Metalle, Eisen und Stahl",
+  "block": "D Anorganische Rohstoffe",
+  "jahresplan": "E12",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 85–98"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e13-edelmetalle-rohstoffe",
+  "kapitel": "E13",
+  "titel": "Edelmetalle, kritische Rohstoffe",
+  "block": "D Anorganische Rohstoffe",
+  "jahresplan": "E13",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 99–118"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e14-salze-kunstduenger",
+  "kapitel": "E14",
+  "titel": "Salze und Kunstdünger",
+  "block": "D Anorganische Rohstoffe",
+  "jahresplan": "E14",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 65–72"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e15-glas-zement-keramik",
+  "kapitel": "E15",
+  "titel": "Glas, Zement, Keramik",
+  "block": "D Anorganische Rohstoffe",
+  "jahresplan": "E15",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 119–132"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e16-kohlenstoff-basis",
+  "kapitel": "E16",
+  "titel": "Kohlenstoff als Basis",
+  "block": "E Grundlagen organische Chemie",
+  "jahresplan": "E16",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 134–137"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e17-kohlenwasserstoffe",
+  "kapitel": "E17",
+  "titel": "Kohlenwasserstoffe",
+  "block": "E Grundlagen organische Chemie",
+  "jahresplan": "E17",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 137–139, 147–153"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e18-funktionelle-gruppen",
+  "kapitel": "E18",
+  "titel": "Funktionelle Gruppen",
+  "block": "E Grundlagen organische Chemie",
+  "jahresplan": "E18",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 140–146"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e19-alkohole",
+  "kapitel": "E19",
+  "titel": "Alkohole",
+  "block": "F Derivate & Anwendung",
+  "jahresplan": "E19",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 154–164"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e20-karbonsaeuren-gaerung",
+  "kapitel": "E20",
+  "titel": "Karbonsäuren und Gärung",
+  "block": "F Derivate & Anwendung",
+  "jahresplan": "E20",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e21-seifen-waschmittel",
+  "kapitel": "E21",
+  "titel": "Seifen und Waschmittel",
+  "block": "F Derivate & Anwendung",
+  "jahresplan": "E21",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 165–174"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e22-petrochemie-erdoel-erdgas",
+  "kapitel": "E22",
+  "titel": "Petrochemie, Erdöl und Erdgas",
+  "block": "G Organische Rohstoffe",
+  "jahresplan": "E22",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 196–206"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e23-kunststoffe",
+  "kapitel": "E23",
+  "titel": "Kunststoffe",
+  "block": "G Organische Rohstoffe",
+  "jahresplan": "E23",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 207–221"
+ },
+ {
+  "klasse": "2AB",
+  "fach": "NAWI",
+  "ordner": "2ab-nawi/e24-organische-rohstoffe",
+  "kapitel": "E24",
+  "titel": "Organische Rohstoffe",
+  "block": "G Organische Rohstoffe",
+  "jahresplan": "E24",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 176–195, 222–228"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e12-abwehrsystem-impfungen",
+  "kapitel": "E12",
+  "titel": "Abwehrsystem und Impfungen",
+  "block": "D Humanökologie",
+  "jahresplan": "E12",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 102–106, 122–143"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e13-sucht-suchtvorbeugung",
+  "kapitel": "E13",
+  "titel": "Sucht und Suchtvorbeugung",
+  "block": "D Humanökologie",
+  "jahresplan": "E13",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 144–155"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e14-psychohygiene-stress",
+  "kapitel": "E14",
+  "titel": "Psychohygiene und Stress",
+  "block": "D Humanökologie",
+  "jahresplan": "E14",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 156–164"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e15-verhaltensbiologie",
+  "kapitel": "E15",
+  "titel": "Verhaltensbiologie",
+  "block": "D Humanökologie",
+  "jahresplan": "E15",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 165–182"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e16-methoden-weltbilder",
+  "kapitel": "E16",
+  "titel": "Methoden der Naturwissenschaften, Weltbilder",
+  "block": "E Methoden & Größen",
+  "jahresplan": "E16",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 184–185"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e17-physikalische-groessen",
+  "kapitel": "E17",
+  "titel": "Physikalische Größen und ihre Messung",
+  "block": "E Methoden & Größen",
+  "jahresplan": "E17",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 186–194"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e18-newtonsche-gesetze",
+  "kapitel": "E18",
+  "titel": "Newtonsche Gesetze",
+  "block": "F Mechanik",
+  "jahresplan": "E18",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 196–202"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e19-bewegungen",
+  "kapitel": "E19",
+  "titel": "Bewegungen",
+  "block": "F Mechanik",
+  "jahresplan": "E19",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 203–217"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e20-arbeit-energie-leistung",
+  "kapitel": "E20",
+  "titel": "Arbeit, Energie, Leistung",
+  "block": "F Mechanik",
+  "jahresplan": "E20",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 218–223"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e21-relativitaetstheorie",
+  "kapitel": "E21",
+  "titel": "Relativitätstheorie",
+  "block": "F Mechanik",
+  "jahresplan": "E21",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 224–234"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e22-thermodynamik",
+  "kapitel": "E22",
+  "titel": "Thermodynamik",
+  "block": "G Energie & Energiewirtschaft",
+  "jahresplan": "E22",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 236–252"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e23-energietraeger-kraftwerke",
+  "kapitel": "E23",
+  "titel": "Energieträger und Kraftwerke",
+  "block": "G Energie & Energiewirtschaft",
+  "jahresplan": "E23",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 253–267"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e24-klimawandel-treibhauseffekt",
+  "kapitel": "E24",
+  "titel": "Klimawandel und Treibhauseffekt",
+  "block": "G Energie & Energiewirtschaft",
+  "jahresplan": "E24",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 268–288"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e25-gravitation-weltbilder",
+  "kapitel": "E25",
+  "titel": "Gravitation, Weltbilder, Sonnensystem",
+  "block": "H Mikro- & Makrokosmos",
+  "jahresplan": "E25",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 290–302"
+ },
+ {
+  "klasse": "3AB",
+  "fach": "NAWI",
+  "ordner": "3ab-nawi/e26-kern-teilchenphysik",
+  "kapitel": "E26",
+  "titel": "Kern- und Teilchenphysik",
+  "block": "H Mikro- & Makrokosmos",
+  "jahresplan": "E26",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 303–324"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e13-nervensystem-gehirn",
+  "kapitel": "E13",
+  "titel": "Nervensystem und Gehirn",
+  "block": "D Nervensystem & Biophysik",
+  "jahresplan": "E13",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 86–98"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e15-vererbung",
+  "kapitel": "E15",
+  "titel": "Grundlagen der Vererbung",
+  "block": "E Genetik",
+  "jahresplan": "E15",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 122–129"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e16-vom-gen-zum-protein",
+  "kapitel": "E16",
+  "titel": "Vom Gen zum Protein",
+  "block": "E Genetik",
+  "jahresplan": "E16",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 130–134"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e17-zellteilung",
+  "kapitel": "E17",
+  "titel": "Zellteilung",
+  "block": "E Genetik",
+  "jahresplan": "E17",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 135–138"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e18-erbgaenge",
+  "kapitel": "E18",
+  "titel": "Erbgänge",
+  "block": "E Genetik",
+  "jahresplan": "E18",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 139–152"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e19-gentechnik-techniken",
+  "kapitel": "E19",
+  "titel": "Gentechnik, Techniken",
+  "block": "F Gentechnik",
+  "jahresplan": "E19",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 154–162"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e20-gentechnik-nutzung-recht",
+  "kapitel": "E20",
+  "titel": "Gentechnik, Nutzung und Recht",
+  "block": "F Gentechnik",
+  "jahresplan": "E20",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 163–172"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e21-evolution",
+  "kapitel": "E21",
+  "titel": "Evolution",
+  "block": "G Evolution",
+  "jahresplan": "E21",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 174–196"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e22-evolution-mensch",
+  "kapitel": "E22",
+  "titel": "Evolution des Menschen",
+  "block": "G Evolution",
+  "jahresplan": "E22",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 197–202"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e23-hormonsystem",
+  "kapitel": "E23",
+  "titel": "Hormonsystem",
+  "block": "H Fortpflanzung & Sexualität",
+  "jahresplan": "E23",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 204–207"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e24-geschlechtsorgane-zyklus",
+  "kapitel": "E24",
+  "titel": "Geschlechtsorgane und Zyklus",
+  "block": "H Fortpflanzung & Sexualität",
+  "jahresplan": "E24",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 208–227"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e25-infektionen-sti",
+  "kapitel": "E25",
+  "titel": "Sexuell übertragbare Infektionen",
+  "block": "H Fortpflanzung & Sexualität",
+  "jahresplan": "E25",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 228–234"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e26-schwangerschaft-geburt",
+  "kapitel": "E26",
+  "titel": "Schwangerschaft und Geburt",
+  "block": "H Fortpflanzung & Sexualität",
+  "jahresplan": "E26",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 235–244"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e27-oekosysteme",
+  "kapitel": "E27",
+  "titel": "Ökosysteme",
+  "block": "I Ökosysteme & Waren",
+  "jahresplan": "E27",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 246–260"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e28-oekologisches-gleichgewicht",
+  "kapitel": "E28",
+  "titel": "Ökologisches Gleichgewicht",
+  "block": "I Ökosysteme & Waren",
+  "jahresplan": "E28",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 261–266"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e29-stoff-energiebilanzen",
+  "kapitel": "E29",
+  "titel": "Stoff- und Energiebilanzen",
+  "block": "I Ökosysteme & Waren",
+  "jahresplan": "E29",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 267–278"
+ },
+ {
+  "klasse": "4AB",
+  "fach": "NAWI",
+  "ordner": "4ab-nawi/e30-waren-konsum",
+  "kapitel": "E30",
+  "titel": "Waren und Konsum",
+  "block": "I Ökosysteme & Waren",
+  "jahresplan": "E30",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 280–292"
+ },
+ {
+  "klasse": "5AB",
+  "fach": "TÖW",
+  "ordner": "5ab-toew/e9-solar-wasserstofftechnologie",
+  "kapitel": "E9",
+  "titel": "Solar- und Wasserstofftechnologie",
+  "block": "C Angewandte Technologie",
+  "jahresplan": "E9",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 105–116"
+ },
+ {
+  "klasse": "5AB",
+  "fach": "TÖW",
+  "ordner": "5ab-toew/e10-it-bio-umwelttechnologie",
+  "kapitel": "E10",
+  "titel": "IT, Biotechnologie, Umwelttechnologie",
+  "block": "C Angewandte Technologie",
+  "jahresplan": "E10",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 94–104, 117–122"
+ },
+ {
+  "klasse": "5AB",
+  "fach": "TÖW",
+  "ordner": "5ab-toew/e11-baustoffe-bauphysik",
+  "kapitel": "E11",
+  "titel": "Baustoffe und Bauphysik",
+  "block": "D Angewandte Warenlehre",
+  "jahresplan": "E11",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 124–133"
+ },
+ {
+  "klasse": "5AB",
+  "fach": "TÖW",
+  "ordner": "5ab-toew/e12-nahrungsmittelindustrie",
+  "kapitel": "E12",
+  "titel": "Nahrungsmittelindustrie",
+  "block": "D Angewandte Warenlehre",
+  "jahresplan": "E12",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 134–141"
+ },
+ {
+  "klasse": "5AB",
+  "fach": "TÖW",
+  "ordner": "5ab-toew/e13-nanotechnologie-bionik",
+  "kapitel": "E13",
+  "titel": "Nanotechnologie und Bionik",
+  "block": "D Angewandte Warenlehre",
+  "jahresplan": "E13",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 142–155"
+ },
+ {
+  "klasse": "5AB",
+  "fach": "TÖW",
+  "ordner": "5ab-toew/e14-verpackung-abfallwirtschaft",
+  "kapitel": "E14",
+  "titel": "Verpackung und Abfallwirtschaft",
+  "block": "D Angewandte Warenlehre",
+  "jahresplan": "E14",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 156–164"
+ },
+ {
+  "klasse": "5AB",
+  "fach": "TÖW",
+  "ordner": "5ab-toew/e15-themenfeld-1",
+  "kapitel": "E15",
+  "titel": "Themenfeld I (Sport, Gesundheit, Wohnen)",
+  "block": "E Themenfelder zur Wahl",
+  "jahresplan": "E15",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 166–187"
+ },
+ {
+  "klasse": "5AB",
+  "fach": "TÖW",
+  "ordner": "5ab-toew/e16-themenfeld-2",
+  "kapitel": "E16",
+  "titel": "Themenfeld II (Verkehr, Energie, Rohstoffe)",
+  "block": "E Themenfelder zur Wahl",
+  "jahresplan": "E16",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true,
+  "buch": "S. 176–216"
+ },
+ {
+  "klasse": "2AK",
+  "fach": "PBGW",
+  "ordner": "2ak-pbgw/e8-wertekonflikte",
+  "kapitel": "E8",
+  "titel": "Wertekonflikte, Freiheit und Sicherheit",
+  "block": "C Werte & Meinungsbildung",
+  "jahresplan": "E8",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "2AK",
+  "fach": "PBGW",
+  "ordner": "2ak-pbgw/e9-aktuelles-thema",
+  "kapitel": "E9",
+  "titel": "Aktuelles Thema der Klasse",
+  "block": "C Werte & Meinungsbildung",
+  "jahresplan": "E9",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "2AK",
+  "fach": "PBGW",
+  "ordner": "2ak-pbgw/e10-debatte-sicherung",
+  "kapitel": "E10",
+  "titel": "Debatte und Sicherung",
+  "block": "C Werte & Meinungsbildung",
+  "jahresplan": "E10",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "2AK",
+  "fach": "PBGW",
+  "ordner": "2ak-pbgw/e11-politisches-system",
+  "kapitel": "E11",
+  "titel": "Das politische System Österreichs",
+  "block": "D Politisches System Österreichs",
+  "jahresplan": "E11",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "2AK",
+  "fach": "PBGW",
+  "ordner": "2ak-pbgw/e12-parlamentarismus",
+  "kapitel": "E12",
+  "titel": "Parlamentarismus",
+  "block": "D Politisches System Österreichs",
+  "jahresplan": "E12",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "2AK",
+  "fach": "PBGW",
+  "ordner": "2ak-pbgw/e13-wahlen-wahlrecht",
+  "kapitel": "E13",
+  "titel": "Wahlen und Wahlrecht",
+  "block": "D Politisches System Österreichs",
+  "jahresplan": "E13",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "2AK",
+  "fach": "PBGW",
+  "ordner": "2ak-pbgw/e14-interessenvertretung",
+  "kapitel": "E14",
+  "titel": "Interessenvertretung und Lobbyismus",
+  "block": "D Politisches System Österreichs",
+  "jahresplan": "E14",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "2AK",
+  "fach": "PBGW",
+  "ordner": "2ak-pbgw/e15-medien-meinungsbildung",
+  "kapitel": "E15",
+  "titel": "Medien und Meinungsbildung",
+  "block": "E Medien & Populismus",
+  "jahresplan": "E15",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "2AK",
+  "fach": "PBGW",
+  "ordner": "2ak-pbgw/e16-populismus-politik",
+  "kapitel": "E16",
+  "titel": "Populismus und Politik",
+  "block": "E Medien & Populismus",
+  "jahresplan": "E16",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "2AK",
+  "fach": "PBGW",
+  "ordner": "2ak-pbgw/e17-oesterreich-eu",
+  "kapitel": "E17",
+  "titel": "Österreich in der Europäischen Union",
+  "block": "F Österreich in Europa",
+  "jahresplan": "E17",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "3BK",
+  "fach": "PBGW",
+  "ordner": "3bk-pbgw/e7-moderner-staat",
+  "kapitel": "E7",
+  "titel": "Der moderne Staat, Aufklärung",
+  "block": "C Zeitenwende",
+  "jahresplan": "E7",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "3BK",
+  "fach": "PBGW",
+  "ordner": "3bk-pbgw/e8-industrielle-revolution",
+  "kapitel": "E8",
+  "titel": "Industrielle Revolution",
+  "block": "D Revolutionen der Technik",
+  "jahresplan": "E8",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "3BK",
+  "fach": "PBGW",
+  "ordner": "3bk-pbgw/e9-mikroelektronische-revolution",
+  "kapitel": "E9",
+  "titel": "Die mikroelektronische Revolution",
+  "block": "D Revolutionen der Technik",
+  "jahresplan": "E9",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "3BK",
+  "fach": "PBGW",
+  "ordner": "3bk-pbgw/e10-zivilisatorische-leistungen",
+  "kapitel": "E10",
+  "titel": "Zivilisatorische Leistungen, Sicherung",
+  "block": "D Revolutionen der Technik",
+  "jahresplan": "E10",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "3BK",
+  "fach": "PBGW",
+  "ordner": "3bk-pbgw/e11-arbeitswelt",
+  "kapitel": "E11",
+  "titel": "Arbeitswelt und Industrialisierung",
+  "block": "E Industrialisierung & Soziale Frage",
+  "jahresplan": "E11",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "3BK",
+  "fach": "PBGW",
+  "ordner": "3bk-pbgw/e12-soziale-frage",
+  "kapitel": "E12",
+  "titel": "Antworten auf die Soziale Frage",
+  "block": "E Industrialisierung & Soziale Frage",
+  "jahresplan": "E12",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "3BK",
+  "fach": "PBGW",
+  "ordner": "3bk-pbgw/e13-marktwirtschaft",
+  "kapitel": "E13",
+  "titel": "Marktwirtschaft und Planwirtschaft",
+  "block": "E Industrialisierung & Soziale Frage",
+  "jahresplan": "E13",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "3BK",
+  "fach": "PBGW",
+  "ordner": "3bk-pbgw/e14-nationalismus-nationalstaaten",
+  "kapitel": "E14",
+  "titel": "Nationalismus und Nationalstaaten",
+  "block": "F Nation & Ausgrenzung",
+  "jahresplan": "E14",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "3BK",
+  "fach": "PBGW",
+  "ordner": "3bk-pbgw/e15-ausgrenzung-rassismus",
+  "kapitel": "E15",
+  "titel": "Ausgrenzung, Rassismus, Antisemitismus",
+  "block": "F Nation & Ausgrenzung",
+  "jahresplan": "E15",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "3BK",
+  "fach": "PBGW",
+  "ordner": "3bk-pbgw/e16-kulturkonflikte",
+  "kapitel": "E16",
+  "titel": "Nationalitäten- und Kulturkonflikte",
+  "block": "F Nation & Ausgrenzung",
+  "jahresplan": "E16",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "3BK",
+  "fach": "PBGW",
+  "ordner": "3bk-pbgw/e17-globalisierung-arbeitswelt",
+  "kapitel": "E17",
+  "titel": "Globalisierung und Arbeitswelt heute",
+  "block": "F Nation & Ausgrenzung",
+  "jahresplan": "E17",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "5AK",
+  "fach": "IWK",
+  "ordner": "5ak-iwk/e4-auswirkungen-globalisierung",
+  "kapitel": "E4",
+  "titel": "Auswirkungen der Globalisierung",
+  "block": "B Globalisierung",
+  "jahresplan": "E4",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "5AK",
+  "fach": "IWK",
+  "ordner": "5ak-iwk/e8-naher-mittlerer-osten",
+  "kapitel": "E8",
+  "titel": "Naher und Mittlerer Osten",
+  "block": "D Fallstudien Weltregionen",
+  "jahresplan": "E8",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "5AK",
+  "fach": "IWK",
+  "ordner": "5ak-iwk/e9-fallstudie",
+  "kapitel": "E9",
+  "titel": "Fallstudie zur Wahl (Afrika, Lateinamerika, Indien)",
+  "block": "D Fallstudien Weltregionen",
+  "jahresplan": "E9",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "5AK",
+  "fach": "IWK",
+  "ordner": "5ak-iwk/e10-weltwirtschaft-weltpolitik",
+  "kapitel": "E10",
+  "titel": "Weltwirtschaft und Weltpolitik",
+  "block": "D Fallstudien Weltregionen",
+  "jahresplan": "E10",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "5AK",
+  "fach": "IWK",
+  "ordner": "5ak-iwk/e11-aktuelle-konfliktfelder",
+  "kapitel": "E11",
+  "titel": "Aktuelle Konfliktfelder",
+  "block": "E Konfliktfelder & Zusammenleben",
+  "jahresplan": "E11",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "5AK",
+  "fach": "IWK",
+  "ordner": "5ak-iwk/e12-diversitaet",
+  "kapitel": "E12",
+  "titel": "Diversität, multikulturelle Gesellschaft",
+  "block": "E Konfliktfelder & Zusammenleben",
+  "jahresplan": "E12",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "5AK",
+  "fach": "IWK",
+  "ordner": "5ak-iwk/e13-interkulturelles-lernen",
+  "kapitel": "E13",
+  "titel": "Interkulturelles Lernen und Integration",
+  "block": "E Konfliktfelder & Zusammenleben",
+  "jahresplan": "E13",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
+ },
+ {
+  "klasse": "5AK",
+  "fach": "IWK",
+  "ordner": "5ak-iwk/e14-eigene-lebenssituation",
+  "kapitel": "E14",
+  "titel": "Die eigene Lebenssituation",
+  "block": "E Konfliktfelder & Zusammenleben",
+  "jahresplan": "E14",
+  "seiten": [
+   "aufgaben.html"
+  ],
+  "versteckt": true,
+  "geruest": true
  }
 ]

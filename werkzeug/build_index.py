@@ -11,6 +11,7 @@ Daten:
 - einheiten.json: pro Einheit klasse, fach, ordner, kapitel, titel, block (z. B. "A Atombau & Bindung"),
   jahresplan (z. B. "E3"), seiten. Optional: "aktuell": true (sonst ist die zuletzt eingetragene Einheit
   »Gerade dran«), "versteckt": true (Einheit ist schon online, erscheint aber noch nicht in der Übersicht).
+  "geruest": true = leere Seite für eine künftige Einheit (gebaut von geruest.py), immer zusammen mit "versteckt".
   Test-Trainings: kapitel = "<Nr>. Test · <Datum>" (ohne block).
   Optional "dateien": {"stand": "18.10.2026", "zip": "…-v3.zip", "liste": ["…-TH-Lehrer-v2.pptx", …]} – die aktuell
   gültigen PPP-/Word-Dateien der Einheit; erscheinen nur auf der Lehrer-Seite.
@@ -671,7 +672,7 @@ def seite_lehrer(klassen):
             e2 = dict(v, unter=v["ordner"])
             # Auch ausgeblendete Test-Trainings sind keine Unterrichtseinheiten.
             ziel = test_rows if re.match(r"\d+\.\s*Test", v["kapitel"]) else rows
-            ziel.append(f'<div><div><span class="tag">versteckt</span> <strong>{esc(v["kapitel"])}</strong> {esc(v["titel"])}</div><div class="links small">{knoepfe(e2)}{sicht_knopf(v, False)}</div>{dateien_html(v)}</div>')
+            ziel.append(f'<div><div><span class="tag">{"leeres Gerüst · versteckt" if v.get("geruest") else "versteckt"}</span> <strong>{esc(v["kapitel"])}</strong> {esc(v["titel"])}</div><div class="links small">{knoepfe(e2)}{sicht_knopf(v, False)}</div>{dateien_html(v)}</div>')
         n = len(rows)
         h.append(f'<details class="mehr"><summary>Alle Einheiten ({n})</summary><div class="ulist">{"".join(rows)}</div></details>')
         if test_rows:
