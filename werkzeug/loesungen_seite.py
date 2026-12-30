@@ -126,6 +126,8 @@ def _loesungsdateien(e):
 
 
 def _status(e, ist_test, dateien):
+    if e.get("geruest"):
+        return "keine", "Leeres Gerüst, Inhalt folgt"
     if e.get("lehrerseite"):
         return "seite", "Lehrer-Seite vorhanden"
     if dateien:
@@ -199,7 +201,7 @@ def seite(klassen, *, kopf, fuss, knoepfe, kap_key, bloecke, lehrer_seite):
         if not zeilen:
             continue
         mit = sum(1 for e, t in zeilen if e.get("lehrerseite"))
-        fachlich = [(e, t) for e, t in zeilen if not t]
+        fachlich = [(e, t) for e, t in zeilen if not t and not e.get("geruest")]  # leere Gerüste zählen nicht als Einheit
         n_einheiten += len(fachlich)
         n_seiten += sum(1 for e, t in fachlich if e.get("lehrerseite"))
         n_word += sum(1 for e, t in fachlich if not e.get("lehrerseite") and _loesungsdateien(e))
